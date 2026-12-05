@@ -58,7 +58,9 @@ export default function ChatWidget() {
       {open && (
         <div className="cw_panel" role="dialog" aria-label="ISKUL Agri assistant" onKeyDown={(e) => { if (e.key === "Escape") { e.stopPropagation(); close(); } }}>
           <div className="cw_head">
-            <div><b>ISKUL Agri Assistant</b><span>AI assistant. It can make mistakes.</span></div>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img className="cw_av" src="/images/chat-avatar-64.webp" srcSet="/images/chat-avatar-64.webp 1x, /images/chat-avatar-128.webp 2x" width={44} height={44} alt="" />
+            <div className="cw_ht"><b>ISKUL Agri Assistant</b><span>AI assistant. It can make mistakes.</span></div>
             <button type="button" className="cw_x" onClick={close} aria-label="Close assistant">&times;</button>
           </div>
           <div className="cw_log" ref={log} role="log" aria-live="polite" aria-relevant="additions" tabIndex={0} aria-label="Conversation">
@@ -84,7 +86,8 @@ export default function ChatWidget() {
         </div>
       )}
       <button ref={btn} type="button" className="cw_btn" onClick={() => (open ? close() : setOpen(true))} aria-expanded={open} aria-haspopup="dialog">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z" /></svg>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img className="cw_av" src="/images/chat-avatar-64.webp" srcSet="/images/chat-avatar-64.webp 1x, /images/chat-avatar-128.webp 2x" width={36} height={36} alt="" />
         <span>{open ? "Close" : "Ask AI"}</span>
       </button>
     </aside>
