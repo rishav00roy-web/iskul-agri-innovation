@@ -7,7 +7,7 @@ export default function Page() {
   return (<>
     <PageHead title="Student Home Farming Programme" sub="LEARN AT YOUR INSTITUTION – GROW AT HOME." />
     <Section title="The idea">
-      <Split media={<Photo slot="classroom" />}>
+      <Split media={<Photo slot="home-garden" />}>
         <p className="lead">After successfully completing the relevant agricultural training and assessment, eligible students can apply to start suitable agricultural activities at home, with the involvement and supervision of their parents or guardians.</p>
         <Btn href="/register/student/" tone="green">Enrol as a student</Btn>
       </Split>

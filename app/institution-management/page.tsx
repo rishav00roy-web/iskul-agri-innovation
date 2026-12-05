@@ -1,11 +1,15 @@
-import { PageHead, Section, Cards, Steps, Chips, Btn, ProcureNote, AgreementNote, InstitutionNote, Notice } from "@/components/ui";
+import { PageHead, Section, Split, Cards, Steps, Chips, Btn, ProcureNote, AgreementNote, InstitutionNote, Notice } from "@/components/ui";
+import Photo from "@/components/Photo";
 import { pageMeta } from "@/lib/site";
 export const metadata = pageMeta("Institutions and LIOS Procurement", "How institutions manage the programme, and how LIOS buys accepted products from students, families and institutions under written agreements.", "/institution-management/");
 export default function Page() {
   return (<>
     <PageHead title="Institutions and LIOS Procurement" sub="How institutions run the programme, and how LIOS collects, checks, buys and pays for accepted products." />
     <Section title="Institution management features">
-      <InstitutionNote />
+      <Split media={<Photo slot="institution" />}>
+        <InstitutionNote />
+        <p>Institutions run the programme day to day, from enrolment and training to records of what is grown and collected.</p>
+      </Split>
       <Cards small items={[["Students & training","Student enrolment, training management and progress monitoring."],["People","Trainer coordination and communication with parents or guardians of students under 18."],["Home farming","Home farming applications and farm registration."],["Products","Product registration, collection scheduling, and quantity and quality records."],["Money","Procurement management and payment tracking."],["Reports","Institution-wise reports."]]} />
       <p><Btn href="/register/education-institute/" tone="green">Register your education institute</Btn> <Btn href="/dashboards/institution/" tone="dark">Preview the institution dashboard</Btn></p>
     </Section>

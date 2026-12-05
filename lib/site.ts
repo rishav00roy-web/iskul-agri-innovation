@@ -62,10 +62,10 @@ export function pageMeta(title: string, description: string, path: string): Meta
 
 export type Slot =
   | "hero" | "classroom" | "skills-lab" | "agri-farm" | "smart-agri"
-  | "drone-iot" | "teacher" | "partnership" | "learning-centre" | "fish" | "livestock";
+  | "drone-iot" | "teacher" | "partnership" | "learning-centre" | "fish" | "livestock" | "home-garden" | "institution";
 
 /** Alt text for each image slot. Placeholders are flagged on the page. */
-export const IMAGES: Record<Slot, { alt: string; placeholder?: boolean }> = {
+export const IMAGES: Record<Slot, { alt: string; placeholder?: boolean; pos?: string }> = {
   hero: { alt: "Indian students and a teacher examining a young plant together in a bright classroom, with a greenhouse visible through the window" },
   classroom: { alt: "Primary school children raising their hands as a teacher leads a lesson in a bright classroom" },
   "skills-lab": { alt: "Two students building a small robot car while classmates code on laptops in a school skills lab" },
@@ -75,6 +75,8 @@ export const IMAGES: Record<Slot, { alt: string; placeholder?: boolean }> = {
   teacher: { alt: "A smiling teacher standing in front of a whiteboard in her classroom" },
   "learning-centre": { alt: "Adult learners practising on laptops at a community learning centre" },
   partnership: { alt: "Placeholder image: institution leaders, farmers and community partners meeting", placeholder: true },
-  fish: { alt: "Placeholder image: fish pond with students and a trainer", placeholder: true },
-  livestock: { alt: "Placeholder image: livestock shed with a trainer", placeholder: true },
+  fish: { alt: "A trainer and four students in school uniform testing water quality beside a concrete fish pond with an aerator, hills in the background", pos: "68% 50%" },
+  livestock: { alt: "A trainer talking to four students in school uniform, one holding a tablet, beside a brown and white cow eating fresh fodder in a clean cattle shed", pos: "58% 50%" },
+  "home-garden": { alt: "A teenager and his mother tending a kitchen garden of leafy greens and tomatoes while a grandmother sits in a cane chair in front of the family home", pos: "46% 50%" },
+  institution: { alt: "Students and staff walking along a paved path on a modern institution campus, with a glass-walled learning greenhouse and raised vegetable beds beside the path", pos: "55% 50%" },
 };
