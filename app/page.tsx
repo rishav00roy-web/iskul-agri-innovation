@@ -10,7 +10,7 @@ const BENTO: { href: string; title: string; text: string; slot: Slot; c: string 
   { href: "/agricultural-education/", title: "Agricultural Education", text: "Four tracks from organic to smart farming.", slot: "agri-farm", c: "t1" },
   { href: "/fish-farming/", title: "ISKUL Fish Farming", text: "Ponds, biofloc, RAS and aquaponics.", slot: "fish", c: "t2" },
   { href: "/livestock-farming/", title: "ISKUL Livestock Farming", text: "Cattle, goats, ducks and poultry.", slot: "livestock", c: "t3" },
-  { href: "/integrated-farming/", title: "Integrated Farming", text: "How a farm shares water and by-products.", slot: "smart-agri", c: "t4" },
+  { href: "/integrated-farming/", title: "Integrated Farming", text: "How a farm shares water and by-products.", slot: "institution", c: "t4" },
   { href: "/home-farming/", title: "Student Home Farming", text: "Learn in training, grow at home.", slot: "classroom", c: "t5" },
   { href: "/learning-library/", title: "Digital Learning Library", text: "Videos and guides by age and level.", slot: "drone-iot", c: "t6" },
 ];
@@ -18,16 +18,19 @@ const BENTO: { href: string; title: string; text: string; slot: Slot; c: string 
 export default function Home() {
   return (
     <>
-      <section className="hero">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img className="hero_bg" src="/images/hero-1600.webp" srcSet="/images/hero-800.webp 800w, /images/hero-1600.webp 1600w" sizes="100vw" alt={IMAGES.hero.alt} width={1600} height={900} fetchPriority="high" />
-        <div className="hero_shade" />
-        <div className="wrap hero_t">
-          <p className="pill_eyebrow">ISKUL AGRI INNOVATION · a flagship programme of ISKUL INDIA</p>
-          <h1>FROM CLASSROOM LEARNING TO REAL-WORLD AGRICULTURE.</h1>
-          <p className="lead">Agricultural education, smart farming, investment and market-linked entrepreneurship for students, education institutions and families.</p>
+      <section className="hero hero2">
+        <div className="wrap hero2_in">
+          <div className="hero_t hero2_t">
+            <p className="pill_eyebrow">ISKUL AGRI INNOVATION · a flagship programme of ISKUL INDIA</p>
+            <h1>FROM CLASSROOM LEARNING TO REAL-WORLD AGRICULTURE.</h1>
+            <p className="lead">Agricultural education, smart farming, investment and market-linked entrepreneurship for students, education institutions and families.</p>
+          </div>
+          <figure className="hero2_img">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/images/smart-agri-1600.webp" srcSet="/images/smart-agri-800.webp 800w, /images/smart-agri-1600.webp 1600w" sizes="(min-width: 900px) 46vw, 92vw" alt={IMAGES["smart-agri"].alt} width={1600} height={900} fetchPriority="high" />
+          </figure>
         </div>
-              </section>
+      </section>
 
       <section className="sec">
         <div className="wrap">

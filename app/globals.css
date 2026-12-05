@@ -382,3 +382,13 @@ body{color:var(--ink)}
 /* Room under the footer text so the floating "Ask AI" button never covers it on phones. */
 @media(max-width:760px){footer.site .legal{padding-bottom:76px}}
 .cw_av{border-radius:50%;flex:none;background:var(--cream)}.cw_head{align-items:center}.cw_head .cw_av{box-shadow:0 0 0 2px #ffffff40}.cw_ht{flex:1}
+
+/* ---------- agri hero: text left, arch photo right ---------- */
+.hero2{min-height:0;align-items:center;background:radial-gradient(70% 90% at 85% 10%,#2f8f4e55,transparent),repeating-linear-gradient(172deg,transparent 0 46px,#ffffff0b 46px 48px),var(--forest)}
+.hero2_in{display:grid;grid-template-columns:1.12fr .88fr;gap:clamp(28px,5vw,72px);align-items:center;padding-top:132px;padding-bottom:72px;width:100%}
+.hero2_t{padding:0}
+.hero2 h1{font-size:clamp(34px,5vw,72px);max-width:11.5em}
+.hero2_img{margin:0;position:relative}
+.hero2_img:before{content:"";position:absolute;inset:-14px -14px auto auto;width:62%;height:62%;border-radius:999px 999px 0 0;background:var(--sprout);opacity:.28;z-index:0}
+.hero2_img img{position:relative;z-index:1;width:100%;aspect-ratio:4/5;max-height:74svh;object-fit:cover;object-position:66% 50%;border-radius:999px 999px 28px 28px;box-shadow:0 30px 60px #00000055}
+@media(max-width:899px){.hero2_in{grid-template-columns:1fr;padding-top:112px;padding-bottom:56px}.hero2_img img{aspect-ratio:4/3;max-height:none;border-radius:140px 28px 28px 28px;object-position:62% 50%}.hero2_img:before{display:none}}
