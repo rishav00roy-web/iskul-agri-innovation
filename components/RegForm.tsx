@@ -88,7 +88,7 @@ export default function RegForm({ title, fields, thanks }: { title: string; fiel
           case "textarea":
             return <label key={f.name} className="full">{f.label}{f.required && " *"}<textarea name={f.name} id={`f_${f.name}`} rows={3} {...aria} />{em}</label>;
           case "checks":
-            return <fieldset key={f.name}><legend>{f.label}</legend><div className="opts">{f.options.map((o) => <label key={o}><input type="checkbox" name={f.name} id={`f_${f.name}`} value={o} />{o}</label>)}</div></fieldset>;
+            return <fieldset key={f.name}><legend>{f.label}</legend><div className="opts">{f.options.map((o, k) => <label key={o}><input type="checkbox" name={f.name} id={k === 0 ? `f_${f.name}` : undefined} value={o} />{o}</label>)}</div></fieldset>;
           case "file":
             return <label key={f.name} className="full">{f.label}{f.required && " *"}<input type="file" name={f.name} id={`f_${f.name}`} {...aria} aria-describedby={[`h_${f.name}`, err ? eid(f.name) : ""].filter(Boolean).join(" ")} />
               <span className="small" id={`h_${f.name}`}>{f.hint ?? "Demo only: the file is not uploaded."}</span>{em}</label>;
