@@ -40,8 +40,9 @@ export function Ticks({ items }: { items: ReactNode[] }) {
   return <ul className="ticks">{items.map((x, i) => <li key={i}>{x}</li>)}</ul>;
 }
 
-export function Notice({ title, green, children }: { title: string; green?: boolean; children: ReactNode }) {
-  return <aside className={`notice${green ? " green" : ""}`}><h3>{title}</h3><p>{children}</p></aside>;
+export function Notice({ title, green, level = "h3", children }: { title: string; green?: boolean; level?: "h2" | "h3"; children: ReactNode }) {
+  const H = level;
+  return <aside className={`notice${green ? " green" : ""}`}><H>{title}</H><p>{children}</p></aside>;
 }
 
 export const AgriNote = () => (
@@ -70,8 +71,8 @@ export function Btn({ href, children, tone }: { href: string; children: ReactNod
   return <Link className={`btn${tone ? " " + tone : ""}`} href={href}>{children}</Link>;
 }
 
-export const InvestNote = () => (
-  <Notice title="Investment: please read">
+export const InvestNote = ({ level }: { level?: "h2" | "h3" }) => (
+  <Notice title="Investment: please read" level={level}>
     Investment is <b>voluntary and contract-based</b>. <b>No returns are guaranteed or fixed.</b> Agriculture carries risks such as weather, disease, market prices and production shortfalls, and an investor may receive less than expected or lose part or all of the amount invested. Terms, risks and profit-sharing are set out in a signed agreement, and independent advice is recommended.
   </Notice>
 );

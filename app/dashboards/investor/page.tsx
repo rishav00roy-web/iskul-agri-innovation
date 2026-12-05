@@ -4,8 +4,8 @@ import { pageMeta } from "@/lib/site";
 export const metadata = pageMeta("Investor Dashboard", "Illustrative investor dashboard.", "/dashboards/investor/");
 export default function Page() {
   return (
-    <DashPage id="investor" title="Investor Dashboard" sub="Illustrative view for Investor A." who="Investor A" initials="PA">
-      <InvestNote />
+    <DashPage id="investor" title="Investor Dashboard" sub="Illustrative view for Investor A." who="Investor A" initials="IA">
+      <InvestNote level="h2" />
       <Tiles items={[["2","Projects"],["₹6,00,000","Contribution"],["₹14,20,000","Approved budget, Institution smart farm"],["Illustrative","Figures are not real"]]} />
       <Box title="Project participation and contributions"><Table head={["Project","Contribution","Share","Status"]} rows={[["Institution smart farm","₹4,00,000","28%",<Pill key="a">Active</Pill>],["Fish unit","₹2,00,000","20%",<Pill key="b" tone="blue">Planned</Pill>]]} /></Box>
       <div className="twocol">

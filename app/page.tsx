@@ -11,7 +11,7 @@ const BENTO: { href: string; title: string; text: string; slot: Slot; c: string 
   { href: "/fish-farming/", title: "ISKUL Fish Farming", text: "Ponds, biofloc, RAS and aquaponics.", slot: "fish", c: "t2" },
   { href: "/livestock-farming/", title: "ISKUL Livestock Farming", text: "Cattle, goats, ducks and poultry.", slot: "livestock", c: "t3" },
   { href: "/integrated-farming/", title: "Integrated Farming", text: "How a farm shares water and by-products.", slot: "institution", c: "t4" },
-  { href: "/home-farming/", title: "Student Home Farming", text: "Learn in training, grow at home.", slot: "classroom", c: "t5" },
+  { href: "/home-farming/", title: "Student Home Farming", text: "Learn in training, grow at home.", slot: "home-garden", c: "t5" },
   { href: "/learning-library/", title: "Digital Learning Library", text: "Videos and guides by age and level.", slot: "drone-iot", c: "t6" },
 ];
 

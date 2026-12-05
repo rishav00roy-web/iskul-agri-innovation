@@ -31,7 +31,7 @@ export const Tiles = ({ items }: { items: [string, string][] }) => (
 );
 
 export const Box = ({ title, children }: { title: string; children: ReactNode }) => (
-  <section className="panelbox"><h3>{title}</h3>{children}</section>
+  <section className="panelbox"><h2>{title}</h2>{children}</section>
 );
 
 export function Table({ head, rows }: { head: string[]; rows: (string | ReactNode)[][] }) {
