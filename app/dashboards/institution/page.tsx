@@ -1,9 +1,9 @@
 import { DashPage, Tiles, Box, Table, Pill, Prog, Bars } from "@/components/DashBits";
 import { pageMeta } from "@/lib/site";
-export const metadata = pageMeta("Institution Dashboard (Demo)", "Demo preview of the institution dashboard with sample data.", "/dashboards/institution/");
+export const metadata = pageMeta("Education Institute Dashboard (Demo)", "Demo preview of the institution dashboard with sample data.", "/dashboards/institution/");
 export default function Page() {
   return (
-    <DashPage id="institution" title="Institution Dashboard" sub="Sample institution: Green Valley Institute (fictional)." who="Green Valley Institute (sample)" initials="GV">
+    <DashPage id="institution" title="Education Institute Dashboard" sub="Sample education institute: Green Valley Institute (fictional)." who="Green Valley Institute (sample)" initials="GV">
       <Tiles items={[["SAMPLE-0001","Application ID"],["Approved","Application status"],["124","Students enrolled"],["3","Home farming applications"]]} />
       <div className="twocol">
         <Box title="Institution profile"><p>Green Valley Institute (sample)<br />Type: Vocational institute · District: Sample District<br />Head: Sample Name</p></Box>

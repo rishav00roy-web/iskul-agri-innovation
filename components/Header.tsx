@@ -2,7 +2,22 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { NAV } from "@/lib/site";
+import { NAV, ENROL } from "@/lib/site";
+
+/** The four ways to join. Only items without `soon` are links; the rest are shown greyed out. */
+function EnrolItems({ cls }: { cls: string }) {
+  return (
+    <ul className={cls}>
+      {ENROL.map((e) => (
+        <li key={e.label}>
+          {e.soon
+            ? <span role="link" aria-disabled="true" className="dis">{e.label} <small>Coming soon</small></span>
+            : <Link href={e.href}>{e.label}</Link>}
+        </li>
+      ))}
+    </ul>
+  );
+}
 
 /**
  * Header: hides when scrolling down and returns on scroll up.
@@ -12,10 +27,21 @@ export default function Header() {
   const path = usePathname();
   const [open, setOpen] = useState(false);
   const [hidden, setHidden] = useState(false);
+  const [enrol, setEnrol] = useState(false);
+  const enrolRef = useRef<HTMLDivElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
   const openRef = useRef<HTMLButtonElement>(null);
 
-  useEffect(() => { setOpen(false); }, [path]);
+  useEffect(() => { setOpen(false); setEnrol(false); }, [path]);
+
+  useEffect(() => {
+    if (!enrol) return;
+    const away = (e: Event) => { if (!enrolRef.current?.contains(e.target as Node)) setEnrol(false); };
+    const esc = (e: KeyboardEvent) => { if (e.key === "Escape") { setEnrol(false); enrolRef.current?.querySelector<HTMLElement>("button")?.focus(); } };
+    document.addEventListener("pointerdown", away);
+    document.addEventListener("keydown", esc);
+    return () => { document.removeEventListener("pointerdown", away); document.removeEventListener("keydown", esc); };
+  }, [enrol]);
 
   useEffect(() => {
     let last = window.scrollY;
@@ -64,7 +90,12 @@ export default function Header() {
           </nav>
           <div className="bar_r">
             <span className="demo_tag">Front-end preview</span>
-            <Link className="btn sm hide-sm nav_cta" href="/register/student/">Enrol</Link>
+            <div className="enrol hide-sm" ref={enrolRef} onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget as Node)) setEnrol(false); }}>
+              <button type="button" className="btn sm nav_cta" aria-expanded={enrol} aria-controls="enrol-list" onClick={() => setEnrol((v) => !v)}>
+                Enrol <svg width="10" height="6" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" strokeWidth="1.8" /></svg>
+              </button>
+              {enrol && <div id="enrol-list" className="enrol_pop"><EnrolItems cls="enrol_ul" /></div>}
+            </div>
             <button ref={openRef} className="menu" aria-expanded={open} aria-controls="panel" onClick={() => setOpen(true)}>
               <span>Menu</span>
               <svg width="20" height="14" viewBox="0 0 20 14" aria-hidden="true"><path d="M0 1h20M0 7h20M0 13h20" stroke="currentColor" strokeWidth="2" /></svg>
@@ -89,15 +120,18 @@ export default function Header() {
                 <p className="panel_h">{g.label}</p>
                 <ul>
                   {g.items.map((i) => (
-                    <li key={i.href}><Link href={i.href} aria-current={here(i.href)}>{i.label}</Link></li>
+                    <li key={i.href}>{"soon" in i && i.soon
+                      ? <span role="link" aria-disabled="true" className="dis">{i.label} <small>Coming soon</small></span>
+                      : <Link href={i.href} aria-current={here(i.href)}>{i.label}</Link>}</li>
                   ))}
                 </ul>
               </div>
             ))}
           </div>
           <div className="panel_foot">
-            <Link className="btn" href="/register/student/">Enrol as a Student</Link> <Link className="btn ghost" href="/contact/">Contact</Link>
-            <Link className="btn ghost" href="/">Home</Link>
+            <p className="panel_h">Enrol</p>
+            <EnrolItems cls="enrol_ul panel_enrol" />
+            <Link className="btn ghost" href="/contact/">Contact</Link> <Link className="btn ghost" href="/">Home</Link>
           </div>
         </div>
       </nav>

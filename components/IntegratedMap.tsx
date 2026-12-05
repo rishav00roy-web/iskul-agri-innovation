@@ -8,7 +8,7 @@ const NODES: Node[] = [
   { id: "fruit", label: "Fruit trees", x: 600, y: 80, text: "Fallen fruit and leaves go to compost. Trees give shade and fodder leaves.", gives: ["compost", "goat", "agro"], takes: "Compost, irrigation from pond water" },
   { id: "fish", label: "Fish pond", x: 130, y: 150, text: "Nutrient-rich pond water irrigates crops. Pond silt enriches soil after proper drying.", gives: ["veg", "fruit", "nursery"], takes: "Duck droppings in controlled amounts, plant waste, feed" },
   { id: "duck", label: "Ducks", x: 90, y: 300, text: "Ducks can share pond space where welfare and water quality allow. Their droppings add nutrients.", gives: ["fish", "compost"], takes: "Pond access, feed, kitchen scraps" },
-  { id: "dairy", label: "Dairy cattle", x: 210, y: 440, text: "Manure feeds compost and biogas-style reuse; fodder crops come from the farm.", gives: ["compost", "fish", "veg"], takes: "Fodder, crop residues, clean water" },
+  { id: "dairy", label: "Cattle", x: 210, y: 440, text: "Manure feeds compost and biogas-style reuse; fodder crops come from the farm.", gives: ["compost", "fish", "veg"], takes: "Fodder, crop residues, clean water" },
   { id: "goat", label: "Goats", x: 400, y: 470, text: "Goats use leaf fodder and crop residues. Manure goes to compost.", gives: ["compost"], takes: "Leaf fodder, vegetable trimmings" },
   { id: "poultry", label: "Poultry", x: 590, y: 440, text: "Poultry litter is composted before use. Hens eat insects and residues.", gives: ["compost"], takes: "Feed, crop residues" },
   { id: "mush", label: "Mushrooms", x: 710, y: 330, text: "Mushrooms grow on straw and agricultural residues. Spent substrate goes to compost.", gives: ["compost", "veg"], takes: "Straw and residues" },

@@ -7,7 +7,7 @@ export default function Page() {
     <Section title="Choose a dashboard">
       <DemoBanner>These are design previews with made-up sample data. There is no login, and nothing is saved.</DemoBanner>
       <Teasers items={[
-        { href: "/dashboards/institution/", title: "Institution", text: "Applications, students, training schedule, procurement and notifications." },
+        { href: "/dashboards/institution/", title: "Education institute", text: "Applications, students, training schedule, procurement and notifications." },
         { href: "/dashboards/student/", title: "Student", text: "Courses, attendance, assessments, certificates and home farming." },
         { href: "/dashboards/parent/", title: "Parent / Guardian", text: "For students under 18: follow learning and consent." },
         { href: "/dashboards/investor/", title: "Investor", text: "Contributions, reports and statements." },

@@ -45,3 +45,6 @@ No publishing, pushing or DNS change has been made.
 - Add real contact details and the written procurement policy (quality standards, pricing, quantities, collection and payment timelines are placeholders).
 - Replace the placeholder images and logo (the logo is a cropped screenshot).
 - Have a lawyer review the investment, child-protection and procurement wording.
+
+## Latest changes (v3, on the four-skill design)
+Enrol dropdown in the header (hero has no buttons; Investor and Agriculture Partner shown as Coming soon), Education Institute wording and `/register/education-institute/` (old addresses redirect), searchable Assam institution list in `lib/assamInstitutions.ts` (SAMPLE entries, replace with the real list), Aadhaar required on the student form, student photo and ID optional, optional email and registration number, institution document uploads, Livestock merged with Dairy, Basic Agriculture removed, light colour scheme forced. Astryx is archived on the `astryx` branch.

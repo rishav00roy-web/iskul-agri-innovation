@@ -7,14 +7,14 @@ export default function Page() {
     <Section title="Institution management features">
       <InstitutionNote />
       <Cards small items={[["Students & training","Student enrolment, training management and progress monitoring."],["People","Trainer coordination and communication with parents or guardians of students under 18."],["Home farming","Home farming applications and farm registration."],["Products","Product registration, collection scheduling, and quantity and quality records."],["Money","Procurement management and payment tracking."],["Reports","Institution-wise reports."]]} />
-      <p><Btn href="/register/institution/" tone="green">Register your institution</Btn> <Btn href="/dashboards/institution/" tone="dark">Preview the institution dashboard</Btn></p>
+      <p><Btn href="/register/education-institute/" tone="green">Register your education institute</Btn> <Btn href="/dashboards/institution/" tone="dark">Preview the institution dashboard</Btn></p>
     </Section>
     <Section title="How LIOS buys products" alt>
       <p className="lead">LIOS purchases accepted products from students, families, farmers and institutions. Each purchase follows written agreements, published quality standards, food-safety rules and legal requirements.</p>
       <Steps items={[["Product registered","A student, family, farmer or institution registers the product."],["Institution verifies","The institution verifies the programme records."],["LIOS checks","LIOS checks product availability and specifications."],["Collection scheduled","A collection time is agreed."],["Quality and quantity verified","Weighed and checked on collection."],["Price confirmed","The purchase price is confirmed."],["LIOS purchases","LIOS buys the accepted products."],["Payment recorded","Payment is processed and recorded."],["Tracking","The institution and the seller can follow the transaction."]]} />
     </Section>
     <Section title="What LIOS may buy">
-      <Chips items={["Fresh vegetables","Fruits","Fresh fish","Mushrooms","Milk and dairy products","Eggs","Approved poultry and livestock products","Nursery plants and seedlings","Compost and agricultural products"]} />
+      <Chips items={["Fresh vegetables","Fruits","Fresh fish","Mushrooms","Milk","Eggs","Approved poultry and livestock products","Nursery plants and seedlings","Compost and agricultural products"]} />
       <Notice title="Quality standards, pricing, quantities, collection and payment">The details below are placeholders until the written procurement policy is final.</Notice>
       <div className="tblw" tabIndex={0} role="region" aria-label="Procurement details to be confirmed"><table className="tbl">
         <thead><tr><th scope="col">Item</th><th scope="col">What will be shown here</th></tr></thead>

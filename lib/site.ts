@@ -5,7 +5,15 @@ export const SITE_URL = "https://agri.iskulindia.org";
 export const MAIN_SITE = "https://www.iskulindia.org";
 export const SITE_NAME = "ISKUL AGRI INNOVATION";
 
-export type NavGroup = { label: string; items: { href: string; label: string }[] };
+export type NavGroup = { label: string; items: { href: string; label: string; soon?: boolean }[] };
+
+/** The Enrol dropdown. `soon` entries are listed but greyed out and not clickable. */
+export const ENROL: { href: string; label: string; soon?: boolean }[] = [
+  { href: "/register/student/", label: "Enrol as a Student" },
+  { href: "/register/education-institute/", label: "Register Your Education Institute" },
+  { href: "/register/investor/", label: "Become an Investor", soon: true },
+  { href: "/partners/", label: "Join as an Agriculture Partner", soon: true },
+];
 
 export const NAV: NavGroup[] = [
   { label: "Learn", items: [
@@ -22,13 +30,13 @@ export const NAV: NavGroup[] = [
   { label: "Join", items: [
     { href: "/register/", label: "Registration Forms" },
     { href: "/register/student/", label: "Enrol as a Student" },
-    { href: "/register/institution/", label: "Register Your Institution" },
-    { href: "/register/investor/", label: "Become an Investor" },
+    { href: "/register/education-institute/", label: "Register Education Institute" },
+    { href: "/register/investor/", label: "Become an Investor", soon: true },
     { href: "/register/trainer/", label: "Join as Trainer" },
     { href: "/register/farmer/", label: "Join as Farmer" } ] },
   { label: "Demo Dashboards", items: [
     { href: "/dashboards/", label: "All Dashboards" },
-    { href: "/dashboards/institution/", label: "Institution" },
+    { href: "/dashboards/institution/", label: "Education Institute" },
     { href: "/dashboards/student/", label: "Student" },
     { href: "/dashboards/parent/", label: "Parent / Guardian" },
     { href: "/dashboards/investor/", label: "Investor" },
@@ -68,5 +76,5 @@ export const IMAGES: Record<Slot, { alt: string; placeholder?: boolean }> = {
   "learning-centre": { alt: "Adult learners practising on laptops at a community learning centre" },
   partnership: { alt: "Placeholder image: institution leaders, farmers and community partners meeting", placeholder: true },
   fish: { alt: "Placeholder image: fish pond with students and a trainer", placeholder: true },
-  livestock: { alt: "Placeholder image: dairy and goat shed with a trainer", placeholder: true },
+  livestock: { alt: "Placeholder image: livestock shed with a trainer", placeholder: true },
 };

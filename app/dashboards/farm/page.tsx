@@ -8,7 +8,7 @@ export default function Page() {
       <Tiles items={[["3","Ponds"],["24","Animals"],["320 kg","Harvest this season (sample)"],["₹18,400","Sales (sample)"]]} />
       <div className="twocol">
         <Box title="Fish pond records"><Table head={["Pond","Species","Stocked","Water quality"]} rows={[["Pond 1","Rohu (sample)","500",<Pill key="a">Good</Pill>],["Pond 2","Catla (sample)","300",<Pill key="b" tone="amber">Check pH</Pill>],["Pond 3","Tilapia (sample)","400",<Pill key="d">Good</Pill>]]} /></Box>
-        <Box title="Livestock records"><Table head={["Species","Number","Vaccination"]} rows={[["Goats","12",<Pill key="a">Up to date</Pill>],["Poultry","10",<Pill key="b" tone="amber">Due</Pill>],["Dairy cattle","2",<Pill key="c">Up to date</Pill>]]} /></Box>
+        <Box title="Livestock records"><Table head={["Species","Number","Vaccination"]} rows={[["Goats","12",<Pill key="a">Up to date</Pill>],["Poultry","10",<Pill key="b" tone="amber">Due</Pill>],["Cattle","2",<Pill key="c">Up to date</Pill>]]} /></Box>
       </div>
       <div className="twocol">
         <Box title="Crop plan and harvest"><Prog pct={60} label="Vegetable season plan" /><Prog pct={30} label="Mushroom batch" /></Box>

@@ -7,9 +7,9 @@ export const metadata = pageMeta("Learn Agriculture. Grow at Home. Connect to Ma
 metadata.title = { absolute: "ISKUL AGRI INNOVATION | Learn Agriculture. Grow at Home. Connect to Markets." };
 
 const BENTO: { href: string; title: string; text: string; slot: Slot; c: string }[] = [
-  { href: "/agricultural-education/", title: "Agricultural Education", text: "Five tracks from soil to smart farming.", slot: "agri-farm", c: "t1" },
+  { href: "/agricultural-education/", title: "Agricultural Education", text: "Four tracks from organic to smart farming.", slot: "agri-farm", c: "t1" },
   { href: "/fish-farming/", title: "ISKUL Fish Farming", text: "Ponds, biofloc, RAS and aquaponics.", slot: "fish", c: "t2" },
-  { href: "/livestock-farming/", title: "ISKUL Livestock Farming", text: "Dairy, goats, ducks and poultry.", slot: "livestock", c: "t3" },
+  { href: "/livestock-farming/", title: "ISKUL Livestock Farming", text: "Cattle, goats, ducks and poultry.", slot: "livestock", c: "t3" },
   { href: "/integrated-farming/", title: "Integrated Farming", text: "How a farm shares water and by-products.", slot: "smart-agri", c: "t4" },
   { href: "/home-farming/", title: "Student Home Farming", text: "Learn in training, grow at home.", slot: "classroom", c: "t5" },
   { href: "/learning-library/", title: "Digital Learning Library", text: "Videos and guides by age and level.", slot: "drone-iot", c: "t6" },
@@ -26,12 +26,6 @@ export default function Home() {
           <p className="pill_eyebrow">ISKUL AGRI INNOVATION · a flagship programme of ISKUL INDIA</p>
           <h1>FROM CLASSROOM LEARNING TO REAL-WORLD AGRICULTURE.</h1>
           <p className="lead">Agricultural education, smart farming, investment and market-linked entrepreneurship for students, education institutions and families.</p>
-          <div className="cta4">
-            <Btn href="/register/student/">Enrol as a Student</Btn>
-            <Btn href="/register/institution/" tone="green">Register Your Institution</Btn>
-            <Btn href="/register/investor/" tone="ghost">Become an Investor</Btn>
-            <Btn href="/partners/" tone="ghost">Join as an Agriculture Partner</Btn>
-          </div>
         </div>
               </section>
 
@@ -78,7 +72,7 @@ export default function Home() {
         <div className="wrap">
                     <h2>Who takes part</h2>
           <div className="join4">
-            <Link className="jcard a" href="/register/institution/"><h3>Institutions</h3><p>Schools, colleges, ITIs, coaching and learning centres.</p><span className="plus">Register institution</span></Link>
+            <Link className="jcard a" href="/register/education-institute/"><h3>Education institutes</h3><p>Schools, colleges, ITIs, coaching and learning centres.</p><span className="plus">Register institution</span></Link>
             <Link className="jcard b" href="/investment/"><h3>Investors</h3><p>Voluntary, contract-based partnerships.</p><span className="plus">Investment</span></Link>
             <Link className="jcard c" href="/partners/"><h3>Trainers</h3><p>Teach what you know to students and farmers.</p><span className="plus">Join as trainer</span></Link>
             <Link className="jcard d" href="/register/farmer/"><h3>Farmers</h3><p>Train, connect with institutions and sell to LIOS.</p><span className="plus">Join as farmer</span></Link>

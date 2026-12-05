@@ -1,10 +1,44 @@
 {
   "redirects": [
-    { "source": "/school-management", "destination": "/institution-management/", "permanent": true },
-    { "source": "/school-management/", "destination": "/institution-management/", "permanent": true },
-    { "source": "/register/school", "destination": "/register/institution/", "permanent": true },
-    { "source": "/register/school/", "destination": "/register/institution/", "permanent": true },
-    { "source": "/dashboards/school", "destination": "/dashboards/institution/", "permanent": true },
-    { "source": "/dashboards/school/", "destination": "/dashboards/institution/", "permanent": true }
+    {
+      "source": "/school-management",
+      "destination": "/institution-management/",
+      "permanent": true
+    },
+    {
+      "source": "/school-management/",
+      "destination": "/institution-management/",
+      "permanent": true
+    },
+    {
+      "source": "/dashboards/school",
+      "destination": "/dashboards/institution/",
+      "permanent": true
+    },
+    {
+      "source": "/dashboards/school/",
+      "destination": "/dashboards/institution/",
+      "permanent": true
+    },
+    {
+      "source": "/register/school",
+      "destination": "/register/education-institute/",
+      "permanent": true
+    },
+    {
+      "source": "/register/school/",
+      "destination": "/register/education-institute/",
+      "permanent": true
+    },
+    {
+      "source": "/register/institution",
+      "destination": "/register/education-institute/",
+      "permanent": true
+    },
+    {
+      "source": "/register/institution/",
+      "destination": "/register/education-institute/",
+      "permanent": true
+    }
   ]
 }

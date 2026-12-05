@@ -10,10 +10,10 @@ export default function Page() {
       <RegForm title="Trainer registration" thanks="Thank you. In the live programme your documents would now be verified and you could follow your application status."
         fields={[
           { kind: "text", name: "name", label: "Full name", required: true },
-          { kind: "email", name: "email", label: "Email", required: true },
+          { kind: "email", name: "email", label: "Email (optional)" },
           { kind: "tel", name: "phone", label: "Phone", required: true },
           { kind: "text", name: "district", label: "District and state", required: true },
-          { kind: "select", name: "role", label: "I am a", required: true, options: ["Agriculture trainer","Agronomist","Horticulture expert","Fish farming specialist","Aquaculture expert","Veterinary or livestock expert","Dairy farming expert","Smart agriculture specialist","Agricultural entrepreneur"] },
+          { kind: "select", name: "role", label: "I am a", required: true, options: ["Agriculture trainer","Agronomist","Horticulture expert","Fish farming specialist","Aquaculture expert","Veterinary or livestock expert","Livestock farming expert","Smart agriculture specialist","Agricultural entrepreneur"] },
           { kind: "text", name: "quals", label: "Educational qualifications", required: true },
           { kind: "number", name: "years", label: "Years of experience", required: true },
           { kind: "textarea", name: "spec", label: "Specialisation", required: true },
