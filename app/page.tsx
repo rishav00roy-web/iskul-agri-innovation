@@ -22,8 +22,8 @@ export default function Home() {
         <div className="wrap hero2_in">
           <div className="hero_t hero2_t">
             <p className="pill_eyebrow">ISKUL AGRI INNOVATION · a flagship programme of ISKUL INDIA</p>
-            <h1>FROM CLASSROOM TO REAL-WORLD AGRICULTURE.</h1>
-            <p className="lead">Agricultural education, smart farming and market-linked entrepreneurship.</p>
+            <h1>FROM CLASSROOM TO FARM.</h1>
+            <p className="lead">Learn it. Grow it. Connect to markets.</p>
           </div>
           <figure className="hero2_img">
             {/* eslint-disable-next-line @next/next/no-img-element */}
