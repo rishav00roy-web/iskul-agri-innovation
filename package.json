@@ -8,12 +8,16 @@
     "preview": "npx --yes serve@14 out -l 3000"
   },
   "dependencies": {
+    "@astryxdesign/core": "^0.7.19",
+    "@astryxdesign/theme-neutral": "^0.7.19",
+    "@stylexjs/stylex": "^0.19.2",
     "gsap": "^3.15.1",
     "next": "16.5.0",
     "react": "19.2.0",
     "react-dom": "19.2.0"
   },
   "devDependencies": {
+    "@astryxdesign/cli": "^0.7.19",
     "@types/node": "^22",
     "@types/react": "^19",
     "@types/react-dom": "^19",

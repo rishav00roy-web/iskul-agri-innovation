@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import Providers from "@/components/Providers";
 import { RevealInit, EnquireChip } from "@/components/Motion";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
 
@@ -27,6 +28,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en">
       <body>
+        <Providers>
         <a className="skip" href="#main">Skip to content</a>
         <Header />
         <main id="main">{children}</main>
@@ -34,6 +36,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <EnquireChip />
         <RevealInit />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
+      </Providers>
       </body>
     </html>
   );

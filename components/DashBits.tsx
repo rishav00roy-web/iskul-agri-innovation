@@ -1,4 +1,7 @@
 import Link from "next/link";
+import { Badge } from "@astryxdesign/core/Badge";
+import { ProgressBar } from "@astryxdesign/core/ProgressBar";
+import { Table as ATable, TableHeader, TableBody, TableRow, TableCell, TableHeaderCell } from "@astryxdesign/core/Table";
 import type { ReactNode } from "react";
 import { DemoBadge, DemoBanner, PageHead } from "@/components/ui";
 
@@ -38,17 +41,19 @@ export const Box = ({ title, children }: { title: string; children: ReactNode })
 
 export function Table({ head, rows }: { head: string[]; rows: (string | ReactNode)[][] }) {
   return (
-    <div className="tblw" tabIndex={0} role="region" aria-label={head.join(", ")}><table className="tbl">
-      <thead><tr>{head.map((h) => <th key={h} scope="col">{h}</th>)}</tr></thead>
-      <tbody>{rows.map((r, i) => <tr key={i}>{r.map((c, j) => <td key={j}>{c}</td>)}</tr>)}</tbody>
-    </table></div>
+    <div className="tblw" tabIndex={0} role="region" aria-label="Table (scrolls sideways on small screens)">
+      <ATable>
+        <TableHeader><TableRow>{head.map((h) => <TableHeaderCell key={h}>{h}</TableHeaderCell>)}</TableRow></TableHeader>
+        <TableBody>{rows.map((r, i) => <TableRow key={i}>{r.map((c, j) => <TableCell key={j}>{c}</TableCell>)}</TableRow>)}</TableBody>
+      </ATable>
+    </div>
   );
 }
 
-export const Pill = ({ children, tone }: { children: ReactNode; tone?: "amber" | "blue" }) => <span className={`pill${tone ? " " + tone : ""}`}>{children}</span>;
+export const Pill = ({ children, tone }: { children: ReactNode; tone?: "amber" | "blue" }) => <Badge variant={tone === "amber" ? "warning" : tone === "blue" ? "info" : "success"} label={children} />;
 
 export const Prog = ({ pct, label }: { pct: number; label: string }) => (
-  <div><p style={{ margin: "6px 0 4px" }}>{label}</p><div className="prog" role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100} aria-label={label}><i style={{ width: `${pct}%` }} /></div><small>{pct}%</small></div>
+  <div className="prog2"><ProgressBar label={label} value={pct} variant="success" /><small>{pct}%</small></div>
 );
 
 /** Simple bar chart with the values printed on the bars (sample data). */

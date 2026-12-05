@@ -1,4 +1,7 @@
 import Link from "next/link";
+import { Banner } from "@astryxdesign/core/Banner";
+import { Badge } from "@astryxdesign/core/Badge";
+import { Button } from "@astryxdesign/core/Button";
 import type { ReactNode } from "react";
 
 export function Section({ title, eyebrow, intro, alt, id, children }: { title: string; eyebrow?: string; intro?: string; alt?: boolean; id?: string; children?: ReactNode }) {
@@ -41,7 +44,7 @@ export function Ticks({ items }: { items: ReactNode[] }) {
 }
 
 export function Notice({ title, green, children }: { title: string; green?: boolean; children: ReactNode }) {
-  return <aside className={`notice${green ? " green" : ""}`}><h3>{title}</h3><p>{children}</p></aside>;
+  return <div className="notice"><Banner status={green ? "success" : "warning"} title={title} description={children} /></div>;
 }
 
 export const AgriNote = () => (
@@ -66,14 +69,18 @@ export function PageHead({ title, sub }: { title: string; sub: string }) {
   );
 }
 
-export function Btn({ href, children, tone }: { href: string; children: ReactNode; tone?: "green" | "ghost" | "dark" }) {
+export function Btn({ href, children, tone }: { href: string; children: ReactNode; tone?: "green" | "ghost" | "dark" | "brown" }) {
+  const label = typeof children === "string" ? children : String(children);
+  // Content buttons use the Astryx Button; the pill buttons on photos and dark bands keep the brand style.
+  if (tone === "green") return <span className="bw"><Button href={href} variant="primary" size="lg" label={label} /></span>;
+  if (tone === "dark") return <span className="bw"><Button href={href} variant="secondary" size="lg" label={label} /></span>;
   return <Link className={`btn${tone ? " " + tone : ""}`} href={href}>{children}</Link>;
 }
 
-export const DemoBadge = ({ text = "Demo preview" }: { text?: string }) => <span className="badge">{text}</span>;
+export const DemoBadge = ({ text = "Demo preview" }: { text?: string }) => <Badge variant="info" label={text} />;
 
 export const DemoBanner = ({ children }: { children?: ReactNode }) => (
-  <aside className="notice demo"><h3><DemoBadge /> Front-end demonstration only</h3><p>{children ?? "Nothing on this page is saved or sent. All names, numbers and records are made-up sample data."}</p></aside>
+  <div className="notice"><Banner status="info" title={<><DemoBadge /> Front-end demonstration only</>} description={children ?? "Nothing on this page is saved or sent. All names, numbers and records are made-up sample data."} /></div>
 );
 
 export const InvestNote = () => (
