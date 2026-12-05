@@ -34,7 +34,7 @@ export const NAV: NavGroup[] = [
     { href: "/register/investor/", label: "Become an Investor", soon: true },
     { href: "/register/trainer/", label: "Join as Trainer" },
     { href: "/register/farmer/", label: "Join as Farmer" } ] },
-  { label: "Demo Dashboards", items: [
+  { label: "Dashboards", items: [
     { href: "/dashboards/", label: "All Dashboards" },
     { href: "/dashboards/institution/", label: "Education Institute" },
     { href: "/dashboards/student/", label: "Student" },

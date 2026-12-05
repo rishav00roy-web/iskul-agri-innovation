@@ -11,7 +11,7 @@ export default function Page() {
         <p>Institutions run the programme day to day, from enrolment and training to records of what is grown and collected.</p>
       </Split>
       <Cards small items={[["Students & training","Student enrolment, training management and progress monitoring."],["People","Trainer coordination and communication with parents or guardians of students under 18."],["Home farming","Home farming applications and farm registration."],["Products","Product registration, collection scheduling, and quantity and quality records."],["Money","Procurement management and payment tracking."],["Reports","Institution-wise reports."]]} />
-      <p><Btn href="/register/education-institute/" tone="green">Register your education institute</Btn> <Btn href="/dashboards/institution/" tone="dark">Preview the institution dashboard</Btn></p>
+      <p><Btn href="/register/education-institute/" tone="green">Register your education institute</Btn> <Btn href="/dashboards/institution/" tone="dark">See the institution dashboard</Btn></p>
     </Section>
     <Section title="How LIOS buys products" alt>
       <p className="lead">LIOS purchases accepted products from students, families, farmers and institutions. Each purchase follows written agreements, published quality standards, food-safety rules and legal requirements.</p>

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { DemoBadge, DemoBanner, PageHead } from "@/components/ui";
+import { PageHead } from "@/components/ui";
 
 const TABS = [["institution", "Education institute"], ["student", "Student"], ["parent", "Parent / Guardian"], ["investor", "Investor"], ["farm", "Farm project"]];
 
@@ -11,14 +11,12 @@ export function DashPage({ id, title, sub, who, initials, children }: { id: stri
       <section className="sec nopad-b"><div className="wrap">
         <div className="shell">
           <aside className="side" aria-label="Dashboard menu">
-            <div className="who"><span className="av" aria-hidden="true">{initials}</span><div><b>{who}</b><small>Sample account</small></div></div>
-            <nav aria-label="Demo dashboards">
+            <div className="who"><span className="av" aria-hidden="true">{initials}</span><div><b>{who}</b><small>Illustrative account</small></div></div>
+            <nav aria-label="Dashboards">
               {TABS.map(([k, l]) => <Link key={k} href={`/dashboards/${k}/`} aria-current={k === id ? "page" : undefined}>{l}</Link>)}
             </nav>
-            <p className="dm"><DemoBadge text="Demo preview" /><br />Made-up data. Nothing is saved.</p>
           </aside>
           <div className="dash">
-            <DemoBanner />
             {children}
           </div>
         </div>
@@ -51,7 +49,7 @@ export const Prog = ({ pct, label }: { pct: number; label: string }) => (
   <div><p style={{ margin: "6px 0 4px" }}>{label}</p><div className="prog" role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100} aria-label={label}><i style={{ width: `${pct}%` }} /></div><small>{pct}%</small></div>
 );
 
-/** Simple bar chart with the values printed on the bars (sample data). */
+/** Simple bar chart with the values printed on the bars. */
 export function Bars({ data, label, unit = "" }: { data: [string, number][]; label: string; unit?: string }) {
   const max = Math.max(...data.map((d) => d[1]), 1);
   return (

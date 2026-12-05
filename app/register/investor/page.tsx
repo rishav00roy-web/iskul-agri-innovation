@@ -1,14 +1,13 @@
-import { PageHead, Section, DemoBanner, InvestNote } from "@/components/ui";
+import { PageHead, Section, InvestNote } from "@/components/ui";
 import RegForm from "@/components/RegForm";
 import { pageMeta } from "@/lib/site";
-export const metadata = pageMeta("Investor Registration", "Register interest in agricultural investment partnerships (demonstration form).", "/register/investor/");
+export const metadata = pageMeta("Investor Registration", "Register interest in agricultural investment partnerships.", "/register/investor/");
 export default function Page() {
   return (<>
     <PageHead title="Investor Registration" sub="Express interest. This is not an offer, an agreement or a commitment." />
     <Section title="Investor details">
-      <DemoBanner />
       <InvestNote />
-      <RegForm title="Investor registration" thanks="Thank you. In the live programme the team would now contact you to discuss projects, risks and agreement terms. Nothing here is a commitment."
+      <RegForm title="Investor registration"
         fields={[
           { kind: "text", name: "name", label: "Investor or organisation name", required: true },
           { kind: "select", name: "type", label: "Organisation type", required: true, options: ["Individual","Company","Education institution or its management","Foundation or trust","Other"] },

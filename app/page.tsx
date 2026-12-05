@@ -90,8 +90,8 @@ export default function Home() {
           <ProcureNote />
           <div className="cta_band" style={{ marginTop: 40 }}>
             <h2>See how it may work</h2>
-            <p>Browse the demo dashboards for institutions, students, parents, investors and farm projects. They use made-up sample data.</p>
-            <Btn href="/dashboards/">Preview dashboards</Btn><Btn href="/about/" tone="ghost">Who runs it</Btn>
+            <p>See how institutions, students, parents, investors and farm projects can follow progress, with illustrative figures.</p>
+            <Btn href="/dashboards/">See dashboards</Btn><Btn href="/about/" tone="ghost">Who runs it</Btn>
           </div>
         </div>
       </section>

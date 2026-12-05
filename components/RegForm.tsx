@@ -1,9 +1,9 @@
 "use client";
+import Link from "next/link";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 
 /** Today as YYYY-MM-DD in the visitor's own time zone. */
 const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
-import { DemoBadge } from "@/components/ui";
 
 /** Choosing this entry in a combo field reveals a box to type the name. */
 export const OTHER = "Other (type the name)";
@@ -17,8 +17,8 @@ export type Field =
   | { kind: "file"; name: string; label: string; hint?: string; required?: boolean; accept?: string; maxMB?: number }
   | { kind: "consent"; name: string; label: string };
 
-/** Front-end only registration form: validates in the browser, shows a thank-you state, sends and stores nothing. */
-export default function RegForm({ title, fields, thanks }: { title: string; fields: Field[]; thanks: string }) {
+/** Registration form: validates in the browser. Submission is not connected yet, so it never claims that details were received. */
+export default function RegForm({ title, fields, variant }: { title: string; fields: Field[]; variant?: "contact" }) {
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [done, setDone] = useState(false);
   const sumRef = useRef<HTMLDivElement>(null);
@@ -63,11 +63,13 @@ export default function RegForm({ title, fields, thanks }: { title: string; fiel
   if (done) {
     return (
       <div className="thanks" role="status">
-        <p><DemoBadge text="Demo preview" /></p>
-        <h2>Thank you</h2>
-        <p>{thanks}</p>
-        <p className="small">This is a demonstration. Nothing was sent, saved or stored, and no one has received your details.</p>
-        <button className="btn dark" onClick={() => { setDone(false); setCombo({}); setErrors({}); }}>Fill the form again</button>
+        <h2>{variant === "contact" ? "Messages open soon" : "Registrations open soon"}</h2>
+        {variant === "contact" ? (
+          <p>This form is not switched on yet, so your message has not been sent. Please check back soon: contact details will be published on this page.</p>
+        ) : (
+          <p>Online registration is not open yet, so your details have not been received or saved. Registrations will open soon. In the meantime you can reach the team through the <Link href="/contact/">Contact page</Link>.</p>
+        )}
+        <button className="btn dark" onClick={() => { setDone(false); setCombo({}); setErrors({}); }}>Back to the form</button>
       </div>
     );
   }
@@ -109,7 +111,7 @@ export default function RegForm({ title, fields, thanks }: { title: string; fiel
             return <fieldset key={f.name}><legend>{f.label}</legend><div className="opts">{f.options.map((o, k) => <label key={o}><input type="checkbox" name={f.name} id={k === 0 ? `f_${f.name}` : undefined} value={o} />{o}</label>)}</div></fieldset>;
           case "file":
             return <label key={f.name} className="full">{f.label}{f.required && " *"}<input type="file" name={f.name} id={`f_${f.name}`} accept={f.accept} {...aria} aria-describedby={[`h_${f.name}`, err ? eid(f.name) : ""].filter(Boolean).join(" ")} />
-              <span className="small" id={`h_${f.name}`}>{f.hint ?? "Demo only: the file is not uploaded."}</span>{em}</label>;
+              <span className="small" id={`h_${f.name}`}>{f.hint}</span>{em}</label>;
           case "consent":
             return <div key={f.name} className="full"><label className="check"><input type="checkbox" name={f.name} id={`f_${f.name}`} {...aria} /><span>{f.label}</span></label>{em}</div>;
           case "aadhaar":
@@ -123,8 +125,8 @@ export default function RegForm({ title, fields, thanks }: { title: string; fiel
         }
       })}
       <div className="full">
-        <button className="btn green" type="submit">Submit (demo)</button>
-        <p className="small">Fields marked * are required. This form runs in your browser only and sends nothing.</p>
+        <button className="btn green" type="submit">Submit</button>
+        <p className="small">Fields marked * are required.</p>
       </div>
     </form>
   );

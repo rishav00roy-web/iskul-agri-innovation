@@ -89,7 +89,6 @@ export default function Header() {
             <Link href="/dashboards/" aria-current={here("/dashboards/")}>Dashboards</Link>
           </nav>
           <div className="bar_r">
-            <span className="demo_tag">Front-end preview</span>
             <div className="enrol hide-sm" ref={enrolRef} onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget as Node)) setEnrol(false); }}>
               <button type="button" className="btn sm nav_cta" aria-expanded={enrol} aria-controls="enrol-list" onClick={() => setEnrol((v) => !v)}>
                 Enrol <svg width="10" height="6" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" strokeWidth="1.8" /></svg>

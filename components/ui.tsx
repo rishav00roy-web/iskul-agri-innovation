@@ -70,12 +70,6 @@ export function Btn({ href, children, tone }: { href: string; children: ReactNod
   return <Link className={`btn${tone ? " " + tone : ""}`} href={href}>{children}</Link>;
 }
 
-export const DemoBadge = ({ text = "Demo preview" }: { text?: string }) => <span className="badge">{text}</span>;
-
-export const DemoBanner = ({ children }: { children?: ReactNode }) => (
-  <aside className="notice demo"><h3><DemoBadge /> Front-end demonstration only</h3><p>{children ?? "Nothing on this page is saved or sent. All names, numbers and records are made-up sample data."}</p></aside>
-);
-
 export const InvestNote = () => (
   <Notice title="Investment: please read">
     Investment is <b>voluntary and contract-based</b>. <b>No returns are guaranteed or fixed.</b> Agriculture carries risks such as weather, disease, market prices and production shortfalls, and an investor may receive less than expected or lose part or all of the amount invested. Terms, risks and profit-sharing are set out in a signed agreement, and independent advice is recommended.

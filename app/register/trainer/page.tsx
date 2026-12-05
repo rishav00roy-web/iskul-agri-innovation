@@ -1,13 +1,12 @@
-import { PageHead, Section, DemoBanner } from "@/components/ui";
+import { PageHead, Section } from "@/components/ui";
 import RegForm from "@/components/RegForm";
 import { pageMeta } from "@/lib/site";
-export const metadata = pageMeta("Trainer and Expert Registration", "Register as an agriculture trainer or expert (demonstration form).", "/register/trainer/");
+export const metadata = pageMeta("Trainer and Expert Registration", "Register as an agriculture trainer or expert.", "/register/trainer/");
 export default function Page() {
   return (<>
     <PageHead title="Trainer and Expert Registration" sub="Share your agricultural expertise with institutions and students." />
     <Section title="Your profile">
-      <DemoBanner />
-      <RegForm title="Trainer registration" thanks="Thank you. In the live programme your documents would now be verified and you could follow your application status."
+      <RegForm title="Trainer registration"
         fields={[
           { kind: "text", name: "name", label: "Full name", required: true },
           { kind: "email", name: "email", label: "Email (optional)" },

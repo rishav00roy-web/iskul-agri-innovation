@@ -9,7 +9,7 @@ export default function Page() {
     <Section title="Investment models" alt>
       <Cards items={[["A. LIOS Investment Partnership","Investment in agricultural infrastructure, technology, equipment, production units and project expansion."],["B. Institution Management Investment Partnership","Participating institutions or their management organisations may contribute approved financial resources, infrastructure, land access or other agreed resources."],["C. Joint Investment Projects","LIOS and participating institution management organisations may jointly set up projects such as those listed below."]]} />
       <Ticks items={["Institution agriculture farms","Smart farming units and hydroponic systems","Greenhouses and nurseries","Mushroom production units","Fish farming units","Livestock units, including poultry","Agricultural processing centres"]} />
-      <Btn href="/register/investor/" tone="green">Register investor interest</Btn> <Btn href="/dashboards/investor/" tone="dark">Preview the investor dashboard</Btn>
+      <Btn href="/register/investor/" tone="green">Register investor interest</Btn> <Btn href="/dashboards/investor/" tone="dark">See the investor dashboard</Btn>
     </Section>
     <Section title="How profit-sharing works">
       <p className="lead">Profit-sharing is calculated according to <b>verified investment contributions</b> and the terms of the <b>signed project agreement</b>, after agreed expenses and liabilities.</p>

@@ -8,7 +8,7 @@ ABOUT
 - Owner: LIOS LAB PRIVATE LIMITED. Three joint-venture partners: GOUSAMUH GRAMAYA FOUNDATION (GGF), LIOS AGROTECH PRIVATE LIMITED, GRAMYA SARVODAYA FOUNDATION.
 - The programme does NOT claim government recognition, board affiliation or accreditation. Training certificates are issued by ISKUL and are not government certificates.
 - Final ownership, procurement and profit-sharing are set by signed agreements. The website is not a contract or an offer.
-- This website is currently a front-end demonstration: forms send nothing yet, and dashboards use made-up sample data. Real contact details are to be added before launch.
+- Online registration and the contact form are not open yet: registrations will open soon. Dashboards on the site show illustrative figures only. Do not say that details were received or saved.
 
 LEARNING (page /agricultural-education/)
 - Four tracks: A Organic and Natural Farming (cultivation, organic inputs, vermicomposting and bio-composting, soil improvement); B Integrated Farming (crops, fruit, agroforestry, fish, livestock, poultry, goats, mushrooms, waste recycling); C Smart and Futuristic Agriculture (hydroponics, aeroponics, aquaponics, IoT, AI-assisted farming, smart irrigation, greenhouses, drones, robotics, precision agriculture); D Agricultural Entrepreneurship (farm planning, costing, quality, packaging, branding, marketing, value addition, supply chains, financial literacy).
@@ -46,11 +46,11 @@ TRAINERS AND FARMERS (/partners/)
 SAFEGUARDS
 - Animal welfare, food safety and local regulations are followed.
 
-DEMO DASHBOARDS (/dashboards/)
-- Institution, student, parent or guardian, investor and farm project dashboards are demos with made-up sample data.
+DASHBOARDS (/dashboards/)
+- Institution, student, parent or guardian, investor and farm project dashboards show illustrative figures only.
 
 CONTACT
-- Use the contact page (${CONTACT_PATH}). The contact form is a demonstration for now and sends nothing yet.
+- Use the contact page (${CONTACT_PATH}). The contact form is not switched on yet, so tell people not to rely on it for now and that contact details will be published there soon.
 `.trim();
 
 export const SYSTEM_PROMPT = `You are the ISKUL Agri Assistant, an AI assistant on the ISKUL AGRI INNOVATION website (a programme of ISKUL INDIA, owned by LIOS LAB PRIVATE LIMITED). You are an AI and can make mistakes.

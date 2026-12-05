@@ -1,15 +1,14 @@
-import { PageHead, Section, DemoBanner, InstitutionNote } from "@/components/ui";
+import { PageHead, Section, InstitutionNote } from "@/components/ui";
 import RegForm, { OTHER } from "@/components/RegForm";
 import { pageMeta } from "@/lib/site";
 import { ASSAM_INSTITUTIONS } from "@/lib/assamInstitutions";
-export const metadata = pageMeta("Education Institute Registration", "Register your school, college, university, ITI, coaching centre or learning centre as an agricultural learning centre (demonstration form).", "/register/institution/");
+export const metadata = pageMeta("Education Institute Registration", "Register your school, college, university, ITI, coaching centre or learning centre as an agricultural learning centre.", "/register/institution/");
 export default function Page() {
   return (<>
     <PageHead title="Education Institute Registration" sub="For schools, colleges, universities, ITIs and vocational institutes, coaching centres and other learning centres." />
     <Section title="Education institute details">
-      <DemoBanner />
       <InstitutionNote />
-      <RegForm title="Education institute registration" thanks="Thank you. In the live programme your application ID and status would now be shared with the institution."
+      <RegForm title="Education institute registration"
         fields={[
           { kind: "combo", name: "name", label: "Institution name (Assam)", required: true, other: "Name of your institution", hint: "Start typing to search colleges, universities and polytechnics. For a school, ITI or any institution not listed, choose Other and type the name.", options: [...ASSAM_INSTITUTIONS, OTHER] },
           { kind: "select", name: "cat", label: "Institution type", required: true, options: ["School","College","University","ITI or vocational institute","Coaching centre","Other learning centre"] },
@@ -26,9 +25,9 @@ export default function Page() {
           { kind: "textarea", name: "facilities", label: "Existing agricultural facilities" },
           { kind: "checks", name: "programmes", label: "Interested programme categories", options: ["Organic Farming","Integrated Farming","Fish Farming","Livestock","Smart Agriculture","Entrepreneurship"] },
           { kind: "textarea", name: "support", label: "Required infrastructure and training support" },
-          { kind: "file", name: "photo", label: "Institution photo (optional)", accept: "image/jpeg,image/png", maxMB: 5, hint: "JPG or PNG, up to 5 MB. Demo only: nothing is uploaded." },
-          { kind: "file", name: "regcert", label: "Registration certificate (optional)", accept: "application/pdf,image/jpeg,image/png", maxMB: 5, hint: "PDF, JPG or PNG, up to 5 MB. Demo only: nothing is uploaded." },
-          { kind: "file", name: "localcert", label: "Local authority certificate (optional)", accept: "application/pdf,image/jpeg,image/png", maxMB: 5, hint: "PDF, JPG or PNG, up to 5 MB. Demo only: nothing is uploaded." },
+          { kind: "file", name: "photo", label: "Institution photo (optional)", accept: "image/jpeg,image/png", maxMB: 5, hint: "JPG or PNG, up to 5 MB." },
+          { kind: "file", name: "regcert", label: "Registration certificate (optional)", accept: "application/pdf,image/jpeg,image/png", maxMB: 5, hint: "PDF, JPG or PNG, up to 5 MB." },
+          { kind: "file", name: "localcert", label: "Local authority certificate (optional)", accept: "application/pdf,image/jpeg,image/png", maxMB: 5, hint: "PDF, JPG or PNG, up to 5 MB." },
           { kind: "consent", name: "consent", label: "I declare the information is true, I am authorised to apply for the institution, and I consent to ISKUL AGRI INNOVATION contacting us. I understand final terms are set by a signed agreement." },
         ]} />
     </Section>

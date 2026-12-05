@@ -26,7 +26,7 @@ export default function Page() {
       <Cards small items={[["Online courses & videos","Lessons students can follow in the digital library."],["Practical schedules","Training timetables and trainer allocation."],["Attendance","Attendance records for every session."],["Assignments & assessments","Assignments and practical assessments."],["Final evaluation","A final evaluation at the end of a course."],["Certificates","Training certificates issued by ISKUL. These are not government certificates."]]} />
       <MinorNote />
       <WelfareNote />
-      <p><Btn href="/learning-library/">Digital learning library</Btn> <Btn href="/dashboards/student/" tone="dark">Preview the student dashboard</Btn></p>
+      <p><Btn href="/learning-library/">Digital learning library</Btn> <Btn href="/dashboards/student/" tone="dark">See the student dashboard</Btn></p>
     </Section>
   </>);
 }

@@ -1,14 +1,13 @@
-import { PageHead, Section, DemoBanner, ProcureNote } from "@/components/ui";
+import { PageHead, Section, ProcureNote } from "@/components/ui";
 import RegForm from "@/components/RegForm";
 import { pageMeta } from "@/lib/site";
-export const metadata = pageMeta("Farmer Registration", "Register as a partner farmer (demonstration form).", "/register/farmer/");
+export const metadata = pageMeta("Farmer Registration", "Register as a partner farmer.", "/register/farmer/");
 export default function Page() {
   return (<>
     <PageHead title="Farmer Registration" sub="Join as a partner farmer with ISKUL AGRI INNOVATION." />
     <Section title="Farmer and farm details">
-      <DemoBanner />
       <ProcureNote />
-      <RegForm title="Farmer registration" thanks="Thank you. In the live programme the team would now contact you about training, institution programmes and procurement by LIOS."
+      <RegForm title="Farmer registration"
         fields={[
           { kind: "text", name: "name", label: "Farmer name", required: true },
           { kind: "tel", name: "phone", label: "Phone", required: true },
