@@ -17,7 +17,6 @@ export default function Photo({ slot, priority = false, className = "", caption 
         decoding="async"
         {...(priority ? { fetchPriority: "high" as const } : {})}
       />
-      {placeholder && caption && <figcaption>Placeholder image. Replace images/{slot}-*.webp</figcaption>}
     </figure>
   );
 }

@@ -1,12 +1,11 @@
 import Link from "next/link";
 import { Btn, MinorNote, InvestNote, ProcureNote, WelfareNote } from "@/components/ui";
-import Ticker from "@/components/Ticker";
+import Phases from "@/components/Phases";
 import { IMAGES, pageMeta, type Slot } from "@/lib/site";
 
 export const metadata = pageMeta("Learn Agriculture. Grow at Home. Connect to Markets.", "ISKUL AGRI INNOVATION, a flagship programme of ISKUL INDIA: agricultural education, smart farming, student home farming and market-linked entrepreneurship.", "/");
 metadata.title = { absolute: "ISKUL AGRI INNOVATION | Learn Agriculture. Grow at Home. Connect to Markets." };
 
-const TOPICS = ["Organic farming", "Fish farming", "Dairy and livestock", "Poultry and ducks", "Mushrooms", "Hydroponics", "Agri drones", "Integrated farms", "Home farming", "Market linkage"];
 const BENTO: { href: string; title: string; text: string; slot: Slot; c: string }[] = [
   { href: "/agricultural-education/", title: "Agricultural Education", text: "Five tracks from soil to smart farming.", slot: "agri-farm", c: "t1" },
   { href: "/fish-farming/", title: "ISKUL Fish Farming", text: "Ponds, biofloc, RAS and aquaponics.", slot: "fish", c: "t2" },
@@ -36,11 +35,9 @@ export default function Home() {
         </div>
               </section>
 
-      <Ticker topics={TOPICS} />
-
       <section className="sec">
         <div className="wrap">
-                    <p className="bigquote">Institutions become learning centres. Students learn. Families grow. LIOS buys accepted products.</p>
+                    <p className="bigquote">Institutions teach, families grow, and LIOS buys the products that are accepted.</p>
           <div className="four">
             <div><b>Learn</b>Agriculture, with supervised practical training.</div>
             <div><b>Grow</b>Suitable activities at home, with parents or guardians.</div>
@@ -53,11 +50,11 @@ export default function Home() {
       <section className="sec dark">
         <div className="wrap">
                     <h2>From the classroom to the market</h2>
-          <div className="phases">
+          <Phases>
             <div className="phase"><span className="dot">1</span><h3>In training</h3><p>Enrol through your institution, learn in theory and practice, take the assessment and earn a certificate. Producing goods is never required.</p></div>
             <div className="phase"><span className="dot">2</span><h3>At home</h3><p>Eligible students may apply for a suitable activity and an approved farming plan, with a parent or guardian if under 18.</p></div>
             <div className="phase"><span className="dot">3</span><h3>To market</h3><p>Products are registered and checked. LIOS buys accepted products under written agreements and quality standards. Purchase of every product or quantity is not promised.</p></div>
-          </div>
+          </Phases>
           <p><Btn href="/home-farming/">See all 10 steps</Btn></p>
         </div>
       </section>

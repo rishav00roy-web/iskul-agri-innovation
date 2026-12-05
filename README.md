@@ -16,6 +16,11 @@ Open the site through a server. Double-clicking `out/index.html` will not load s
 - LIOS buys accepted products from students, families, farmers and institutions under written agreements, quality standards and legal requirements. Wording: `ProcureNote` in `components/ui.tsx`. No purchase of any product or quantity is promised, and no returns are guaranteed.
 - Page addresses changed from `school` to `institution` (`/institution-management/`, `/register/institution/`, `/dashboards/institution/`). `vercel.json` redirects the old addresses. On other hosts, small pages at the old addresses forward visitors to the new ones.
 
+## Motion
+- The hero enters once on load; links and buttons answer on hover and press; nothing else moves on scroll except two scrubbed moments (the three phases on the home page and the 10-step path on the home farming page).
+- Those two use GSAP with ScrollTrigger, loaded only on those pages after first paint (about 40 KB gzipped). GSAP is free for commercial use under its "Standard No Charge" licence (it only forbids using it to build a visual animation tool that competes with Webflow). Keep the licence notice if you copy the code.
+- Reduced motion: the path and phases show fully lit, hover movement is off, and nothing animates.
+
 ## Pages (26)
 Home; Agricultural Education; ISKUL Fish Farming; ISKUL Livestock Farming; Integrated Farming (interactive); Student Home Farming (10 steps); Institutions and LIOS Procurement; Investment (illustrative profit-sharing example); Trainer and Farmer Partnership; Digital Learning Library; About (organisation structure); Contact; Registration forms (institution, student, investor, trainer, farmer); Demo dashboards (institution, student, parent, investor, farm project).
 

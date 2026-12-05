@@ -10,18 +10,24 @@ export default function Journey({ steps }: { steps: JStep[] }) {
   useEffect(() => {
     const el = ref.current; if (!el) return;
     const items = Array.from(el.querySelectorAll<HTMLElement>(".pstep"));
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { el.style.setProperty("--p", "1"); items.forEach((i) => i.classList.add("on")); return; }
-    let raf = 0;
-    const f = () => {
-      raf = 0;
-      const r = el.getBoundingClientRect(); const vh = window.innerHeight;
-      const mark = vh * 0.62;
-      el.style.setProperty("--p", String(Math.max(0, Math.min(1, (mark - r.top) / r.height))));
-      items.forEach((i) => i.classList.toggle("on", i.getBoundingClientRect().top < mark));
-    };
-    const on = () => { if (!raf) raf = requestAnimationFrame(f); };
-    f(); window.addEventListener("scroll", on, { passive: true }); window.addEventListener("resize", on);
-    return () => { window.removeEventListener("scroll", on); window.removeEventListener("resize", on); if (raf) cancelAnimationFrame(raf); };
+    let cancelled = false;
+    let undo = () => {};
+    (async () => {
+      const [{ gsap }, { ScrollTrigger }] = await Promise.all([import("gsap"), import("gsap/ScrollTrigger")]);
+      if (cancelled) return;
+      gsap.registerPlugin(ScrollTrigger);
+      const mm = gsap.matchMedia();
+      mm.add("(prefers-reduced-motion: no-preference)", () => {
+        // The line fills as you scroll (scrubbed); each step lights up as it passes the reading line.
+        const fill = { v: 0 };
+        gsap.to(fill, { v: 1, ease: "none", onUpdate: () => el.style.setProperty("--p", String(fill.v)), scrollTrigger: { trigger: el, start: "top 62%", end: "bottom 62%", scrub: 0.4 } });
+        items.forEach((i) => ScrollTrigger.create({ trigger: i, start: "top 62%", onEnter: () => i.classList.add("on"), onLeaveBack: () => i.classList.remove("on") }));
+        return () => items.forEach((i) => i.classList.remove("on"));
+      });
+      mm.add("(prefers-reduced-motion: reduce)", () => { el.style.setProperty("--p", "1"); items.forEach((i) => i.classList.add("on")); });
+      undo = () => mm.revert();
+    })().catch(() => { el.style.setProperty("--p", "1"); items.forEach((i) => i.classList.add("on")); });
+    return () => { cancelled = true; undo(); };
   }, []);
   return (
     <ol className="path" ref={ref}>

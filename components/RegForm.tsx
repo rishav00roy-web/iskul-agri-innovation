@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 
 /** Today as YYYY-MM-DD in the visitor's own time zone. */
 const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
@@ -17,6 +17,9 @@ export type Field =
 export default function RegForm({ title, fields, thanks }: { title: string; fields: Field[]; thanks: string }) {
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [done, setDone] = useState(false);
+  const sumRef = useRef<HTMLDivElement>(null);
+  const [tried, setTried] = useState(0);
+  useEffect(() => { if (tried) sumRef.current?.focus(); }, [tried]);
   const [maxDate, setMaxDate] = useState<string | undefined>(undefined);
   useEffect(() => { setMaxDate(today()); }, []);
 
@@ -42,11 +45,7 @@ export default function RegForm({ title, fields, thanks }: { title: string; fiel
       if (adult !== (age === "18 or older")) errs.age = "This does not match the date of birth.";
     }
     setErrors(errs);
-    if (Object.keys(errs).length) {
-      const first = Object.keys(errs)[0];
-      (e.currentTarget.querySelector(`[name="${first}"]`) as HTMLElement | null)?.focus();
-      return;
-    }
+    if (Object.keys(errs).length) { setTried((n) => n + 1); return; }
     setDone(true);
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
@@ -66,28 +65,39 @@ export default function RegForm({ title, fields, thanks }: { title: string; fiel
   const eid = (n: string) => `e_${n}`;
   return (
     <form className="form wide" onSubmit={submit} noValidate aria-label={title}>
+      {Object.keys(errors).length > 0 && (
+        <div className="errsum full" role="alert" tabIndex={-1} ref={sumRef} aria-labelledby="errsum_t">
+          <h2 id="errsum_t">There is a problem</h2>
+          <ul>{fields.filter((f) => errors[f.name]).map((f) => (
+            <li key={f.name}><a href={`#f_${f.name}`} onClick={(ev) => { ev.preventDefault(); document.getElementById(`f_${f.name}`)?.focus(); }}>{f.kind === "consent" ? "Consent" : f.label.replace(/\s*\(.*\)$/, "")}: {errors[f.name]}</a></li>
+          ))}</ul>
+        </div>
+      )}
       {fields.map((f) => {
         const err = errors[f.name];
-        const aria = { "aria-invalid": err ? true : undefined, "aria-describedby": err ? eid(f.name) : undefined } as const;
-        const em = err && <p className="err" id={eid(f.name)} role="alert">{err}</p>;
+        const hasHint = "hint" in f && !!f.hint;
+        const desc = [hasHint ? `h_${f.name}` : "", err ? eid(f.name) : ""].filter(Boolean).join(" ") || undefined;
+        const req = ("required" in f && f.required) || ("requiredIf" in f && !!f.requiredIf);
+        const aria = { "aria-invalid": err ? true : undefined, "aria-describedby": desc, "aria-required": req ? true : undefined } as const;
+        const em = err && <p className="err" id={eid(f.name)} >{err}</p>;
         const full = ("full" in f && f.full) ? " full" : "";
         switch (f.kind) {
           case "select":
             return <label key={f.name} className={full.trim()}>{f.label}{f.required && " *"}
-              <select name={f.name} defaultValue="" {...aria}><option value="" disabled>Select</option>{f.options.map((o) => <option key={o}>{o}</option>)}</select>{em}</label>;
+              <select name={f.name} id={`f_${f.name}`} defaultValue="" {...aria}><option value="" disabled>Select</option>{f.options.map((o) => <option key={o}>{o}</option>)}</select>{em}</label>;
           case "textarea":
-            return <label key={f.name} className="full">{f.label}{f.required && " *"}<textarea name={f.name} rows={3} {...aria} />{em}</label>;
+            return <label key={f.name} className="full">{f.label}{f.required && " *"}<textarea name={f.name} id={`f_${f.name}`} rows={3} {...aria} />{em}</label>;
           case "checks":
-            return <fieldset key={f.name}><legend>{f.label}</legend><div className="opts">{f.options.map((o) => <label key={o}><input type="checkbox" name={f.name} value={o} />{o}</label>)}</div></fieldset>;
+            return <fieldset key={f.name}><legend>{f.label}</legend><div className="opts">{f.options.map((o) => <label key={o}><input type="checkbox" name={f.name} id={`f_${f.name}`} value={o} />{o}</label>)}</div></fieldset>;
           case "file":
-            return <label key={f.name} className="full">{f.label}{f.required && " *"}<input type="file" name={f.name} {...aria} />
-              <span className="small">{f.hint ?? "Demo only: the file is not uploaded."}</span>{em}</label>;
+            return <label key={f.name} className="full">{f.label}{f.required && " *"}<input type="file" name={f.name} id={`f_${f.name}`} {...aria} aria-describedby={[`h_${f.name}`, err ? eid(f.name) : ""].filter(Boolean).join(" ")} />
+              <span className="small" id={`h_${f.name}`}>{f.hint ?? "Demo only: the file is not uploaded."}</span>{em}</label>;
           case "consent":
-            return <div key={f.name} className="full"><label className="check"><input type="checkbox" name={f.name} {...aria} /><span>{f.label}</span></label>{em}</div>;
+            return <div key={f.name} className="full"><label className="check"><input type="checkbox" name={f.name} id={`f_${f.name}`} {...aria} /><span>{f.label}</span></label>{em}</div>;
           default:
             return <label key={f.name} className={full.trim()}>{f.label}{f.required && " *"}
-              <input type={f.kind} name={f.name} {...aria} {...(f.kind === "number" ? { min: 0 } : {})} {...(f.kind === "date" && maxDate ? { max: maxDate } : {})} />
-              {f.hint && <span className="small">{f.hint}</span>}{em}</label>;
+              <input type={f.kind} name={f.name} id={`f_${f.name}`} {...aria} {...(f.kind === "email" ? { autoComplete: "email" } : f.kind === "tel" ? { autoComplete: "tel" } : {})} {...(f.kind === "number" ? { min: 0 } : {})} {...(f.kind === "date" && maxDate ? { max: maxDate } : {})} />
+              {f.hint && <span className="small" id={`h_${f.name}`}>{f.hint}</span>}{em}</label>;
         }
       })}
       <div className="full">

@@ -1,21 +1,10 @@
 "use client";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 
-/** Fade-and-rise on scroll for section content. Content stays visible if JS is off or motion is reduced. */
+/** Marks the page as script-enabled (used by the floating chip). Scrolling itself moves nothing; motion lives in the hero entrance, hover and press, and one scrubbed moment per page. */
 export function RevealInit() {
-  const path = usePathname();
-  useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
-    const els = Array.from(document.querySelectorAll<HTMLElement>(".sec .wrap > *, .band .wrap > *"));
-    const vh = window.innerHeight;
-    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -8% 0px" });
-    els.forEach((el) => { if (el.getBoundingClientRect().top < vh) el.classList.add("in"); });
-    document.documentElement.classList.add("js");
-    els.forEach((el) => { el.classList.add("rv"); if (!el.classList.contains("in")) io.observe(el); });
-    return () => io.disconnect();
-  }, [path]);
+  useEffect(() => { document.documentElement.classList.add("js"); }, []);
   return null;
 }
 
