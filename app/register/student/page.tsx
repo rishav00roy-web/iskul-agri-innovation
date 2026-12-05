@@ -18,7 +18,7 @@ export default function Page() {
           { kind: "text", name: "sid", label: "Student identification number (if available)" },
           { kind: "text", name: "guardian", label: "Parent or guardian name (required if under 18)", requiredIf: ["age", "Under 18"] },
           { kind: "tel", name: "gphone", label: "Parent or guardian mobile (required if under 18)", requiredIf: ["age", "Under 18"] },
-          { kind: "tel", name: "sphone", label: "Student mobile number (adults)" },
+          { kind: "tel", name: "sphone", label: "Student mobile number (required if 18 or older)", requiredIf: ["age", "18 or older"] },
           { kind: "textarea", name: "address", label: "Address", required: true },
           { kind: "text", name: "district", label: "District", required: true },
           { kind: "text", name: "state", label: "State", required: true },

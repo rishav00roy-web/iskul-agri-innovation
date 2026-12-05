@@ -35,6 +35,12 @@ export default function RegForm({ title, fields, thanks }: { title: string; fiel
       if (f.kind === "date" && String(v) > today()) errs[f.name] = "The date cannot be in the future.";
       if (f.kind === "number" && Number(v) < 0) errs[f.name] = "Enter a number that is zero or more.";
     }
+    // If the form asks both date of birth and an age group, they must agree, so a minor cannot skip guardian consent.
+    const dob = String(fd.get("dob") ?? ""), age = String(fd.get("age") ?? "");
+    if (dob && age && !errs.dob && !errs.age) {
+      const t = today(), adult = Number(t.slice(0, 4)) - Number(dob.slice(0, 4)) - (t.slice(5) < dob.slice(5) ? 1 : 0) >= 18;
+      if (adult !== (age === "18 or older")) errs.age = "This does not match the date of birth.";
+    }
     setErrors(errs);
     if (Object.keys(errs).length) {
       const first = Object.keys(errs)[0];
