@@ -12,7 +12,7 @@ const BENTO: { href: string; title: string; text: string; slot: Slot; c: string 
   { href: "/livestock-farming/", title: "ISKUL Livestock Farming", text: "Cattle, goats, ducks and poultry.", slot: "livestock", c: "t3" },
   { href: "/integrated-farming/", title: "Integrated Farming", text: "How a farm shares water and by-products.", slot: "institution", c: "t4" },
   { href: "/home-farming/", title: "Student Home Farming", text: "Learn in training, grow at home.", slot: "home-garden", c: "t5" },
-  { href: "/learning-library/", title: "Digital Learning Library", text: "Videos and guides by age and level.", slot: "drone-iot", c: "t6" },
+  { href: "/learning-library/", title: "Digital Learning Library", text: "Videos and guides by age and level.", slot: "smart-agri", c: "t6" },
 ];
 
 export default function Home() {
@@ -22,12 +22,12 @@ export default function Home() {
         <div className="wrap hero2_in">
           <div className="hero_t hero2_t">
             <p className="pill_eyebrow">ISKUL AGRI INNOVATION · a flagship programme of ISKUL INDIA</p>
-            <h1>FROM CLASSROOM LEARNING TO REAL-WORLD AGRICULTURE.</h1>
-            <p className="lead">Agricultural education, smart farming, investment and market-linked entrepreneurship for students, education institutions and families.</p>
+            <h1>FROM CLASSROOM TO REAL-WORLD AGRICULTURE.</h1>
+            <p className="lead">Agricultural education, smart farming and market-linked entrepreneurship.</p>
           </div>
           <figure className="hero2_img">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/images/smart-agri-1600.webp" srcSet="/images/smart-agri-800.webp 800w, /images/smart-agri-1600.webp 1600w" sizes="(min-width: 900px) 46vw, 92vw" alt={IMAGES["smart-agri"].alt} width={1600} height={900} fetchPriority="high" />
+            <img src="/images/drone-iot-1600.webp" srcSet="/images/drone-iot-800.webp 800w, /images/drone-iot-1600.webp 1600w" sizes="(min-width: 900px) 46vw, 92vw" alt={IMAGES["drone-iot"].alt} width={1600} height={900} fetchPriority="high" />
           </figure>
         </div>
       </section>
