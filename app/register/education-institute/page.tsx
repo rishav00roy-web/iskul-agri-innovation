@@ -11,7 +11,7 @@ export default function Page() {
       <InstitutionNote />
       <RegForm title="Education institute registration" thanks="Thank you. In the live programme your application ID and status would now be shared with the institution."
         fields={[
-          { kind: "combo", name: "name", label: "Institution name (Assam)", required: true, other: "Name of your institution", hint: "Start typing to search the list, or choose Other if yours is not listed.", options: [...ASSAM_INSTITUTIONS, OTHER] },
+          { kind: "combo", name: "name", label: "Institution name (Assam)", required: true, other: "Name of your institution", hint: "Start typing to search colleges, universities and polytechnics. For a school, ITI or any institution not listed, choose Other and type the name.", options: [...ASSAM_INSTITUTIONS, OTHER] },
           { kind: "select", name: "cat", label: "Institution type", required: true, options: ["School","College","University","ITI or vocational institute","Coaching centre","Other learning centre"] },
           { kind: "text", name: "reg", label: "Registration number (optional)" },
           { kind: "textarea", name: "address", label: "Institution address", required: true },
