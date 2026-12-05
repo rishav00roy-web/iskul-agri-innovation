@@ -5,7 +5,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "preview": "npx --yes serve@14 out -l 3000"
+    "start": "next start"
   },
   "dependencies": {
     "gsap": "^3.15.1",

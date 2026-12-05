@@ -1,14 +1,12 @@
-# ISKUL AGRI INNOVATION: front end (Next.js, static export)
+# ISKUL AGRI INNOVATION: front end (Next.js)
 
-Front end only. There is no backend, database, login, payment or storage. Forms check entries in the browser and show a thank-you message; dashboards are labelled "Demo preview" and use made-up sample data. Needs Node 20 or newer. English only.
+Front end plus one small server route for the AI chat assistant (see below). There is no database, login, payment or storage. Forms check entries in the browser and show a thank-you message; dashboards are labelled "Demo preview" and use made-up sample data. Needs Node 20 or newer. English only.
 
 ## Run it
     npm install
     npm run dev          # live preview at http://localhost:3000
-    npm run build        # writes the static site to ./out
-    npm run preview      # serves ./out at http://localhost:3000 (after a build)
-
-Open the site through a server. Double-clicking `out/index.html` will not load styles.
+    npm run build        # production build (.next)
+    npm start            # serves the build at http://localhost:3000
 
 ## Who it is for, and who buys
 - Open to all education institutions: schools, colleges, universities, ITIs and vocational institutes, coaching centres and other learning centres. The shared wording is in `InstitutionNote` and `MinorNote` in `components/ui.tsx`.
@@ -35,7 +33,7 @@ Home; Agricultural Education; ISKUL Fish Farming; ISKUL Livestock Farming; Integ
 
 ## Putting it on a subdomain later (not done here)
 1. Pick the name (this project assumes `agri.iskulindia.org`) and set it in `lib/site.ts`.
-2. `npm run build`, then upload the `out/` folder to any static host (the same host as the main site, Netlify, Vercel, Cloudflare Pages or GitHub Pages).
+2. Deploy on Vercel (recommended). The site is no longer a pure static export because the chat assistant needs a server route; a static-only host (GitHub Pages, plain file hosting) cannot run it.
 3. In the domain's DNS, add a CNAME record `agri` pointing to the host's address (or an A record, as the host instructs), and add `agri.iskulindia.org` as a custom domain in the host. HTTPS is issued automatically by most hosts.
 4. Link to it from www.iskulindia.org (the main site's Agri Innovation pages).
 No publishing, pushing or DNS change has been made.
@@ -48,3 +46,28 @@ No publishing, pushing or DNS change has been made.
 
 ## Latest changes (v3, on the four-skill design)
 Enrol dropdown in the header (hero has no buttons; Investor and Agriculture Partner shown as Coming soon), Education Institute wording and `/register/education-institute/` (old addresses redirect), searchable Assam institution list in `lib/assamInstitutions.ts` (SAMPLE entries, replace with the real list), Aadhaar required on the student form, student photo and ID optional, optional email and registration number, institution document uploads, Livestock merged with Dairy, Basic Agriculture removed, light colour scheme forced. Astryx is archived on the `astryx` branch.
+
+## AI chat assistant ("Ask AI", bottom right)
+A small widget (`components/ChatWidget.tsx`) calls `app/api/chat/route.ts`, which forwards the conversation to the Groq chat completions API. The key stays on the server: it is never in the code, the repo or the browser.
+
+- **Model and limits:** `lib/chat-config.ts` (model name `GROQ_MODEL`, message length, message count, rate limits, timeout). Check https://console.groq.com/docs/models for current models.
+- **What it may say:** `lib/chat-knowledge.ts` holds a compact summary of the site and the rules (no guaranteed returns, no purchase promises, voluntary student participation, no recognition claims, no sensitive data, no revealing instructions). Update the summary when pages change.
+- **Protection:** 500 characters per message, 10 user messages per chat, per-IP rate limit (8 per minute, 60 per hour; kept in memory, so it is best effort on serverless hosting), 20 s timeout, same-origin requests only, numbers that look like Aadhaar/card/PAN/UPI are never forwarded to the model, friendly error messages, nothing stored (chats exist only in the visitor's browser tab). Add a stronger limiter (for example Vercel WAF rate limiting or Upstash) if traffic grows.
+- **Hosting change:** `output: "export"` was removed from `next.config.mjs`, otherwise the API route cannot exist. All pages are still pre-rendered at build time and served as static files; `/api/chat` is the only server-run part. `vercel.json` redirects are unchanged.
+
+### Add the key on Vercel
+1. Create a key at https://console.groq.com/keys (name it e.g. `iskul-agri-site`).
+2. In Vercel: your project > **Settings** > **Environment Variables**.
+3. Name `GROQ_API_KEY`, paste the key as the value, tick Production (and Preview if wanted), tick **Sensitive** if offered, **Save**.
+4. **Redeploy** (Deployments > the latest > Redeploy). Environment variables only apply to new deployments.
+5. Open the site, click **Ask AI**, and ask a question.
+
+### Run locally
+Copy `.env.example` to `.env.local` (git ignores it), put the key after `GROQ_API_KEY=`, then `npm run dev`. With no key the widget shows "The assistant is not switched on yet". For UI testing without a key, set `CHAT_MOCK=1` in `.env.local` (works only in `npm run dev`, never in production).
+
+### Rotate the key
+1. Create a new key in the Groq console.
+2. In Vercel, edit `GROQ_API_KEY` and paste the new value, then redeploy.
+3. Check the assistant answers, then **delete the old key** in the Groq console.
+4. Update your local `.env.local`.
+Rotate straight away if a key was ever pasted in a chat, email, screenshot or commit. Never put the key in code, the README or a `NEXT_PUBLIC_` variable (those are sent to the browser).
