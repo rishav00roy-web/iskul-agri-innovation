@@ -1,22 +1,24 @@
 import { PageHead, Section, DemoBanner, MinorNote } from "@/components/ui";
 import RegForm from "@/components/RegForm";
 import { pageMeta } from "@/lib/site";
-export const metadata = pageMeta("Student Registration", "Enrol as a student in ISKUL Agri Innovation training (demonstration form).", "/register/student/");
+export const metadata = pageMeta("Student Registration", "Enrol as a student in ISKUL Agri Innovation training through your school, college or other institution (demonstration form).", "/register/student/");
 export default function Page() {
   return (<>
-    <PageHead title="Student Registration" sub="Enrol in agricultural training through a participating school." />
+    <PageHead title="Student Registration" sub="Enrol in agricultural training through a participating institution." />
     <Section title="Student details">
       <DemoBanner />
       <MinorNote />
-      <RegForm title="Student registration" thanks="Thank you. In the live programme, the school and your parent or guardian would now be contacted about your enrolment."
+      <RegForm title="Student registration" thanks="Thank you. In the live programme, your institution would now be contacted about your enrolment, and your parent or guardian too if you are under 18."
         fields={[
           { kind: "text", name: "name", label: "Student full name", required: true },
           { kind: "date", name: "dob", label: "Date of birth", required: true },
-          { kind: "text", name: "class", label: "Class", required: true },
-          { kind: "text", name: "school", label: "School", required: true },
+          { kind: "select", name: "age", label: "The student is", required: true, options: ["Under 18","18 or older"] },
+          { kind: "text", name: "institution", label: "Institution (school, college, ITI or other)", required: true },
+          { kind: "text", name: "class", label: "Class, course or year", required: true },
           { kind: "text", name: "sid", label: "Student identification number (if available)" },
-          { kind: "text", name: "guardian", label: "Parent or guardian name", required: true },
-          { kind: "tel", name: "gphone", label: "Parent or guardian mobile number", required: true },
+          { kind: "text", name: "guardian", label: "Parent or guardian name (required if under 18)", requiredIf: ["age", "Under 18"] },
+          { kind: "tel", name: "gphone", label: "Parent or guardian mobile (required if under 18)", requiredIf: ["age", "Under 18"] },
+          { kind: "tel", name: "sphone", label: "Student mobile number (adults)" },
           { kind: "textarea", name: "address", label: "Address", required: true },
           { kind: "text", name: "district", label: "District", required: true },
           { kind: "text", name: "state", label: "State", required: true },
@@ -24,7 +26,7 @@ export default function Page() {
           { kind: "textarea", name: "exp", label: "Previous agricultural experience (if any)" },
           { kind: "select", name: "prog", label: "Preferred training programme", required: true, options: ["Basic Agriculture","Organic and Natural Farming","Integrated Farming","Smart Agriculture","Agricultural Entrepreneurship"] },
           { kind: "file", name: "photo", label: "Photograph (only where necessary)", hint: "Optional. Demo only: nothing is uploaded." },
-          { kind: "consent", name: "consent", label: "I am the parent or guardian, and I consent to this student taking part. I understand participation is voluntary and that my child will not be required to produce goods for training or a certificate." },
+          { kind: "consent", name: "consent", label: "Consent. If the student is under 18, I am the parent or guardian and I consent to the student taking part. If the student is 18 or older, I am the student and I give my own consent. Participation is voluntary, and the student will not be required to produce goods for training or a certificate." },
         ]} />
     </Section>
   </>);

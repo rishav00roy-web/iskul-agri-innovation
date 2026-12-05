@@ -21,7 +21,7 @@ export function RevealInit() {
 
 /** Floating "register interest" chip, shown after scrolling on larger screens. */
 export function EnquireChip() {
-  const [show, setShow] = useState(false);
+  const [show, setShow] = useState(true);
   useEffect(() => {
     const f = () => setShow(window.scrollY > 700);
     f(); window.addEventListener("scroll", f, { passive: true });
@@ -53,17 +53,4 @@ export function Carousel({ label, children }: { label: string; children: ReactNo
       </div>
     </div>
   );
-}
-
-/** Writes scroll position to a CSS variable for the gentle hero parallax. Does nothing if motion is reduced. */
-export function ScrollFx() {
-  useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    let raf = 0;
-    const f = () => { raf = 0; document.documentElement.style.setProperty("--sy", String(Math.min(window.scrollY, 1200))); };
-    const on = () => { if (!raf) raf = requestAnimationFrame(f); };
-    window.addEventListener("scroll", on, { passive: true });
-    return () => { window.removeEventListener("scroll", on); if (raf) cancelAnimationFrame(raf); };
-  }, []);
-  return null;
 }

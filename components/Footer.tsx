@@ -19,7 +19,7 @@ export default function Footer() {
           ))}
         </div>
         <p className="small legal">
-          ISKUL AGRI INNOVATION does not claim government recognition, board affiliation or accreditation. No returns are guaranteed and no purchase of any product or quantity is promised. Final ownership, IP, procurement and profit-sharing follow signed agreements. Student participation is voluntary and supervised, with parent or guardian consent for minors. &copy; 2026 ISKUL INDIA. <a href="https://www.iskulindia.org">www.iskulindia.org</a>
+          ISKUL AGRI INNOVATION does not claim government recognition, board affiliation or accreditation. No returns are guaranteed. LIOS buys accepted products under written agreements, and no purchase of any product or quantity is promised. Final ownership, IP, procurement and profit-sharing follow signed agreements. Student participation is voluntary and supervised, with parent or guardian consent for minors and own consent for adult students. &copy; 2026 ISKUL INDIA. <a href="https://www.iskulindia.org">www.iskulindia.org</a>
         </p>
       </div>
     </footer>

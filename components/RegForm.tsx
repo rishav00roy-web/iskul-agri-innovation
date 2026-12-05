@@ -6,7 +6,7 @@ const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(
 import { DemoBadge } from "@/components/ui";
 
 export type Field =
-  | { kind: "text" | "email" | "tel" | "date" | "number"; name: string; label: string; required?: boolean; full?: boolean; hint?: string }
+  | { kind: "text" | "email" | "tel" | "date" | "number"; name: string; label: string; required?: boolean; requiredIf?: [string, string]; full?: boolean; hint?: string }
   | { kind: "select"; name: string; label: string; options: string[]; required?: boolean; full?: boolean }
   | { kind: "textarea"; name: string; label: string; required?: boolean; full?: boolean }
   | { kind: "checks"; name: string; label: string; options: string[] }
@@ -27,7 +27,8 @@ export default function RegForm({ title, fields, thanks }: { title: string; fiel
     for (const f of fields) {
       const v = f.kind === "checks" ? fd.getAll(f.name).length : f.kind === "file" ? (fd.get(f.name) as File | null)?.name : String(fd.get(f.name) ?? "").trim();
       if (f.kind === "consent") { if (!fd.get(f.name)) errs[f.name] = "Please tick this box to continue."; continue; }
-      if ("required" in f && f.required && !v) { errs[f.name] = "This field is required."; continue; }
+      const need = ("required" in f && f.required) || ("requiredIf" in f && f.requiredIf && String(fd.get(f.requiredIf[0]) ?? "") === f.requiredIf[1]);
+      if (need && !v) { errs[f.name] = "This field is required."; continue; }
       if (!v) continue;
       if (f.kind === "email" && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(v))) errs[f.name] = "Enter a valid email address.";
       if (f.kind === "tel") { const d = String(v).replace(/\D/g, ""); if (!/^[+]?[0-9\s-]+$/.test(String(v)) || d.length < 10 || d.length > 12) errs[f.name] = "Enter a valid phone number with 10 to 12 digits."; }

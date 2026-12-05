@@ -4,7 +4,7 @@ import { pageMeta } from "@/lib/site";
 export const metadata = pageMeta("Trainer and Expert Registration", "Register as an agriculture trainer or expert (demonstration form).", "/register/trainer/");
 export default function Page() {
   return (<>
-    <PageHead title="Trainer and Expert Registration" sub="Share your agricultural expertise with schools and students." />
+    <PageHead title="Trainer and Expert Registration" sub="Share your agricultural expertise with institutions and students." />
     <Section title="Your profile">
       <DemoBanner />
       <RegForm title="Trainer registration" thanks="Thank you. In the live programme your documents would now be verified and you could follow your application status."
@@ -18,7 +18,7 @@ export default function Page() {
           { kind: "number", name: "years", label: "Years of experience", required: true },
           { kind: "textarea", name: "spec", label: "Specialisation", required: true },
           { kind: "file", name: "docs", label: "Documents for verification" },
-          { kind: "consent", name: "consent", label: "I declare the information is true and agree that my documents may be verified. I understand I will work with children only under school supervision and child-protection rules." },
+          { kind: "consent", name: "consent", label: "I declare the information is true and agree that my documents may be verified. I understand I will work with children only under institution supervision and child-protection rules." },
         ]} />
     </Section>
   </>);

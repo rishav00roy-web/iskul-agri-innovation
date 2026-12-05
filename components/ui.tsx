@@ -83,14 +83,20 @@ export const InvestNote = () => (
 );
 
 export const ProcureNote = () => (
-  <Notice title="Procurement">
-    LIOS does not promise that every product or any particular quantity will be purchased. Procurement depends on quality, safety, demand and the signed agreement.
+  <Notice title="LIOS buys accepted products">
+    LIOS purchases accepted products from students, families, farmers and institutions under written agreements, published quality standards, food-safety rules and legal requirements. LIOS does not promise that every product or any particular quantity will be purchased.
+  </Notice>
+);
+
+export const InstitutionNote = () => (
+  <Notice title="For every kind of education institution" green>
+    ISKUL AGRI INNOVATION is open to schools, colleges, universities, ITIs and vocational institutes, coaching centres and other learning centres. Terms depend on each institution and are set out in a signed agreement.
   </Notice>
 );
 
 export const MinorNote = () => (
   <Notice title="Students, parents and guardians" green>
-    Parent or guardian consent is required for every student under 18. Participation is <b>voluntary</b>, supervised and age-appropriate. Students are <b>never required</b> to produce goods to take part in training or to receive a certificate. We follow child-labour laws.
+    Parent or guardian consent is required for every student under 18. Students aged 18 or older give their own consent. Participation is <b>voluntary</b>, supervised and age-appropriate. Students are <b>never required</b> to produce goods to take part in training or to receive a certificate. We follow child-labour laws.
   </Notice>
 );
 

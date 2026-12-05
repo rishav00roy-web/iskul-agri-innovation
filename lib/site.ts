@@ -16,19 +16,19 @@ export const NAV: NavGroup[] = [
     { href: "/learning-library/", label: "Digital Learning Library" } ] },
   { label: "Programmes", items: [
     { href: "/home-farming/", label: "Student Home Farming" },
-    { href: "/school-management/", label: "Schools & LIOS Procurement" },
+    { href: "/institution-management/", label: "Institutions & LIOS Procurement" },
     { href: "/investment/", label: "Investment Partnership" },
     { href: "/partners/", label: "Trainer & Farmer Partners" } ] },
   { label: "Join", items: [
     { href: "/register/", label: "Registration Forms" },
     { href: "/register/student/", label: "Enrol as a Student" },
-    { href: "/register/school/", label: "Register Your School" },
+    { href: "/register/institution/", label: "Register Your Institution" },
     { href: "/register/investor/", label: "Become an Investor" },
     { href: "/register/trainer/", label: "Join as Trainer" },
     { href: "/register/farmer/", label: "Join as Farmer" } ] },
   { label: "Demo Dashboards", items: [
     { href: "/dashboards/", label: "All Dashboards" },
-    { href: "/dashboards/school/", label: "School" },
+    { href: "/dashboards/institution/", label: "Institution" },
     { href: "/dashboards/student/", label: "Student" },
     { href: "/dashboards/parent/", label: "Parent / Guardian" },
     { href: "/dashboards/investor/", label: "Investor" },
@@ -66,7 +66,7 @@ export const IMAGES: Record<Slot, { alt: string; placeholder?: boolean }> = {
   "drone-iot": { alt: "A teacher showing a small drone to students with tablets beside a school vegetable plot" },
   teacher: { alt: "A smiling teacher standing in front of a whiteboard in her classroom" },
   "learning-centre": { alt: "Adult learners practising on laptops at a community learning centre" },
-  partnership: { alt: "Placeholder image: school leaders, farmers and community partners meeting", placeholder: true },
+  partnership: { alt: "Placeholder image: institution leaders, farmers and community partners meeting", placeholder: true },
   fish: { alt: "Placeholder image: fish pond with students and a trainer", placeholder: true },
   livestock: { alt: "Placeholder image: dairy and goat shed with a trainer", placeholder: true },
 };
