@@ -45,9 +45,3 @@ No publishing, pushing or DNS change has been made.
 - Add real contact details and the written procurement policy (quality standards, pricing, quantities, collection and payment timelines are placeholders).
 - Replace the placeholder images and logo (the logo is a cropped screenshot).
 - Have a lawyer review the investment, child-protection and procurement wording.
-
-## Astryx (branch `astryx`)
-Adopted: brand theme built to static CSS (`theme/agriTheme.ts`, rebuild with `npx astryx theme build theme/agriTheme.ts`), `<Theme>` + `<LinkProvider>`, Banner (notices), Badge, Button, form fields (TextInput, TextArea, NumberInput, DateInput, Selector, CheckboxList, FileInput), Table, ProgressBar.
-Kept custom: floating header and circle menu, hero, cards, journey/phases (GSAP), diagram, dashboard shell, footer. Site CSS sits in `@layer site`, after Astryx layers.
-Not used: AppShell/page layout components (they conflict with the brand layout). Astryx is MIT licensed.
-To go back: `git checkout main` (commit 2f96a7e plus checkbox fix) or use the iskulagri-next-fallback copy.
