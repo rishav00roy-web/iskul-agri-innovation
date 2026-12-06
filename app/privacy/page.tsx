@@ -15,7 +15,7 @@ export default function Page() {
       <ul>
         <li><b>Students:</b> name, date of birth, age group, institution, class or course, address, district and state, interests and experience, and a mobile number or email address.</li>
         <li><b>Parents and guardians:</b> name and mobile number, for students under 18.</li>
-        <li><b>Aadhaar number:</b> asked only to confirm a student&apos;s identity. It is masked as you type, and we will never show it publicly or use it for anything else.</li>
+        <li><b>Aadhaar number:</b> asked only to confirm a student&apos;s identity. The number is masked as you type, and the student uploads a masked copy of the Aadhaar card with the first 8 digits hidden. We will never show either publicly or use them for anything else.</li>
         <li><b>Photos and documents:</b> a student photograph and school or institution ID, an institution photo, registration certificate or local authority certificate, and documents from trainers and investors.</li>
         <li><b>Education institutes, trainers, farmers and investors:</b> the contact, organisation, farm or investment details asked for on each form.</li>
         <li><b>Chat messages:</b> what you type into the Ask AI assistant.</li>

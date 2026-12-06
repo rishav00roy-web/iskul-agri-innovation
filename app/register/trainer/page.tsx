@@ -6,7 +6,7 @@ export default function Page() {
   return (<>
     <PageHead title="Trainer and Expert Registration" sub="Share your agricultural expertise with institutions and students." />
     <Section title="Your profile">
-      <RegForm title="Trainer registration"
+      <RegForm closed title="Trainer registration"
         fields={[
           { kind: "text", name: "name", label: "Full name", required: true },
           { kind: "email", name: "email", label: "Email (optional)" },

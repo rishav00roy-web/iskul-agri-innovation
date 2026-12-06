@@ -24,10 +24,14 @@ export function Cards({ items, small }: { items: [string, string][]; small?: boo
   );
 }
 
-export function Teasers({ items }: { items: { href: string; title: string; text: string }[] }) {
+export function Teasers({ items }: { items: { href: string; title: string; text: string; soon?: boolean }[] }) {
   return (
     <div className="grid">
-      {items.map((i) => (
+      {items.map((i) => i.soon ? (
+        <div className="card soon_card" key={i.href} aria-disabled="true">
+          <h3>{i.title}</h3><p>{i.text}</p><span className="soon_tag">Coming soon</span>
+        </div>
+      ) : (
         <Link className="card link" href={i.href} key={i.href}>
           <h3>{i.title}</h3><p>{i.text}</p><span className="plus">Learn more</span>
         </Link>
@@ -65,6 +69,11 @@ export function PageHead({ title, sub }: { title: string; sub: string }) {
       </div>
     </header>
   );
+}
+
+/** A greyed-out button for something that is not open yet. Not a link and not focusable. */
+export function SoonBtn({ children }: { children: ReactNode }) {
+  return <span className="btn soon_btn" aria-disabled="true">{children} <small>Coming soon</small></span>;
 }
 
 export function Btn({ href, children, tone }: { href: string; children: ReactNode; tone?: "green" | "ghost" | "dark" }) {

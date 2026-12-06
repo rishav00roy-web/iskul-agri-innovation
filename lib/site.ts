@@ -33,8 +33,8 @@ export const NAV: NavGroup[] = [
     { href: "/register/student/", label: "Enrol as a Student" },
     { href: "/register/education-institute/", label: "Register Your Education Institute" },
     { href: "/register/investor/", label: "Become an Investor", soon: true },
-    { href: "/register/trainer/", label: "Join as a Trainer" },
-    { href: "/register/farmer/", label: "Join as a Farmer" } ] },
+    { href: "/register/trainer/", label: "Join as a Trainer", soon: true },
+    { href: "/register/farmer/", label: "Join as a Farmer", soon: true } ] },
   { label: "Dashboards", items: [
     { href: "/dashboards/", label: "All Dashboards" },
     { href: "/dashboards/institution/", label: "Education Institute" },

@@ -77,8 +77,8 @@ export default function Home() {
           <div className="join4">
             <Link className="jcard a" href="/register/education-institute/"><h3>Education institutes</h3><p>Schools, colleges, ITIs, coaching centres and other learning centres.</p><span className="plus">Register your institution</span></Link>
             <Link className="jcard b" href="/investment/"><h3>Investors</h3><p>Voluntary, contract-based partnerships.</p><span className="plus">Investment</span></Link>
-            <Link className="jcard c" href="/partners/"><h3>Trainers</h3><p>Teach what you know to students and farmers.</p><span className="plus">Join as a trainer</span></Link>
-            <Link className="jcard d" href="/register/farmer/"><h3>Farmers</h3><p>Train, work with institutions and sell to LIOS.</p><span className="plus">Join as a farmer</span></Link>
+            <Link className="jcard c" href="/partners/"><h3>Trainers</h3><p>Teach what you know to students and farmers.</p><span className="plus">Learn more</span></Link>
+            <div className="jcard d soon_card" aria-disabled="true"><h3>Farmers</h3><p>Train, work with institutions and sell to LIOS.</p><span className="soon_tag">Join as a farmer: coming soon</span></div>
           </div>
         </div>
       </section>

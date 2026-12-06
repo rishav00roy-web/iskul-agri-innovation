@@ -41,7 +41,7 @@ INVESTMENT (/investment/)
 - Investor registration is shown as "Coming soon".
 
 TRAINERS AND FARMERS (/partners/)
-- Trainers and experts (agronomists, horticulture, fish, veterinary and livestock, smart agriculture, entrepreneurs) can register at /register/trainer/. Farmers can register at /register/farmer/. LIOS buys farmers' products that meet its quality and safety standards, under signed agreements. "Join as an Agriculture Partner" is shown as "Coming soon".
+- Trainers and experts (agronomists, horticulture, fish, veterinary and livestock, smart agriculture, entrepreneurs) will be able to register soon (trainer and farmer registration is shown as "Coming soon"). Farmers will be able to register soon too. LIOS buys farmers' products that meet its quality and safety standards, under signed agreements. "Join as an Agriculture Partner" is shown as "Coming soon".
 
 SAFEGUARDS
 - Animal welfare, food safety and local regulations are followed.

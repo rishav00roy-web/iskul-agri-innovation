@@ -7,7 +7,7 @@ export default function Page() {
     <PageHead title="Farmer Registration" sub="Join as a partner farmer with AGRIKUL." />
     <Section title="Farmer and farm details">
       <ProcureNote />
-      <RegForm title="Farmer registration"
+      <RegForm closed title="Farmer registration"
         fields={[
           { kind: "text", name: "name", label: "Farmer name", required: true },
           { kind: "tel", name: "phone", label: "Phone", required: true },

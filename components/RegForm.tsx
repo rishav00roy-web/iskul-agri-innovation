@@ -1,5 +1,6 @@
 "use client";
 import Link from "next/link";
+import Combo from "./Combo";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 
 /** Today as YYYY-MM-DD in the visitor's own time zone. */
@@ -18,7 +19,20 @@ export type Field =
   | { kind: "consent"; name: string; label: string };
 
 /** Registration form: validates in the browser. Submission is not connected yet, so it never claims that details were received. */
-export default function RegForm({ title, fields, variant }: { title: string; fields: Field[]; variant?: "contact" }) {
+/** `closed` forms are listed on the site but cannot be filled in yet: a short notice shows instead. */
+export default function RegForm(props: { title: string; fields: Field[]; variant?: "contact"; closed?: boolean }) {
+  if (props.closed) {
+    return (
+      <div className="thanks" role="status">
+        <h2>Registration opens soon</h2>
+        <p>This registration is not open yet. Please check back soon. In the meantime, you can reach the team through the <Link href="/contact/">Contact page</Link>.</p>
+      </div>
+    );
+  }
+  return <RegFormInner {...props} />;
+}
+
+function RegFormInner({ title, fields, variant }: { title: string; fields: Field[]; variant?: "contact" }) {
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [done, setDone] = useState(false);
   const sumRef = useRef<HTMLDivElement>(null);
@@ -99,10 +113,9 @@ export default function RegForm({ title, fields, variant }: { title: string; fie
               <select name={f.name} id={`f_${f.name}`} defaultValue="" {...aria}><option value="" disabled>Select</option>{f.options.map((o) => <option key={o}>{o}</option>)}</select>{em}</label>;
           case "combo": {
             const oe = errors[f.name + "_other"];
-            return <div key={f.name} className={full.trim()}><label>{f.label}{f.required && " *"}
-              <input type="text" name={f.name} id={`f_${f.name}`} list={`l_${f.name}`} autoComplete="off" placeholder="Start typing to search" value={combo[f.name] ?? ""} onChange={(e) => setCombo((o) => ({ ...o, [f.name]: e.target.value }))} {...aria} />
-              <datalist id={`l_${f.name}`}>{f.options.map((o) => <option key={o} value={o} />)}</datalist>
-              {f.hint && <span className="small" id={`h_${f.name}`}>{f.hint}</span>}{em}</label>
+            return <div key={f.name} className={`cfield${full}`}><label htmlFor={`f_${f.name}`}>{f.label}{f.required && " *"}</label>
+              <Combo id={`f_${f.name}`} name={f.name} value={combo[f.name] ?? ""} onChange={(v) => setCombo((o) => ({ ...o, [f.name]: v }))} options={f.options} other={OTHER} aria={aria} />
+              {f.hint && <span className="small" id={`h_${f.name}`}>{f.hint}</span>}{em}
               {combo[f.name] === OTHER && <div className="other"><label>{f.other} *<input type="text" name={`${f.name}_other`} id={`f_${f.name}_other`} aria-required="true" aria-invalid={oe ? true : undefined} aria-describedby={oe ? eid(f.name + "_other") : undefined} />{oe && <p className="err" id={eid(f.name + "_other")}>{oe}</p>}</label></div>}</div>;
           }
           case "textarea":

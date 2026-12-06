@@ -10,7 +10,7 @@ export default function Page() {
       <InstitutionNote />
       <RegForm title="Education institute registration"
         fields={[
-          { kind: "combo", name: "name", label: "Institution name (Assam)", required: true, other: "Name of your institution", hint: "Start typing to search colleges, universities and polytechnics. For a school, ITI or any institution not listed, choose Other and type the name.", options: [...ASSAM_INSTITUTIONS, OTHER] },
+          { kind: "combo", name: "name", label: "Institution name (Assam)", required: true, other: "Name of your institution", hint: "Click or start typing to search colleges, universities and polytechnics. For a school, ITI or any institution not listed, choose Other and type the name.", options: [...ASSAM_INSTITUTIONS, OTHER] },
           { kind: "select", name: "cat", label: "Institution type", required: true, options: ["School","College","University","ITI or vocational institute","Coaching centre","Other learning centre"] },
           { kind: "text", name: "reg", label: "Registration number (optional)" },
           { kind: "textarea", name: "address", label: "Institution address", required: true },

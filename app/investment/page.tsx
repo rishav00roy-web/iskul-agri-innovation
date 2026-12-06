@@ -1,4 +1,4 @@
-import { PageHead, Section, Cards, Ticks, Btn, InvestNote, AgreementNote, Notice } from "@/components/ui";
+import { PageHead, Section, Cards, Ticks, Btn, SoonBtn, InvestNote, AgreementNote, Notice } from "@/components/ui";
 import { pageMeta } from "@/lib/site";
 export const metadata = pageMeta("AGRIKUL Investment Partnership", "Voluntary, contract-based agricultural investment partnerships. No guaranteed or fixed returns; risks disclosed.", "/investment/");
 const rows: [string, string, string, string][] = [["LIOS", "₹10,00,000", "50%", "₹2,50,000"], ["Institution Management A", "₹6,00,000", "30%", "₹1,50,000"], ["Institution Management B", "₹4,00,000", "20%", "₹1,00,000"]];
@@ -9,7 +9,7 @@ export default function Page() {
     <Section title="Investment models" alt>
       <Cards items={[["A. LIOS Investment Partnership","Investment in agricultural infrastructure, technology, equipment, production units and project expansion."],["B. Institution Management Investment Partnership","Participating institutions or their management organisations may contribute approved financial resources, infrastructure, land access or other agreed resources."],["C. Joint Investment Projects","LIOS and participating institution management organisations may jointly set up projects such as those listed below."]]} />
       <Ticks items={["Institution agriculture farms","Smart farming units and hydroponic systems","Greenhouses and nurseries","Mushroom production units","Fish farming units","Livestock units, including poultry","Agricultural processing centres"]} />
-      <Btn href="/register/investor/" tone="green">Register investor interest</Btn> <Btn href="/dashboards/investor/" tone="dark">See the investor dashboard</Btn>
+      <SoonBtn>Register investor interest</SoonBtn> <Btn href="/dashboards/investor/" tone="dark">See the investor dashboard</Btn>
     </Section>
     <Section title="How profit-sharing works">
       <p className="lead">Profit-sharing is calculated according to <b>verified investment contributions</b> and the terms of the <b>signed project agreement</b>, after agreed expenses and liabilities.</p>

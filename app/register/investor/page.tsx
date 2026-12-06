@@ -7,7 +7,7 @@ export default function Page() {
     <PageHead title="Investor Registration" sub="Express your interest. This is not an offer, an agreement or a commitment." />
     <Section title="Investor details">
       <InvestNote />
-      <RegForm title="Investor registration"
+      <RegForm closed title="Investor registration"
         fields={[
           { kind: "text", name: "name", label: "Investor or organisation name", required: true },
           { kind: "select", name: "type", label: "Investor type", required: true, options: ["Individual","Company","Education institution or its management","Foundation or trust","Other"] },
