@@ -27,7 +27,7 @@ export default function Page() {
       ]} />
     </Section>
     <Section title="Suggested home farming activities">
-      <Chips items={["Vegetable cultivation","Kitchen gardening","Nursery and seedlings","Mushroom cultivation","Fruit cultivation","Small-scale fish farming","Duck and poultry farming","Goat farming","Compost production","Other suitable family-supported activities"]} />
+      <Chips items={["Vegetable cultivation","Kitchen gardening","Nursery and seedlings","Fruit cultivation","Livestock (fish, poultry, ducks and goats)","Compost production","Other suitable family-supported activities"]} />
       <p><Btn href="/dashboards/student/" tone="dark">See the student dashboard</Btn> <Btn href="/dashboards/parent/" tone="dark">See the parent dashboard</Btn></p>
     </Section>
   </>);

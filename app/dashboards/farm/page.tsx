@@ -11,7 +11,7 @@ export default function Page() {
         <Box title="Livestock records"><Table head={["Species","Number","Vaccination"]} rows={[["Goats","12",<Pill key="a">Up to date</Pill>],["Poultry","10",<Pill key="b" tone="amber">Due</Pill>],["Cattle","2",<Pill key="c">Up to date</Pill>]]} /></Box>
       </div>
       <div className="twocol">
-        <Box title="Crop plan and harvest"><Prog pct={60} label="Vegetable season plan" /><Prog pct={30} label="Mushroom batch" /></Box>
+        <Box title="Crop plan and harvest"><Prog pct={60} label="Vegetable season plan" /><Prog pct={30} label="Seedling nursery" /></Box>
         <Box title="Feed and inputs"><Table head={["Input","Stock"]} rows={[["Fish feed","40 kg"],["Goat feed","95 kg"],["Compost","300 kg"]]} /></Box>
       </div>
       <Box title="Monthly harvest (kg)"><Bars data={[["Jul",40],["Aug",75],["Sep",110],["Oct",95]]} label="Harvest in kilograms" unit="" /></Box>

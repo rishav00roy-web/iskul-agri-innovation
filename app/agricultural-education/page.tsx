@@ -13,7 +13,7 @@ export default function Page() {
     </Section>
     <Section title="A. Organic and Natural Farming" alt><Cards small items={[["Cultivation","Organic cultivation and natural farming practices."],["Organic inputs","Preparing and using organic inputs."],["Composting","Vermicomposting and bio-composting."],["Soil improvement","Sustainable agriculture and soil improvement."]]} /></Section>
     <Section title="B. Integrated Farming">
-      <Ticks items={["Crop cultivation, fruit cultivation and agroforestry","Fish farming and livestock integration","Livestock farming, including goats and poultry","Mushroom cultivation","Waste recycling"]} />
+      <Ticks items={["Crop cultivation, fruit cultivation and agroforestry","Livestock farming, including fish, poultry, ducks and goats","Waste recycling"]} />
       <Btn href="/integrated-farming/">Explore the interactive illustration</Btn>
     </Section>
     <Section title="C. Smart and Futuristic Agriculture" alt>
