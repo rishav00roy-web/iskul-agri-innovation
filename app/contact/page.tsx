@@ -1,7 +1,7 @@
 import { PageHead, Section } from "@/components/ui";
 import RegForm from "@/components/RegForm";
 import { pageMeta } from "@/lib/site";
-export const metadata = pageMeta("Contact", "Send a question about ISKUL Agri Innovation.", "/contact/");
+export const metadata = pageMeta("Contact", "Send a question about AGRIKUL.", "/contact/");
 export default function Page() {
   return (<>
     <PageHead title="Contact" sub="Questions about institutions, students, investment or partnerships." />

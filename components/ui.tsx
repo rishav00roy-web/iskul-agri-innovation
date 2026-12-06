@@ -85,7 +85,7 @@ export const ProcureNote = () => (
 
 export const InstitutionNote = () => (
   <Notice title="For every kind of education institution" green>
-    ISKUL AGRI INNOVATION is open to schools, colleges, universities, ITIs and vocational institutes, coaching centres and other learning centres. Terms depend on each institution and are set out in a signed agreement.
+    AGRIKUL is open to schools, colleges, universities, ITIs and vocational institutes, coaching centres and other learning centres. Terms depend on each institution and are set out in a signed agreement.
   </Notice>
 );
 

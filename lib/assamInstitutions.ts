@@ -10,7 +10,7 @@
  * use the "Other (type the name)" option in the form. Add more entries under any type below.
  *
  * This is only a convenience list for typing faster. Appearing here does not mean the institution
- * is a partner of, or recognised by, ISKUL AGRI INNOVATION.
+ * is a partner of, or recognised by, AGRIKUL.
  */
 type Group = { type: string; names: string[] };
 

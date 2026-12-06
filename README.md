@@ -1,4 +1,4 @@
-# ISKUL AGRI INNOVATION: front end (Next.js)
+# AGRIKUL: front end (Next.js)
 
 Front end plus one small server route for the AI chat assistant (see below). There is no database, login, payment or storage. Forms check entries in the browser and show a thank-you message; dashboards are labelled "Demo preview" and use made-up sample data. Needs Node 20 or newer. English only.
 

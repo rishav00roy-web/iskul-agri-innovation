@@ -28,7 +28,7 @@ export default function Page() {
           { kind: "file", name: "photo", label: "Institution photo (optional)", accept: "image/jpeg,image/png", maxMB: 5, hint: "JPG or PNG, up to 5 MB." },
           { kind: "file", name: "regcert", label: "Registration certificate (optional)", accept: "application/pdf,image/jpeg,image/png", maxMB: 5, hint: "PDF, JPG or PNG, up to 5 MB." },
           { kind: "file", name: "localcert", label: "Local authority certificate (optional)", accept: "application/pdf,image/jpeg,image/png", maxMB: 5, hint: "PDF, JPG or PNG, up to 5 MB." },
-          { kind: "consent", name: "consent", label: "I declare that the information is true, that I am authorised to apply for the institution, and that I consent to ISKUL AGRI INNOVATION contacting us. I understand that final terms are set by a signed agreement." },
+          { kind: "consent", name: "consent", label: "I declare that the information is true, that I am authorised to apply for the institution, and that I consent to AGRIKUL contacting us. I understand that final terms are set by a signed agreement." },
         ]} />
     </Section>
   </>);

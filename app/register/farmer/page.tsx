@@ -4,7 +4,7 @@ import { pageMeta } from "@/lib/site";
 export const metadata = pageMeta("Farmer Registration", "Register as a partner farmer.", "/register/farmer/");
 export default function Page() {
   return (<>
-    <PageHead title="Farmer Registration" sub="Join as a partner farmer with ISKUL AGRI INNOVATION." />
+    <PageHead title="Farmer Registration" sub="Join as a partner farmer with AGRIKUL." />
     <Section title="Farmer and farm details">
       <ProcureNote />
       <RegForm title="Farmer registration"

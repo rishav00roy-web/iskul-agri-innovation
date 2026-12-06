@@ -3,8 +3,8 @@ import { Btn, MinorNote, InvestNote, ProcureNote, WelfareNote } from "@/componen
 import Phases from "@/components/Phases";
 import { IMAGES, pageMeta, type Slot } from "@/lib/site";
 
-export const metadata = pageMeta("Learn Agriculture. Grow at Home. Connect to Markets.", "ISKUL AGRI INNOVATION, a flagship programme of ISKUL INDIA: agricultural education, smart farming, student home farming and market-linked entrepreneurship.", "/");
-metadata.title = { absolute: "ISKUL AGRI INNOVATION | Learn Agriculture. Grow at Home. Connect to Markets." };
+export const metadata = pageMeta("Learn. Cultivate. Innovate. Prosper.", "AGRIKUL, an ISKUL INDIA Initiative: agricultural education, smart farming, student home farming and market-linked entrepreneurship.", "/");
+metadata.title = { absolute: "AGRIKUL | Learn. Cultivate. Innovate. Prosper." };
 
 const BENTO: { href: string; title: string; text: string; slot: Slot; c: string }[] = [
   { href: "/agricultural-education/", title: "Agricultural Education", text: "Four tracks from organic to smart farming.", slot: "agri-farm", c: "t1" },
@@ -21,7 +21,7 @@ export default function Home() {
       <section className="hero hero2">
         <div className="wrap hero2_in">
           <div className="hero_t hero2_t">
-            <p className="pill_eyebrow">ISKUL AGRI INNOVATION · a flagship programme of ISKUL INDIA</p>
+            <p className="pill_eyebrow">AGRIKUL · An ISKUL INDIA Initiative</p>
             <h1>FROM CLASSROOM TO FARM.</h1>
             <p className="lead">Learn it. Grow it. Connect to markets.</p>
           </div>

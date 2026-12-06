@@ -8,8 +8,8 @@ import { SITE_NAME, SITE_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: { default: "ISKUL AGRI INNOVATION | Learn Agriculture. Grow at Home. Connect to Markets.", template: "%s | ISKUL AGRI INNOVATION" },
-  description: "ISKUL AGRI INNOVATION is a flagship programme of ISKUL INDIA: agricultural education, smart farming, home farming and market-linked entrepreneurship for students, education institutions and families.",
+  title: { default: "AGRIKUL | Learn. Cultivate. Innovate. Prosper.", template: "%s | AGRIKUL" },
+  description: "AGRIKUL is an ISKUL INDIA Initiative: agricultural education, smart farming, home farming and market-linked entrepreneurship for students, education institutions and families.",
   applicationName: SITE_NAME,
 };
 export const viewport: Viewport = { themeColor: "#0c3a2b", width: "device-width", initialScale: 1 };

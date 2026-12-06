@@ -77,13 +77,13 @@ export async function POST(req: Request) {
   const { msgs } = parsed;
 
   if (SENSITIVE.test(msgs[msgs.length - 1].content)) {
-    return json({ reply: "That looks like a sensitive number (such as an Aadhaar, card, bank, PAN or UPI detail). Please do not share personal or financial details in this chat. I have not sent it anywhere. How else can I help with ISKUL Agri Innovation?" });
+    return json({ reply: "That looks like a sensitive number (such as an Aadhaar, card, bank, PAN or UPI detail). Please do not share personal or financial details in this chat. I have not sent it anywhere. How else can I help with AGRIKUL?" });
   }
 
   const key = process.env.GROQ_API_KEY;
   if (!key) {
     if (process.env.CHAT_MOCK === "1" && process.env.NODE_ENV !== "production") {
-      return json({ reply: "(Mock reply, local testing only.) ISKUL AGRI INNOVATION is a programme of ISKUL INDIA, owned by LIOS LAB PRIVATE LIMITED. For anything else, please use the contact page." });
+      return json({ reply: "(Mock reply, local testing only.) AGRIKUL is a programme of ISKUL INDIA, owned by LIOS LAB PRIVATE LIMITED. For anything else, please use the contact page." });
     }
     return fail("not_configured", 503);
   }

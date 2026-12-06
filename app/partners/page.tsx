@@ -1,7 +1,7 @@
 import { PageHead, Section, Cards, Chips, Ticks, Btn, Split } from "@/components/ui";
 import Photo from "@/components/Photo";
 import { pageMeta } from "@/lib/site";
-export const metadata = pageMeta("Trainer and Farmer Partnership", "Join ISKUL Agri Innovation as an agriculture trainer, expert or partner farmer.", "/partners/");
+export const metadata = pageMeta("Trainer and Farmer Partnership", "Join AGRIKUL as an agriculture trainer, expert or partner farmer.", "/partners/");
 export default function Page() {
   return (<>
     <PageHead title="Trainer and Farmer Partnership" sub="Qualified professionals and farmers who want to teach, learn and supply." />

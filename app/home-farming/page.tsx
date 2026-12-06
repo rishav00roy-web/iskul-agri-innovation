@@ -1,4 +1,4 @@
-import { PageHead, Section, Chips, MinorNote, Btn, Split, Notice } from "@/components/ui";
+import { PageHead, Section, Chips, MinorNote, Btn, Split } from "@/components/ui";
 import Journey from "@/components/Journey";
 import Photo from "@/components/Photo";
 import { pageMeta } from "@/lib/site";
@@ -29,7 +29,6 @@ export default function Page() {
     </Section>
     <Section title="Suggested home farming activities">
       <Chips items={["Vegetable cultivation","Kitchen gardening","Nursery and seedlings","Mushroom cultivation","Fruit cultivation","Small-scale fish farming","Duck and poultry farming","Goat farming","Compost production","Other suitable family-supported activities"]} />
-      <Notice title="Voluntary, supervised, never required" green>All activities are voluntary, age-appropriate and supervised by parents or guardians. Students are not employed as commercial farm labour and are never required to produce goods to receive education, training or certificates. Training and certificates are kept entirely separate from any home production or sale. LIOS does not promise that any product or quantity will be bought.</Notice>
       <p><Btn href="/dashboards/student/" tone="dark">See the student dashboard</Btn> <Btn href="/dashboards/parent/" tone="dark">See the parent dashboard</Btn></p>
     </Section>
   </>);

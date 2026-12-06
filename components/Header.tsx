@@ -78,7 +78,7 @@ export default function Header() {
     <>
       <header className={`site${hidden && !open ? " hide" : ""}`}>
         <div className="wrap bar">
-          <Link className="logo" href="/" aria-label="ISKUL AGRI INNOVATION home">
+          <Link className="logo" href="/" aria-label="AGRIKUL home">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/logo.webp" alt="ISKUL INDIA logo" width={720} height={480} />
           </Link>
@@ -107,7 +107,7 @@ export default function Header() {
       <nav id="panel" className={`panel${open ? " open" : ""}`} aria-label="Main" aria-hidden={!open} {...(!open ? { inert: true } : {})}>
         <div className="wrap">
           <div className="panel_top">
-            <span className="panel_tag">ISKUL AGRI INNOVATION</span>
+            <span className="panel_tag">AGRIKUL · An ISKUL INDIA Initiative</span>
             <button ref={closeRef} className="x" onClick={() => { setOpen(false); openRef.current?.focus(); }}>
               <span>Close</span>
               <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M1 1l14 14M15 1L1 15" stroke="currentColor" strokeWidth="2" /></svg>

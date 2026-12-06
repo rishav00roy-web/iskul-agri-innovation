@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 
 const MAX_CHARS = 500;
 const MAX_USER = 10;
-const SUGGEST = ["What is ISKUL Agri Innovation?", "How does student home farming work?", "Are investment returns guaranteed?", "Who owns the programme?"];
+const SUGGEST = ["What is AGRIKUL?", "How does student home farming work?", "Are investment returns guaranteed?", "Who owns the programme?"];
 type Msg = { role: "user" | "assistant"; content: string; err?: boolean };
 
 /** Floating AI assistant. Conversations live only in this component's state: nothing is stored. */
@@ -56,15 +56,15 @@ export default function ChatWidget() {
   return (
     <aside aria-label="Site assistant" className="cw">
       {open && (
-        <div className="cw_panel" role="dialog" aria-label="ISKUL Agri assistant" onKeyDown={(e) => { if (e.key === "Escape") { e.stopPropagation(); close(); } }}>
+        <div className="cw_panel" role="dialog" aria-label="AGRIKUL assistant" onKeyDown={(e) => { if (e.key === "Escape") { e.stopPropagation(); close(); } }}>
           <div className="cw_head">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img className="cw_av" src="/images/chat-avatar-64.webp" srcSet="/images/chat-avatar-64.webp 1x, /images/chat-avatar-128.webp 2x" width={44} height={44} alt="" />
-            <div className="cw_ht"><b>ISKUL Agri Assistant</b><span>AI assistant. It can make mistakes.</span></div>
+            <div className="cw_ht"><b>AGRIKUL Assistant</b><span>AI assistant. It can make mistakes.</span></div>
             <button type="button" className="cw_x" onClick={close} aria-label="Close assistant">&times;</button>
           </div>
           <div className="cw_log" ref={log} role="log" aria-live="polite" aria-relevant="additions" tabIndex={0} aria-label="Conversation">
-            <p className="cw_msg bot">Hello! I can answer questions about ISKUL Agri Innovation and ISKUL INDIA. Please do not share Aadhaar numbers, passwords, bank details or other personal data here.</p>
+            <p className="cw_msg bot">Hello! I can answer questions about AGRIKUL and ISKUL INDIA. Please do not share Aadhaar numbers, passwords, bank details or other personal data here.</p>
             {msgs.length === 0 && (
               <div className="cw_sug">{SUGGEST.map((s) => <button type="button" key={s} onClick={() => send(s)} disabled={busy}>{s}</button>)}</div>
             )}
