@@ -41,13 +41,23 @@
       "permanent": true
     },
     {
-      "source": "/fish-farming",
-      "destination": "/livestock-farming/",
+      "source": "/home-farming",
+      "destination": "/kitchen-garden/",
       "permanent": true
     },
     {
-      "source": "/fish-farming/",
-      "destination": "/livestock-farming/",
+      "source": "/home-farming/",
+      "destination": "/kitchen-garden/",
+      "permanent": true
+    },
+    {
+      "source": "/integrated-farming",
+      "destination": "/agricultural-education/",
+      "permanent": true
+    },
+    {
+      "source": "/integrated-farming/",
+      "destination": "/agricultural-education/",
       "permanent": true
     }
   ]

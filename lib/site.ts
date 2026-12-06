@@ -5,48 +5,49 @@ export const SITE_URL = "https://agri.iskulindia.org";
 export const MAIN_SITE = "https://www.iskulindia.org";
 export const SITE_NAME = "AGRIKUL";
 
-export type NavGroup = { label: string; items: { href: string; label: string; soon?: boolean }[] };
+/** `group` starts a small sub-heading (such as "Join as") above that item and the ones after it. `soon` items are greyed out. */
+export type NavItem = { href: string; label: string; soon?: boolean; group?: string };
+export type NavGroup = { label: string; items: NavItem[] };
 
-/** The Enrol dropdown. `soon` entries are listed but greyed out and not clickable. */
-export const ENROL: { href: string; label: string; soon?: boolean; group?: string }[] = [
-  { href: "/register/education-institute/", label: "Register Your Education Institute" },
-  { href: "/register/student/", label: "Enrol as a Student" },
+/** The three AGRIKUL programmes. Use these names everywhere: pages, forms, chatbot. */
+export const PROGRAMMES = ["Organic and Natural Farming", "Livestock Farming", "Fishery Farming"];
+
+/** The ways to join: register as an institution or a student, or "Join as" an investor, trainer or farmer (coming soon, shown in a dropdown). */
+export const ENROL: NavItem[] = [
+  { href: "/register/education-institute/", label: "Register as an Institution" },
+  { href: "/register/student/", label: "Register as a Student" },
   { href: "/register/investor/", label: "Investor", soon: true, group: "Join as" },
-  { href: "/register/farmer/", label: "Farmer", soon: true, group: "Join as" },
   { href: "/register/trainer/", label: "Trainer", soon: true, group: "Join as" },
+  { href: "/register/farmer/", label: "Farmer", soon: true, group: "Join as" },
 ];
 
 export const NAV: NavGroup[] = [
   { label: "Learn", items: [
-    { href: "/agricultural-education/", label: "Agricultural Education" },
-    { href: "/livestock-farming/", label: "ISKUL Livestock Farming" },
-    { href: "/integrated-farming/", label: "Integrated Farming" },
+    { href: "/agricultural-education/", label: "Agricultural Training" },
+    { href: "/organic-farming/", label: "Organic and Natural Farming" },
+    { href: "/livestock-farming/", label: "Livestock Farming" },
+    { href: "/fish-farming/", label: "Fishery Farming" },
     { href: "/learning-library/", label: "Digital Learning Library" } ] },
   { label: "Programmes", items: [
-    { href: "/home-farming/", label: "Student Home Farming" },
-    { href: "/institution-management/", label: "Institutions & LIOS Procurement" },
+    { href: "/kitchen-garden/", label: "Student Kitchen Garden" },
+    { href: "/institution-management/", label: "Institutions and LIOS Buy-back" },
     { href: "/investment/", label: "Investment Partnership" },
-    { href: "/partners/", label: "Trainer & Farmer Partners" } ] },
-  { label: "Join", items: [
-    { href: "/register/", label: "Registration Forms" },
-    { href: "/register/student/", label: "Enrol as a Student" },
-    { href: "/register/education-institute/", label: "Register Your Education Institute" },
-    { href: "/register/investor/", label: "Become an Investor", soon: true },
-    { href: "/register/trainer/", label: "Join as a Trainer", soon: true },
-    { href: "/register/farmer/", label: "Join as a Farmer", soon: true } ] },
+    { href: "/partners/", label: "Trainer and Farmer Partners" } ] },
+  { label: "Join", items: ENROL },
   { label: "Dashboards", items: [
     { href: "/dashboards/", label: "All Dashboards" },
-    { href: "/dashboards/institution/", label: "Education Institute" },
+    { href: "/dashboards/institution/", label: "Institution" },
     { href: "/dashboards/student/", label: "Student" },
-    { href: "/dashboards/parent/", label: "Parent / Guardian" },
+    { href: "/dashboards/parent/", label: "Parent or Guardian" },
     { href: "/dashboards/investor/", label: "Investor" },
     { href: "/dashboards/farm/", label: "Farm Project" } ] },
   { label: "About", items: [
-    { href: "/about/", label: "Organisation" },
+    { href: "/about/", label: "About AGRIKUL" },
     { href: "/contact/", label: "Contact" } ] },
 ];
 
-export const ALL_PAGES = ["/", ...NAV.flatMap((g) => g.items.map((i) => i.href)).filter((v, i, a) => a.indexOf(v) === i), "/privacy/", "/legal/"];
+/** Pages for the sitemap. Demo dashboards and forms that are not open yet are left out, so search engines do not index them. */
+export const ALL_PAGES = ["/", ...NAV.flatMap((g) => g.items.filter((i) => !i.soon && !i.href.startsWith("/dashboards/")).map((i) => i.href)).filter((v, i, a) => a.indexOf(v) === i), "/privacy/", "/legal/"];
 
 const OG_IMAGE = { url: "/opengraph-image.jpg", width: 1200, height: 630, alt: "AGRIKUL · An ISKUL INDIA Initiative. Learn. Cultivate. Innovate. Prosper." };
 

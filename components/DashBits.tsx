@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { PageHead } from "@/components/ui";
 
-const TABS = [["institution", "Education institute"], ["student", "Student"], ["parent", "Parent / Guardian"], ["investor", "Investor"], ["farm", "Farm project"]];
+const TABS = [["institution", "Institution"], ["student", "Student"], ["parent", "Parent or guardian"], ["investor", "Investor"], ["farm", "Farm project"]];
 
 export function DashPage({ id, title, sub, who, initials, children }: { id: string; title: string; sub: string; who: string; initials: string; children: ReactNode }) {
   return (

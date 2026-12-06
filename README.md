@@ -9,27 +9,29 @@ Front end plus one small server route for the AI chat assistant (see below). The
     npm start            # serves the build at http://localhost:3000
 
 ## Who it is for, and who buys
-- Open to all education institutions: schools, colleges, universities, ITIs and vocational institutes, coaching centres and other learning centres. The shared wording is in `InstitutionNote` and `MinorNote` in `components/ui.tsx`.
+- Only for schools, colleges and universities (no ITIs, polytechnics, coaching centres or other learning centres). The shared wording is in `InstitutionNote` in `components/ui.tsx`; the form list is `INSTITUTION_TYPES` in `lib/assamInstitutions.ts`.
+- Exactly three programmes everywhere, forms included: Organic and Natural Farming, Livestock Farming, Fishery Farming (`PROGRAMMES` in `lib/site.ts`).
+- Core idea: students earn while they learn. After training they grow produce in a kitchen garden at home and LIOS buys it back, so they can help pay for their own education.
 - Students under 18 need parent or guardian consent; students aged 18 or older give their own consent (the student form asks which applies).
 - LIOS buys accepted products from students, families, farmers and institutions under written agreements, quality standards and legal requirements. Wording: `ProcureNote` in `components/ui.tsx`. No purchase of any product or quantity is promised, and no returns are guaranteed.
-- Page addresses changed from `school` to `institution` (`/institution-management/`, `/register/institution/`, `/dashboards/institution/`). `vercel.json` redirects the old addresses. On other hosts, small pages at the old addresses forward visitors to the new ones.
+- Old addresses redirect: `/home-farming/` to `/kitchen-garden/`, `/integrated-farming/` to `/agricultural-education/`, and `school` addresses to `institution` (`/institution-management/`, `/register/institution/`, `/dashboards/institution/`). `vercel.json` redirects the old addresses. On other hosts, small pages at the old addresses forward visitors to the new ones.
 
 ## Motion
 - The hero enters once on load; links and buttons answer on hover and press; nothing else moves on scroll except two scrubbed moments (the three phases on the home page and the 10-step path on the home farming page).
 - Those two use GSAP with ScrollTrigger, loaded only on those pages after first paint (about 40 KB gzipped). GSAP is free for commercial use under its "Standard No Charge" licence (it only forbids using it to build a visual animation tool that competes with Webflow). Keep the licence notice if you copy the code.
 - Reduced motion: the path and phases show fully lit, hover movement is off, and nothing animates.
 
-## Pages (26)
-Home; Agricultural Education; ISKUL Fish Farming; ISKUL Livestock Farming; Integrated Farming (interactive); Student Home Farming (10 steps); Institutions and LIOS Procurement; Investment (illustrative profit-sharing example); Trainer and Farmer Partnership; Digital Learning Library; About (organisation structure); Contact; Registration forms (institution, student, investor, trainer, farmer); Demo dashboards (institution, student, parent, investor, farm project).
+## Pages
+Home; Agricultural Training; Organic and Natural Farming; Livestock Farming; Fishery Farming; Student Kitchen Garden (10 steps); Institutions and LIOS Buy-back; Investment (illustrative profit-sharing example); Trainer and Farmer Partnership; Digital Learning Library; About (organisation structure); Contact; Registration forms (institution, student, investor, trainer, farmer); Demo dashboards (institution, student, parent, investor, farm project).
 
 ## Where things are
 - `app/<page>/page.tsx`: one file per page (content, title, description)
 - `components/RegForm.tsx`: the shared client-side form (fields are listed in each register page)
-- `components/IntegratedMap.tsx`: interactive integrated farming illustration
+- `components/JoinList.tsx`: the Enrol list and the menu's Join column, with the "Join as" dropdown (Investor, Trainer, Farmer)
 - `components/DashBits.tsx`: dashboard building blocks; `components/ui.tsx`: shared blocks and the safeguard notices
 - `lib/site.ts`: navigation, SITE_URL (assumed `https://agri.iskulindia.org`), image alt text
 - `app/globals.css`: styling (blue, green, white, earthy brown)
-- `public/images/`: photos reused from the ISKUL INDIA site; `fish-*` and `livestock-*` are placeholders (replace by filename, 800 and 1600 px wide WebP)
+- `public/images/`: photos reused from the ISKUL INDIA site; replace any photo by saving a new file with the same name (800 and 1600 px wide WebP)
 
 ## Putting it on a subdomain later (not done here)
 1. Pick the name (this project assumes `agri.iskulindia.org`) and set it in `lib/site.ts`.

@@ -17,7 +17,7 @@ export default function Page() {
           { kind: "textarea", name: "address", label: "Address", required: true },
           { kind: "text", name: "amount", label: "Proposed investment amount (₹)", hint: "An estimate only. Not binding.", required: true },
           { kind: "select", name: "invtype", label: "Investment type", required: true, options: ["Cash","Infrastructure or land access","Equipment","Other agreed resources"] },
-          { kind: "select", name: "project", label: "Preferred project", options: ["Institution agriculture farm","Smart farming or hydroponics","Greenhouse or nursery","Fish farming unit","Livestock unit","Processing centre"] },
+          { kind: "select", name: "project", label: "Preferred project", options: ["Organic farm or nursery","Livestock unit","Fishery unit"] },
           { kind: "text", name: "location", label: "Project location" },
           { kind: "textarea", name: "exp", label: "Investment experience" },
           { kind: "file", name: "docs", label: "Supporting documents" },

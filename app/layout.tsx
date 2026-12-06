@@ -9,7 +9,7 @@ import { SITE_NAME, SITE_URL } from "@/lib/site";
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: { default: "AGRIKUL | Learn. Cultivate. Innovate. Prosper.", template: "%s | AGRIKUL" },
-  description: "AGRIKUL · An ISKUL INDIA Initiative. Agricultural education, smart farming, home farming and market-linked entrepreneurship for students, education institutions and families.",
+  description: "AGRIKUL · An ISKUL INDIA Initiative. Students at schools, colleges and universities train in organic and natural farming, livestock farming or fishery farming, and earn while they learn.",
   applicationName: SITE_NAME,
 };
 export const viewport: Viewport = { themeColor: "#0c3a2b", width: "device-width", initialScale: 1 };
