@@ -79,7 +79,7 @@ export const InvestNote = ({ level }: { level?: "h2" | "h3" }) => (
 
 export const ProcureNote = () => (
   <Notice title="LIOS buys accepted products">
-    LIOS purchases accepted products from students, families, farmers and institutions under written agreements, published quality standards, food-safety rules and legal requirements. LIOS does not promise that every product or any particular quantity will be purchased.
+    LIOS purchases accepted products from students, families, farmers and institutions under written agreements, published quality standards, food-safety rules and legal requirements.
   </Notice>
 );
 

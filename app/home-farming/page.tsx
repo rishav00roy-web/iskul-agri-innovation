@@ -23,7 +23,7 @@ export default function Page() {
         { phase: "home", title: "Farming support", text: "Eligible participants receive an approved farming plan, technical guidance and access to available inputs or support." },
         { phase: "home", title: "Home production", text: "The family carries out the approved activity." },
         { phase: "market", title: "Product registration", text: "Eligible products are registered with quantity, quality and production details." },
-        { phase: "market", title: "LIOS procurement", text: "LIOS buys accepted products from the student or family under written agreements, quality standards and legal requirements, with the institution coordinating the administration. No purchase of any product or quantity is promised." },
+        { phase: "market", title: "LIOS procurement", text: "LIOS buys accepted products from the student or family under written agreements, quality standards and legal requirements, with the institution coordinating the administration." },
         { phase: "market", title: "Payment and records", text: "Collection, quality checks, weighing, pricing and payment are all recorded digitally." },
       ]} />
     </Section>

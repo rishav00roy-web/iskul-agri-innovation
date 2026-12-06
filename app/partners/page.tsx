@@ -15,7 +15,7 @@ export default function Page() {
     <Section title="Farmer partnership" alt>
       <Split reverse media={<Photo slot="partnership" />}>
         <Ticks items={["Farmer registration and farm details","Agricultural experience and crop information","Fish farming and livestock details","Product availability","Training opportunities and institution interaction programmes","Procurement opportunities and partnership records"]} />
-        <p className="small">Procurement opportunities depend on quality, safety and signed agreements. No purchase of any product or quantity is promised.</p>
+        <p className="small">LIOS buys farmers' products that meet its quality and safety standards, under signed agreements.</p>
         <Btn href="/register/farmer/" tone="green">Join as a farmer</Btn>
       </Split>
     </Section>

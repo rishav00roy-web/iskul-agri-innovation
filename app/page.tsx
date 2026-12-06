@@ -50,7 +50,7 @@ export default function Home() {
           <Phases>
             <div className="phase"><span className="dot">1</span><h3>In training</h3><p>Enrol through your institution, learn the theory and practice, take the assessment and earn a certificate. Producing goods is never required.</p></div>
             <div className="phase"><span className="dot">2</span><h3>At home</h3><p>Eligible students may apply for a suitable home activity and get an approved farming plan. Students under 18 apply with a parent or guardian.</p></div>
-            <div className="phase"><span className="dot">3</span><h3>To market</h3><p>Products are registered and checked. LIOS buys accepted products under written agreements and quality standards. No purchase of any product or quantity is promised.</p></div>
+            <div className="phase"><span className="dot">3</span><h3>To market</h3><p>Products are registered and checked. LIOS buys accepted products under written agreements and quality standards.</p></div>
           </Phases>
           <p><Btn href="/home-farming/">See all 10 steps</Btn></p>
         </div>
@@ -78,7 +78,7 @@ export default function Home() {
             <Link className="jcard a" href="/register/education-institute/"><h3>Education institutes</h3><p>Schools, colleges, ITIs, coaching centres and other learning centres.</p><span className="plus">Register your institution</span></Link>
             <Link className="jcard b" href="/investment/"><h3>Investors</h3><p>Voluntary, contract-based partnerships.</p><span className="plus">Investment</span></Link>
             <Link className="jcard c" href="/partners/"><h3>Trainers</h3><p>Teach what you know to students and farmers.</p><span className="plus">Join as a trainer</span></Link>
-            <Link className="jcard d" href="/register/farmer/"><h3>Farmers</h3><p>Train, work with institutions and offer products to LIOS.</p><span className="plus">Join as a farmer</span></Link>
+            <Link className="jcard d" href="/register/farmer/"><h3>Farmers</h3><p>Train, work with institutions and sell to LIOS.</p><span className="plus">Join as a farmer</span></Link>
           </div>
         </div>
       </section>

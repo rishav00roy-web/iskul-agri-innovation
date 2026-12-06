@@ -17,7 +17,7 @@ export default function Page() {
       <p className="lead">LIOS purchases accepted products from students, families, farmers and institutions. Each purchase follows written agreements, published quality standards, food-safety rules and legal requirements.</p>
       <Steps items={[["Product registered","A student, family, farmer or institution registers the product."],["Institution verifies","The institution verifies the programme records."],["LIOS checks","LIOS checks product availability and specifications."],["Collection scheduled","A collection time is agreed."],["Quality and quantity verified","Products are weighed and checked on collection."],["Price confirmed","The purchase price is confirmed."],["LIOS purchases","LIOS buys the accepted products."],["Payment recorded","Payment is processed and recorded."],["Tracking","The institution and the seller can follow the transaction."]]} />
     </Section>
-    <Section title="What LIOS may buy">
+    <Section title="What LIOS buys">
       <Chips items={["Fresh vegetables","Fruits","Fresh fish","Mushrooms","Milk","Eggs","Approved poultry and livestock products","Nursery plants and seedlings","Compost and agricultural products"]} />
       <Notice title="Quality standards, pricing, quantities, collection and payment">The details below are placeholders until the written procurement policy is final.</Notice>
       <div className="tblw" tabIndex={0} role="region" aria-label="Procurement details to be confirmed"><table className="tbl">
