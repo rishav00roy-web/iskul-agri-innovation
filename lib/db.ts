@@ -18,7 +18,7 @@ export function db() {
   return ready.then(() => pool!);
 }
 
-/** Creates the two tables and seeds the fictional demo records the first time. */
+/** Creates the two tables, adds any missing demo institutions, and seeds the demo students the first time. */
 async function init(p: mysql.Pool) {
   await p.query(`CREATE TABLE IF NOT EXISTS demo_institutions (
     id INT AUTO_INCREMENT PRIMARY KEY, name VARCHAR(160) NOT NULL UNIQUE, type VARCHAR(20) NOT NULL,
@@ -29,9 +29,10 @@ async function init(p: mysql.Pool) {
     type VARCHAR(20) NOT NULL, cls VARCHAR(80) NOT NULL, programme VARCHAR(60) NOT NULL, age VARCHAR(20) NOT NULL,
     aadhaar_last4 CHAR(4) NULL, is_demo TINYINT(1) NOT NULL DEFAULT 0,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP) CHARACTER SET utf8mb4`);
-  const [[{ n }]] = await p.query<mysql.RowDataPacket[]>("SELECT COUNT(*) AS n FROM demo_institutions");
+  // Names are unique, so demo institutions added to the list later are inserted on the next start.
+  await p.query("INSERT IGNORE INTO demo_institutions (name,type,district,students,is_demo) VALUES ?", [DEMO_INSTITUTIONS.map((i) => [i.name, i.type, i.district, i.students, 1])]);
+  const [[{ n }]] = await p.query<mysql.RowDataPacket[]>("SELECT COUNT(*) AS n FROM demo_students");
   if (n === 0) {
-    await p.query("INSERT IGNORE INTO demo_institutions (name,type,district,students,is_demo) VALUES ?", [DEMO_INSTITUTIONS.map((i) => [i.name, i.type, i.district, i.students, 1])]);
     await p.query("INSERT INTO demo_students (name,institution,type,cls,programme,age,aadhaar_last4,is_demo) VALUES ?", [DEMO_STUDENTS.map((s) => [s.name, s.institution, s.type, s.cls, s.programme, s.age, s.aadhaar.slice(-4), 1])]);
   }
 }
