@@ -1,5 +1,5 @@
 import { PageHead, Section, Notice } from "@/components/ui";
-import { pageMeta } from "@/lib/site";
+import { pageMeta, CONTACT } from "@/lib/site";
 
 export const metadata = pageMeta("Privacy Policy", "How AGRIKUL handles personal information from students, parents, guardians, institutions, trainers, farmers and investors.", "/privacy/");
 
@@ -51,7 +51,7 @@ export default function Page() {
     </Section>
     <Section title="Contact" alt>
       <p>For privacy questions or requests:</p>
-      <ul><li>Email: to be added</li><li>Phone: to be added</li></ul>
+      <ul><li>Email: {CONTACT.email ? <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a> : "to be added"}</li><li>WhatsApp: <a href={CONTACT.whatsapp} target="_blank" rel="noopener noreferrer">{CONTACT.phone}</a></li><li>Call: <a href={CONTACT.tel}>{CONTACT.phone}</a></li></ul>
       <p className="small">Last updated: 6 December 2026 (draft).</p>
     </Section>
   </>);

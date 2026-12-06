@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { NAV } from "@/lib/site";
+import { CONTACT, NAV } from "@/lib/site";
 
 export default function Footer() {
   return (
@@ -13,6 +13,7 @@ export default function Footer() {
             </div>
           ))}
         </div>
+        <p className="small fcontact">WhatsApp <a href={CONTACT.whatsapp} target="_blank" rel="noopener noreferrer">{CONTACT.phone}</a> · Call <a href={CONTACT.tel}>{CONTACT.phone}</a>{CONTACT.email && <> · <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a></>}</p>
         <p className="small legal">
           &copy; 2026 ISKUL INDIA · <Link href="/legal/">Ownership and legal</Link> · <Link href="/privacy/">Privacy Policy</Link> · <a href="https://www.iskulindia.org">www.iskulindia.org</a>
         </p>
