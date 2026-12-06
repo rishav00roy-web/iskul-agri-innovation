@@ -10,6 +10,15 @@ export default function Journey({ steps }: { steps: JStep[] }) {
   useEffect(() => {
     const el = ref.current; if (!el) return;
     const items = Array.from(el.querySelectorAll<HTMLElement>(".pstep"));
+    // Colour stops for the line: it turns to each phase's colour where that phase's first dot sits.
+    const measure = () => {
+      const r = el.getBoundingClientRect(); const len = r.height - 20; if (len <= 0) return;
+      const at = (sel: string) => { const n = el.querySelector<HTMLElement>(sel); if (!n) return 100; const d = n.getBoundingClientRect(); return Math.min(100, Math.max(0, ((d.top + d.height / 2 - r.top - 10) / len) * 100)); };
+      el.style.setProperty("--b1", `${at(".pstep.home .num")}%`);
+      el.style.setProperty("--b2", `${at(".pstep.market .num")}%`);
+    };
+    measure();
+    const ro = new ResizeObserver(measure); ro.observe(el);
     let cancelled = false;
     let undo = () => {};
     (async () => {
@@ -27,7 +36,7 @@ export default function Journey({ steps }: { steps: JStep[] }) {
       mm.add("(prefers-reduced-motion: reduce)", () => { el.style.setProperty("--p", "1"); items.forEach((i) => i.classList.add("on")); });
       undo = () => mm.revert();
     })().catch(() => { el.style.setProperty("--p", "1"); items.forEach((i) => i.classList.add("on")); });
-    return () => { cancelled = true; undo(); };
+    return () => { cancelled = true; undo(); ro.disconnect(); };
   }, []);
   return (
     <ol className="path" ref={ref}>

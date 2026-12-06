@@ -177,7 +177,7 @@ a.card:hover{transform:translateY(-2px);box-shadow:0 12px 28px #0c3a2b1f}a.card:
 /* ---------- 10-step journey path ---------- */
 .path{position:relative;list-style:none;margin:40px 0 0;padding:0 0 0 54px;--p:0}
 .path:before,.path:after{content:"";position:absolute;left:21px;top:10px;bottom:10px;width:6px;border-radius:6px;background:var(--line)}
-.path:after{background:linear-gradient(180deg,var(--leaf),var(--sky));transform-origin:top;transform:scaleY(var(--p));transition:transform .15s linear}
+.path:after{background:linear-gradient(180deg,var(--leaf) 0,var(--leaf) var(--b1,33%),var(--soil) var(--b1,33%),var(--soil) var(--b2,70%),#165b8c var(--b2,70%),#165b8c 100%);clip-path:inset(0 0 calc((1 - var(--p)) * 100%) 0);transition:clip-path .15s linear}
 .pstep{position:relative;margin:0 0 22px}
 .pstep .num{position:absolute;left:-54px;top:2px;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:#fff;border:4px solid var(--leaf);color:var(--forest);font:700 20px var(--serif);z-index:2;transition:background .3s,color .3s,transform .3s var(--ease)}
 .pstep.home .num{border-color:var(--soil)}.pstep.market .num{border-color:var(--sky)}
