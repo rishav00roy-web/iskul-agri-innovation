@@ -142,12 +142,15 @@ a.card:hover{transform:translateY(-2px);box-shadow:0 12px 28px #0c3a2b1f}a.card:
 .tile_i img{transition:transform .6s var(--ease)}.tile_i:hover img{transform:scale(1.03)}.tile_i:hover h3{text-decoration:underline;text-underline-offset:6px}
 .tile_i div{position:absolute;left:22px;right:22px;bottom:20px}
 .tile_i h3{color:#fff;margin:0;font-size:clamp(22px,2.2vw,30px)}.tile_i p{margin:4px 0 0;color:#e1f0dc;font-size:15px}
-.phases{display:grid;gap:16px;margin-top:30px;position:relative;--p:0}
-.ph_line{display:none;position:absolute;left:8%;right:8%;top:46px;height:4px;border-radius:4px;background:#ffffff33;overflow:hidden}
-.ph_line:after{content:"";position:absolute;inset:0;background:var(--sprout);transform-origin:left;transform:scaleX(var(--p))}
+.phases{display:grid;gap:32px;margin-top:30px;position:relative}
 .phase{transition:background .4s var(--ease),border-color .4s}
 .phase.on{background:#ffffff1f;border-color:#ffffff55}
-@media(min-width:900px){.phases{grid-template-columns:repeat(3,1fr)}.ph_line{display:block}}
+/* Continuity: a chevron sits in each gap and lights up once the next card is reached. Points down when stacked on phones. */
+.phase:not(:last-child):after{content:"";position:absolute;z-index:1;left:50%;bottom:-30px;width:28px;height:28px;margin-left:-14px;border-radius:50%;background:#1d5a44 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23d7ebd5' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 6l6 6-6 6'/%3E%3C/svg%3E") center/16px no-repeat;box-shadow:0 0 0 4px var(--forest);transform:rotate(90deg) scale(.8);opacity:.55;transition:transform .45s var(--ease),opacity .45s,background-color .45s}
+.phase:has(+ .phase.on):after{opacity:1;transform:rotate(90deg) scale(1);background-color:var(--sprout);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230c3a2b' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 6l6 6-6 6'/%3E%3C/svg%3E")}
+@media(min-width:900px){.phases{grid-template-columns:repeat(3,1fr)}
+  .phase:not(:last-child):after{left:auto;bottom:auto;right:-30px;top:40px;margin:0;transform:translateX(-6px) scale(.8)}
+  .phase:has(+ .phase.on):after{transform:none}}
 .phase{background:#ffffff12;border:1px solid #ffffff26;border-radius:var(--r);padding:26px;position:relative}
 .phase .dot{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font:700 24px var(--serif);color:var(--forest);background:var(--sprout);margin-bottom:14px;position:relative;box-shadow:0 0 0 8px #14503b}
 .phase:nth-child(2) .dot{background:var(--clay)}.phase:nth-child(3) .dot{background:#8ec5ec}
@@ -319,6 +322,7 @@ html{scroll-padding-top:100px}
 @media(prefers-reduced-motion:reduce){
   .btn:hover,.btn:active,a.card:hover,.jcard:hover,.node:hover,.tile_i:hover img{transform:none!important}
   .phase.on{background:#ffffff26}
+  .phase:after{transition:none!important}
 }
 
 /* enrol dropdown */
