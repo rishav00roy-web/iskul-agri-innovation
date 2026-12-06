@@ -2,7 +2,7 @@
 import { useEffect, useRef } from "react";
 
 export type JStep = { title: string; text: string; phase: "school" | "home" | "market" };
-const LABEL = { school: "In training", home: "At home", market: "To market" };
+const LABEL = { school: "In training", home: "Kitchen garden", market: "To market" };
 
 /** The 10-step path. A line fills and steps light up as you scroll (static when motion is reduced). */
 export default function Journey({ steps }: { steps: JStep[] }) {

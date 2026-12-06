@@ -38,20 +38,20 @@ export default function Home() {
           <p className="lead">AGRIKUL trains students in three areas: organic and natural farming, livestock farming and fishery farming. After training, students grow produce in a kitchen garden at home, and LIOS buys it back. The money helps them pay for their own education.</p>
           <div className="four">
             <div><b>Learn</b> Hands-on training at your school, college or university, with a certificate when you finish.</div>
-            <div><b>Earn</b> LIOS buys back the produce you grow, so you can help pay for your studies.</div>
+            <div><b>Earn</b> LIOS buys back what you grow and sells it on the market, so you can pay for your studies.</div>
             <div><b>Eat well</b> Your family eats fresh food grown without chemical fertilisers or pesticides.</div>
-            <div><b>Protect nature</b> Organic methods help protect soil and biodiversity and can lower the carbon footprint of food.</div>
+            <div><b>Protect nature</b> Organic methods help protect soil and biodiversity. Growing food at home without chemical fertilisers can also lower its carbon footprint.</div>
           </div>
         </div>
       </section>
 
       <section className="sec dark">
         <div className="wrap">
-                    <h2>From training to market</h2>
+          <h2>From training to market</h2>
           <Phases>
             <div className="phase"><span className="dot">1</span><h3>In training</h3><p>Enrol through your school, college or university. Complete your training and pass the assessment to earn a certificate.</p></div>
-            <div className="phase"><span className="dot">2</span><h3>At home</h3><p>Apply through your institution to start a kitchen garden at home. You get a farming plan and guidance from trainers.</p></div>
-            <div className="phase"><span className="dot">3</span><h3>To market</h3><p>Register your produce. LIOS checks it, buys back what it accepts and pays you.</p></div>
+            <div className="phase"><span className="dot">2</span><h3>Kitchen garden</h3><p>Apply through your institution to start a kitchen garden at home. You get a farming plan and guidance from trainers.</p></div>
+            <div className="phase"><span className="dot">3</span><h3>To market</h3><p>Register your produce. LIOS buys it back, sells it on the market and pays you.</p></div>
           </Phases>
           <p><Btn href="/kitchen-garden/">See all 10 steps</Btn></p>
         </div>
@@ -87,7 +87,7 @@ export default function Home() {
       <section className="sec alt">
         <div className="wrap">
                     <h2>Safe, voluntary and clearly separated</h2>
-          <p className="lead">Education, investment and commercial procurement are kept apart.</p>
+          <p className="lead">Training, investment and the LIOS buy-back are kept separate.</p>
           <WelfareNote />
           <InvestNote />
           <ProcureNote />
