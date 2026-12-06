@@ -1,5 +1,6 @@
+import Link from "next/link";
 import { PageHead, Section, Notice } from "@/components/ui";
-import { pageMeta, CONTACT } from "@/lib/site";
+import { pageMeta } from "@/lib/site";
 
 export const metadata = pageMeta("Privacy Policy", "How AGRIKUL handles personal information from students, parents, guardians, institutions, trainers, farmers and investors.", "/privacy/");
 
@@ -50,8 +51,7 @@ export default function Page() {
       <p>You can ask to see the information we hold about you, correct it, or have it deleted. A parent or guardian can do this for a student under 18. You can also withdraw consent at any time.</p>
     </Section>
     <Section title="Contact" alt>
-      <p>For privacy questions or requests:</p>
-      <ul><li>Email: {CONTACT.email ? <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a> : "to be added"}</li><li>WhatsApp: <a href={CONTACT.whatsapp} target="_blank" rel="noopener noreferrer">{CONTACT.phone}</a></li><li>Call: <a href={CONTACT.tel}>{CONTACT.phone}</a></li></ul>
+      <p>For privacy questions or requests, use the details on our <Link href="/contact/">contact page</Link>.</p>
       <p className="small">Last updated: 6 December 2026 (draft).</p>
     </Section>
   </>);
