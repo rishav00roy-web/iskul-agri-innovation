@@ -91,7 +91,7 @@ export const InstitutionNote = () => (
 
 export const MinorNote = () => (
   <Notice title="Students, parents and guardians" green>
-    Parent or guardian consent is required for every student under 18. Students aged 18 or older give their own consent. Participation is <b>voluntary</b>, supervised and age-appropriate. Students are <b>never required</b> to produce goods to take part in training or to receive a certificate. We follow child-labour laws.
+    Parent or guardian consent is required for every student under 18. Students aged 18 or older give their own consent. Participation is <b>voluntary</b>, supervised and age-appropriate. Students are <b>never required</b> to produce goods to take part in training or to receive a certificate. We follow child labour laws.
   </Notice>
 );
 

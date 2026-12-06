@@ -64,7 +64,7 @@ export default function ChatWidget() {
             <button type="button" className="cw_x" onClick={close} aria-label="Close assistant">&times;</button>
           </div>
           <div className="cw_log" ref={log} role="log" aria-live="polite" aria-relevant="additions" tabIndex={0} aria-label="Conversation">
-            <p className="cw_msg bot">Hello! I can answer questions about ISKUL Agri Innovation and ISKUL India. Please do not share Aadhaar numbers, passwords, bank details or other personal data here.</p>
+            <p className="cw_msg bot">Hello! I can answer questions about ISKUL Agri Innovation and ISKUL INDIA. Please do not share Aadhaar numbers, passwords, bank details or other personal data here.</p>
             {msgs.length === 0 && (
               <div className="cw_sug">{SUGGEST.map((s) => <button type="button" key={s} onClick={() => send(s)} disabled={busy}>{s}</button>)}</div>
             )}

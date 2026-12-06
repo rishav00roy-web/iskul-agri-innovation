@@ -38,7 +38,7 @@ export default function Home() {
           <div className="four">
             <div><b>Learn</b>Agriculture, with supervised practical training.</div>
             <div><b>Grow</b>Suitable activities at home, with parents or guardians.</div>
-            <div><b>Connect</b>Technical support, and a market through LIOS purchasing.</div>
+            <div><b>Connect</b>Technical support and a market through LIOS purchasing.</div>
             <div><b>Build</b>Skills and enterprise for your future.</div>
           </div>
         </div>
@@ -50,7 +50,7 @@ export default function Home() {
           <Phases>
             <div className="phase"><span className="dot">1</span><h3>In training</h3><p>Enrol through your institution, learn in theory and practice, take the assessment and earn a certificate. Producing goods is never required.</p></div>
             <div className="phase"><span className="dot">2</span><h3>At home</h3><p>Eligible students may apply for a suitable activity and an approved farming plan, with a parent or guardian if under 18.</p></div>
-            <div className="phase"><span className="dot">3</span><h3>To market</h3><p>Products are registered and checked. LIOS buys accepted products under written agreements and quality standards. Purchase of every product or quantity is not promised.</p></div>
+            <div className="phase"><span className="dot">3</span><h3>To market</h3><p>Products are registered and checked. LIOS buys accepted products under written agreements and quality standards. No purchase of any product or quantity is promised.</p></div>
           </Phases>
           <p><Btn href="/home-farming/">See all 10 steps</Btn></p>
         </div>
@@ -77,8 +77,8 @@ export default function Home() {
           <div className="join4">
             <Link className="jcard a" href="/register/education-institute/"><h3>Education institutes</h3><p>Schools, colleges, ITIs, coaching and learning centres.</p><span className="plus">Register institution</span></Link>
             <Link className="jcard b" href="/investment/"><h3>Investors</h3><p>Voluntary, contract-based partnerships.</p><span className="plus">Investment</span></Link>
-            <Link className="jcard c" href="/partners/"><h3>Trainers</h3><p>Teach what you know to students and farmers.</p><span className="plus">Join as trainer</span></Link>
-            <Link className="jcard d" href="/register/farmer/"><h3>Farmers</h3><p>Train, connect with institutions and sell to LIOS.</p><span className="plus">Join as farmer</span></Link>
+            <Link className="jcard c" href="/partners/"><h3>Trainers</h3><p>Teach what you know to students and farmers.</p><span className="plus">Join as a trainer</span></Link>
+            <Link className="jcard d" href="/register/farmer/"><h3>Farmers</h3><p>Train, connect with institutions and sell to LIOS.</p><span className="plus">Join as a farmer</span></Link>
           </div>
         </div>
       </section>
@@ -93,7 +93,7 @@ export default function Home() {
           <ProcureNote />
           <div className="cta_band" style={{ marginTop: 40 }}>
             <h2>See how it may work</h2>
-            <p>See how institutions, students, parents, investors and farm projects can follow progress, with illustrative figures.</p>
+            <p>Sample dashboards show how institutions, students, parents, investors and farm projects could follow progress. All figures are illustrative.</p>
             <Btn href="/dashboards/">See dashboards</Btn><Btn href="/about/" tone="ghost">Who runs it</Btn>
           </div>
         </div>

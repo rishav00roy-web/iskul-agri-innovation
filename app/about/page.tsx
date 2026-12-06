@@ -5,7 +5,7 @@ export default function Page() {
   return (<>
     <PageHead title="About ISKUL AGRI INNOVATION" sub="Growing Knowledge. Cultivating Innovation. Empowering Future Farmers." />
     <Section title="What it is">
-      <p className="lead">ISKUL AGRI INNOVATION is a flagship programme of ISKUL INDIA. It joins agricultural education, smart and integrated farming, student home farming, investment partnerships and market linkage into one connected programme for schools, colleges, universities, ITIs and vocational institutes, coaching centres and other learning centres. LIOS buys accepted products from students, families, farmers and institutions under written agreements.</p>
+      <p className="lead">ISKUL AGRI INNOVATION is a flagship programme of ISKUL INDIA. It brings together agricultural education, smart and integrated farming, student home farming, investment partnerships and market linkage in one connected programme for schools, colleges, universities, ITIs and vocational institutes, coaching centres and other learning centres. LIOS buys accepted products from students, families, farmers and institutions under written agreements.</p>
       <p><a className="plus" href={MAIN_SITE}>Visit ISKUL INDIA (www.iskulindia.org)</a></p>
     </Section>
     <Section title="Organisation structure" alt>

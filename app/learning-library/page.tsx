@@ -9,8 +9,8 @@ export default function Page() {
       <Cards items={subjects} />
     </Section>
     <Section title="Age group and skill level" alt>
-      <p className="lead">Every item will carry an age group and a skill level, so students find material that suits them.</p>
-      <h3>Age group</h3><Chips items={["Class 5 to 7","Class 8 to 10","Class 11 to 12","Adults and families"]} />
+      <p className="lead">Every item will carry an age group and a skill level, so students can find material that suits them.</p>
+      <h3>Age group</h3><Chips items={["Classes 5 to 7","Classes 8 to 10","Classes 11 and 12","Adults and families"]} />
       <h3>Skill level</h3><Chips items={["Beginner","Intermediate","Advanced"]} />
     </Section>
   </>);

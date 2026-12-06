@@ -9,7 +9,7 @@ export default function Page() {
         <Box title="Learning progress"><Prog pct={85} label="Organic and Natural Farming" /><Prog pct={45} label="Integrated Farming" /></Box>
         <Box title="Programme participation"><Table head={["Item","Status"]} rows={[["Training","Active"],["Home farming application",<Pill key="a" tone="amber">Not applied</Pill>],["Consent on file",<Pill key="b">Yes</Pill>]]} /></Box>
       </div>
-      <Box title="Messages from the institution"><ul><li>Parents meeting next Saturday.</li><li>Please review the home farming safety guide before applying.</li></ul></Box>
+      <Box title="Messages from the institution"><ul><li>Parents' meeting next Saturday.</li><li>Please review the home farming safety guide before applying.</li></ul></Box>
       <Box title="Your rights"><p>Participation is voluntary and you may withdraw consent at any time. Your child is never required to produce goods for training or a certificate.</p></Box>
     </DashPage>
   );

@@ -11,7 +11,7 @@ export default function Page() {
       </Split>
     </Section>
     <Section title="Fish farming projects" alt>
-      <Cards items={[["Home-based fish farming","Small, suitable units with parent or guardian involvement."],["Institution demonstrations","Learning ponds and tanks at schools, colleges and other institutions."],["Small-scale enterprises","Family or group fish farming businesses."],["Modern aquaculture units","Biofloc and RAS style units."],["Integrated fish and vegetable","Using pond water for crops."]]} />
+      <Cards items={[["Home-based fish farming","Small, suitable units with parent or guardian involvement."],["Institution demonstrations","Learning ponds and tanks at schools, colleges and other institutions."],["Small-scale enterprises","Family or group fish farming businesses."],["Modern aquaculture units","Biofloc and RAS-style units."],["Integrated fish and vegetable farming","Using pond water for crops."]]} />
     </Section>
     <Section title="Fish farm management dashboard">
       <p className="lead">The screen a farm project may use to keep records, shown with illustrative figures.</p>

@@ -22,7 +22,7 @@ export default function Page() {
     </Section>
     <Section title="Financial management features" alt>
       <Ticks items={["Investment percentage calculation","Project-wise accounting and operating expense records","Revenue and expenditure statements","Net profit calculation and profit-sharing statements","Investor payment history and digital agreements","Audit and financial reports"]} />
-      <p className="small">Participation must comply with applicable company, tax and investment laws, and the legal authority of each organisation is verified.</p>
+      <p className="small">Participation must comply with applicable company, tax and investment laws, and the legal authority of each organisation will be verified.</p>
     </Section>
   </>);
 }

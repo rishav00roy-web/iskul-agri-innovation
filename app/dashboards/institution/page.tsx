@@ -10,7 +10,7 @@ export default function Page() {
         <Box title="Notifications"><ul><li>Training batch B starts next Monday.</li><li>Collection scheduled for Friday.</li><li>3 documents waiting for review.</li></ul></Box>
       </div>
       <Box title="Students enrolled by batch"><Bars data={[["Batch A",30],["Batch B",34],["Batch C",32],["Batch D",28]]} label="Students by batch" /></Box>
-      <Box title="Training schedule"><Table head={["Batch","Topic","Trainer","Day"]} rows={[["Batch 1","Soil and seeds","Trainer A","Mon"],["Batch 2","Nursery management","Trainer B","Wed"],["Batch 3","Composting","Trainer A","Fri"]]} /></Box>
+      <Box title="Training schedule"><Table head={["Batch","Topic","Trainer","Day"]} rows={[["Batch A","Soil and seeds","Trainer A","Mon"],["Batch B","Nursery management","Trainer B","Wed"],["Batch C","Composting","Trainer A","Fri"]]} /></Box>
       <div className="twocol">
         <Box title="Agriculture club and farm"><Prog pct={70} label="Institution farm bed preparation" /><Prog pct={40} label="Compost unit set-up" /></Box>
         <Box title="Home farming applications"><Table head={["Student","Status"]} rows={[["Student B",<Pill key="a">Approved</Pill>],["Student C",<Pill key="b" tone="amber">Under assessment</Pill>],["Student D",<Pill key="c" tone="blue">Submitted</Pill>]]} /></Box>

@@ -11,7 +11,7 @@ export default function Page() {
       </Split>
     </Section>
     <Section title="Modern livestock management" alt>
-      <Cards items={[["Scientific cattle farming","Feeding, milking hygiene and herd records."],["Modern cattle sheds","Clean, ventilated and safe housing."],["Goat farming systems","Housing, grazing and feed planning."],["Integrated duck and poultry","Birds working with ponds and crops."],["Animal health monitoring","Routine checks and early signs of illness."],["Digital livestock management","Simple digital records."],["Manure and waste recycling","Turning manure into compost and fertiliser."]]} />
+      <Cards items={[["Scientific cattle farming","Feeding, milking hygiene and herd records."],["Modern cattle sheds","Clean, ventilated and safe housing."],["Goat farming systems","Housing, grazing and feed planning."],["Integrated duck and poultry farming","Ducks and hens raised alongside ponds and crops."],["Animal health monitoring","Routine checks and early signs of illness."],["Digital livestock management","Simple digital records."],["Manure and waste recycling","Turning manure into compost and fertiliser."]]} />
     </Section>
     <Section title="Livestock management dashboard">
       <p className="lead">The record-keeping screen a farm project may use, shown with illustrative figures.</p>

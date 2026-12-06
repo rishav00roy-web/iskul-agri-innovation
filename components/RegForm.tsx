@@ -67,7 +67,7 @@ export default function RegForm({ title, fields, variant }: { title: string; fie
         {variant === "contact" ? (
           <p>This form is not switched on yet, so your message has not been sent. Please check back soon: contact details will be published on this page.</p>
         ) : (
-          <p>Online registration is not open yet, so your details have not been received or saved. Registrations will open soon. In the meantime you can reach the team through the <Link href="/contact/">Contact page</Link>.</p>
+          <p>Online registration is not open yet, so your details have not been received or saved. Registrations will open soon. In the meantime, you can reach the team through the <Link href="/contact/">Contact page</Link>.</p>
         )}
         <button className="btn dark" onClick={() => { setDone(false); setCombo({}); setErrors({}); }}>Back to the form</button>
       </div>

@@ -8,15 +8,15 @@ export default function Page() {
     <Section title="Agriculture expert and trainer">
       <Split media={<Photo slot="teacher" />}>
         <Chips items={["Agriculture trainers","Agronomists","Horticulture experts","Fish farming specialists","Aquaculture experts","Veterinary and livestock experts","Cattle and livestock experts","Smart agriculture specialists","Agricultural entrepreneurs"]} />
-        <p>Registration covers your profile, qualifications, experience and specialisation. Documents are verified, and you can follow your application.</p>
-        <Btn href="/register/trainer/" tone="green">Join as trainer</Btn>
+        <p>Registration covers your profile, qualifications, experience and specialisation. Your documents are verified, and you can track your application.</p>
+        <Btn href="/register/trainer/" tone="green">Join as a trainer</Btn>
       </Split>
     </Section>
     <Section title="Farmer partnership" alt>
       <Split reverse media={<Photo slot="partnership" />}>
         <Ticks items={["Farmer registration and farm details","Agricultural experience and crop information","Fish farming and livestock details","Product availability","Training opportunities and institution interaction programmes","Procurement opportunities and partnership records"]} />
         <p className="small">Procurement opportunities depend on quality, safety and signed agreements. No purchase of any product or quantity is promised.</p>
-        <Btn href="/register/farmer/" tone="green">Join as farmer</Btn>
+        <Btn href="/register/farmer/" tone="green">Join as a farmer</Btn>
       </Split>
     </Section>
   </>);

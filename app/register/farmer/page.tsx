@@ -20,7 +20,7 @@ export default function Page() {
           { kind: "text", name: "livestock", label: "Livestock details (if any)" },
           { kind: "text", name: "products", label: "Products available" },
           { kind: "checks", name: "interest", label: "I am interested in", options: ["Training","Institution interaction programmes","Procurement opportunities"] },
-          { kind: "consent", name: "consent", label: "I declare the information is true. I understand that procurement depends on quality, safety and a signed agreement, and that no purchase of any product or quantity is promised." },
+          { kind: "consent", name: "consent", label: "I declare that the information is true. I understand that procurement depends on quality, safety and a signed agreement, and that no purchase of any product or quantity is promised." },
         ]} />
     </Section>
   </>);

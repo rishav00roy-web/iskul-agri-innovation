@@ -2,7 +2,7 @@ import { PageHead, Section, InstitutionNote } from "@/components/ui";
 import RegForm, { OTHER } from "@/components/RegForm";
 import { pageMeta } from "@/lib/site";
 import { ASSAM_INSTITUTIONS } from "@/lib/assamInstitutions";
-export const metadata = pageMeta("Education Institute Registration", "Register your school, college, university, ITI, coaching centre or learning centre as an agricultural learning centre.", "/register/institution/");
+export const metadata = pageMeta("Education Institute Registration", "Register your school, college, university, ITI, coaching centre or learning centre as an agricultural learning centre.", "/register/education-institute/");
 export default function Page() {
   return (<>
     <PageHead title="Education Institute Registration" sub="For schools, colleges, universities, ITIs and vocational institutes, coaching centres and other learning centres." />
@@ -28,7 +28,7 @@ export default function Page() {
           { kind: "file", name: "photo", label: "Institution photo (optional)", accept: "image/jpeg,image/png", maxMB: 5, hint: "JPG or PNG, up to 5 MB." },
           { kind: "file", name: "regcert", label: "Registration certificate (optional)", accept: "application/pdf,image/jpeg,image/png", maxMB: 5, hint: "PDF, JPG or PNG, up to 5 MB." },
           { kind: "file", name: "localcert", label: "Local authority certificate (optional)", accept: "application/pdf,image/jpeg,image/png", maxMB: 5, hint: "PDF, JPG or PNG, up to 5 MB." },
-          { kind: "consent", name: "consent", label: "I declare the information is true, I am authorised to apply for the institution, and I consent to ISKUL AGRI INNOVATION contacting us. I understand final terms are set by a signed agreement." },
+          { kind: "consent", name: "consent", label: "I declare that the information is true, that I am authorised to apply for the institution, and that I consent to ISKUL AGRI INNOVATION contacting us. I understand that final terms are set by a signed agreement." },
         ]} />
     </Section>
   </>);

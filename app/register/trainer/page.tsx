@@ -17,7 +17,7 @@ export default function Page() {
           { kind: "number", name: "years", label: "Years of experience", required: true },
           { kind: "textarea", name: "spec", label: "Specialisation", required: true },
           { kind: "file", name: "docs", label: "Documents for verification" },
-          { kind: "consent", name: "consent", label: "I declare the information is true and agree that my documents may be verified. I understand I will work with children only under institution supervision and child-protection rules." },
+          { kind: "consent", name: "consent", label: "I declare that the information is true and agree that my documents may be verified. I understand that I will work with children only under institution supervision and child-protection rules." },
         ]} />
     </Section>
   </>);

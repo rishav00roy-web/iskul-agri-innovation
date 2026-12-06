@@ -4,7 +4,7 @@ import { pageMeta } from "@/lib/site";
 export const metadata = pageMeta("Investor Registration", "Register interest in agricultural investment partnerships.", "/register/investor/");
 export default function Page() {
   return (<>
-    <PageHead title="Investor Registration" sub="Express interest. This is not an offer, an agreement or a commitment." />
+    <PageHead title="Investor Registration" sub="Express your interest. This is not an offer, an agreement or a commitment." />
     <Section title="Investor details">
       <InvestNote />
       <RegForm title="Investor registration"
@@ -21,7 +21,7 @@ export default function Page() {
           { kind: "text", name: "location", label: "Project location" },
           { kind: "textarea", name: "exp", label: "Investment experience" },
           { kind: "file", name: "docs", label: "Supporting documents" },
-          { kind: "consent", name: "consent", label: "I understand that investment is voluntary and contract-based, that no returns are guaranteed or fixed, that I may lose some or all of my investment, and that terms are set by a signed agreement. My legal authority can be verified." },
+          { kind: "consent", name: "consent", label: "I understand that investment is voluntary and contract-based, that no returns are guaranteed or fixed, that I may lose some or all of my investment, and that terms are set by a signed agreement. I agree that my legal authority may be verified." },
         ]} />
     </Section>
   </>);
