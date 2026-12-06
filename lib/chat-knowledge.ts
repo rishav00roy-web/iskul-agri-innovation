@@ -12,7 +12,7 @@ ABOUT
 
 LEARNING (page /agricultural-education/)
 - Four tracks: A Organic and Natural Farming (cultivation, organic inputs, vermicomposting and bio-composting, soil improvement); B Integrated Farming (crops, fruit, agroforestry, fish, livestock, poultry, goats, mushrooms, waste recycling); C Smart and Futuristic Agriculture (hydroponics, aeroponics, aquaponics, IoT, AI-assisted farming, smart irrigation, greenhouses, drones, robotics, precision agriculture); D Agricultural Entrepreneurship (farm planning, costing, quality, packaging, branding, marketing, value addition, supply chains, financial literacy).
-- Training mixes classroom learning and supervised practice, with online courses and videos, schedules, attendance, assignments, assessments, a final evaluation and an ISKUL certificate.
+- Training mixes theory lessons and supervised practice, with online courses and videos, schedules, attendance, assignments, assessments, a final evaluation and an ISKUL certificate.
 - Fish farming (/fish-farming/): pond fish farming, composite culture, hatchery awareness, feed, water quality, fish health, biofloc, RAS, aquaponics, harvesting and marketing.
 - Livestock farming (/livestock-farming/): cattle, goat, pig, duck and poultry farming, animal nutrition, fodder, health, vaccination awareness, manure management, organic fertiliser, livestock entrepreneurship.
 - Integrated farming (/integrated-farming/): an interactive illustration of how crops, fish, livestock, mushrooms, compost and trees can share water, residues and by-products. Income is not guaranteed.

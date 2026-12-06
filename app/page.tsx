@@ -22,7 +22,7 @@ export default function Home() {
         <div className="wrap hero2_in">
           <div className="hero_t hero2_t">
             <p className="pill_eyebrow">AGRIKUL · An ISKUL INDIA Initiative</p>
-            <h1>FROM CLASSROOM TO FARM.</h1>
+            <h1>FROM LEARNING TO LIVELIHOOD.</h1>
             <p className="lead">Learn. Cultivate. Innovate. Prosper.</p>
           </div>
           <figure className="hero2_img">
@@ -46,7 +46,7 @@ export default function Home() {
 
       <section className="sec dark">
         <div className="wrap">
-                    <h2>From the classroom to the market</h2>
+                    <h2>From training to market</h2>
           <Phases>
             <div className="phase"><span className="dot">1</span><h3>In training</h3><p>Enrol through your institution, learn the theory and practice, take the assessment and earn a certificate. Producing goods is never required.</p></div>
             <div className="phase"><span className="dot">2</span><h3>At home</h3><p>Eligible students may apply for a suitable home activity and get an approved farming plan. Students under 18 apply with a parent or guardian.</p></div>

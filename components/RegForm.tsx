@@ -126,7 +126,7 @@ export default function RegForm({ title, fields, variant }: { title: string; fie
       })}
       <div className="full">
         <button className="btn green" type="submit">Submit</button>
-        <p className="small">Fields marked * are required.</p>
+        <p className="small">Fields marked * are required. Read how we handle your information in our <Link href="/privacy/">Privacy Policy</Link>.</p>
       </div>
     </form>
   );

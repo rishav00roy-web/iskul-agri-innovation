@@ -7,7 +7,7 @@ export default function Page() {
     <PageHead title="Agricultural Education and Training" sub="Four learning tracks, from organic and natural farming to smart farming and agricultural business." />
     <Section title="Four learning tracks">
       <Split media={<Photo slot="agri-farm" />}>
-        <p>Training mixes classroom learning with supervised practical activity. Each track builds on the last, and students may take the tracks in order or choose the ones that interest them.</p>
+        <p>Training mixes theory lessons with supervised practical activity. Each track builds on the last, and students may take the tracks in order or choose the ones that interest them.</p>
         <Btn href="/register/student/" tone="green">Enrol as a student</Btn>
       </Split>
     </Section>

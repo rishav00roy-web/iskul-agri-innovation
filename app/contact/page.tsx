@@ -11,5 +11,8 @@ export default function Page() {
           { kind: "select", name: "who", label: "I am a", required: true, options: ["Student or parent","Education institution","Investor","Trainer or expert","Farmer","Other"], full: true },
           { kind: "textarea", name: "msg", label: "Message", required: true }]} />
     </Section>
+    <Section title="Contact details" alt>
+      <ul><li>Email: to be added</li><li>Phone: to be added</li><li>Address: to be added</li></ul>
+    </Section>
   </>);
 }

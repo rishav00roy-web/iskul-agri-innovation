@@ -47,7 +47,7 @@ export const NAV: NavGroup[] = [
     { href: "/contact/", label: "Contact" } ] },
 ];
 
-export const ALL_PAGES = ["/", ...NAV.flatMap((g) => g.items.map((i) => i.href)).filter((v, i, a) => a.indexOf(v) === i)];
+export const ALL_PAGES = ["/", ...NAV.flatMap((g) => g.items.map((i) => i.href)).filter((v, i, a) => a.indexOf(v) === i), "/privacy/"];
 
 const OG_IMAGE = { url: "/opengraph-image.jpg", width: 1200, height: 630, alt: "AGRIKUL · An ISKUL INDIA Initiative. Learn. Cultivate. Innovate. Prosper." };
 

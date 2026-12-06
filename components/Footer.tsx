@@ -19,7 +19,7 @@ export default function Footer() {
           <p className="small">Owned and managed by <b>LIOS LAB PRIVATE LIMITED</b>. Joint-venture partners: Gousamuh Gramaya Foundation, Lios Agrotech Private Limited, Gramya Sarvodaya Foundation.</p>
         </div>
         <p className="small legal">
-          AGRIKUL does not claim government recognition, board affiliation or accreditation. No returns are guaranteed. LIOS buys accepted products under written agreements. Final ownership, IP, procurement and profit-sharing follow signed agreements. Student participation is voluntary and supervised, with parent or guardian consent for minors and the student's own consent for adults. &copy; 2026 ISKUL INDIA. <a href="https://www.iskulindia.org">www.iskulindia.org</a>
+          AGRIKUL does not claim government recognition, board affiliation or accreditation. No returns are guaranteed. LIOS buys accepted products under written agreements. Final ownership, IP, procurement and profit-sharing follow signed agreements. Student participation is voluntary and supervised, with parent or guardian consent for minors and the student's own consent for adults. &copy; 2026 ISKUL INDIA. <a href="https://www.iskulindia.org">www.iskulindia.org</a> · <Link href="/privacy/">Privacy Policy</Link>
         </p>
       </div>
     </footer>
