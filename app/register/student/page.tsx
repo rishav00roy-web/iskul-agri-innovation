@@ -1,6 +1,6 @@
 import { PageHead, Section } from "@/components/ui";
 import RegForm, { OTHER } from "@/components/RegForm";
-import { ASSAM_INSTITUTIONS } from "@/lib/assamInstitutions";
+import { INSTITUTION_TYPES, INSTITUTIONS_BY_TYPE, AFFILIATING_UNIVERSITIES } from "@/lib/assamInstitutions";
 import { pageMeta } from "@/lib/site";
 export const metadata = pageMeta("Student Registration", "Enrol as a student in AGRIKUL training through your school, college or other institution.", "/register/student/");
 export default function Page() {
@@ -12,7 +12,9 @@ export default function Page() {
           { kind: "text", name: "name", label: "Student full name", required: true },
           { kind: "date", name: "dob", label: "Date of birth", required: true },
           { kind: "select", name: "age", label: "The student is", required: true, options: ["Under 18","18 or older"] },
-          { kind: "combo", name: "institution", label: "Institution (Assam)", required: true, other: "Name of your institution", hint: "Click or start typing to search colleges, universities and polytechnics. For a school, ITI or any institution not listed, choose Other and type the name.", options: [...ASSAM_INSTITUTIONS, OTHER] },
+          { kind: "select", name: "insttype", label: "Institution type", required: true, options: INSTITUTION_TYPES },
+          { kind: "combo", name: "institution", label: "Institution (Assam)", required: true, other: "Name of your institution", hint: "Click or start typing to search. If your institution is not listed, choose Other and type the name.", options: [OTHER], by: { field: "insttype", lists: INSTITUTIONS_BY_TYPE, prompt: "institution type" } },
+          { kind: "combo", name: "univ", label: "Affiliated university (if you know it)", other: "Name of the university", hint: "The university your college is affiliated to.", options: [...AFFILIATING_UNIVERSITIES, OTHER], showIf: ["insttype", ["College"]] },
           { kind: "aadhaar", name: "aadhaar", label: "Aadhaar number", required: true, hint: "Asked only to verify identity. Please enter it only when registration opens." },
           { kind: "text", name: "class", label: "Class, course or year", required: true },
           { kind: "text", name: "sid", label: "Student ID number (if available)" },
