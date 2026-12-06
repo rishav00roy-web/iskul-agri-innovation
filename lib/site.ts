@@ -8,11 +8,12 @@ export const SITE_NAME = "AGRIKUL";
 export type NavGroup = { label: string; items: { href: string; label: string; soon?: boolean }[] };
 
 /** The Enrol dropdown. `soon` entries are listed but greyed out and not clickable. */
-export const ENROL: { href: string; label: string; soon?: boolean }[] = [
-  { href: "/register/student/", label: "Enrol as a Student" },
+export const ENROL: { href: string; label: string; soon?: boolean; group?: string }[] = [
   { href: "/register/education-institute/", label: "Register Your Education Institute" },
-  { href: "/register/investor/", label: "Become an Investor", soon: true },
-  { href: "/partners/", label: "Join as an Agriculture Partner", soon: true },
+  { href: "/register/student/", label: "Enrol as a Student" },
+  { href: "/register/investor/", label: "Investor", soon: true, group: "Join as" },
+  { href: "/register/farmer/", label: "Farmer", soon: true, group: "Join as" },
+  { href: "/register/trainer/", label: "Trainer", soon: true, group: "Join as" },
 ];
 
 export const NAV: NavGroup[] = [

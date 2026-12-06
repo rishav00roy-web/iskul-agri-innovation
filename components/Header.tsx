@@ -8,8 +8,9 @@ import { NAV, ENROL } from "@/lib/site";
 function EnrolItems({ cls }: { cls: string }) {
   return (
     <ul className={cls}>
-      {ENROL.map((e) => (
+      {ENROL.map((e, i) => (
         <li key={e.label}>
+          {e.group && ENROL[i - 1]?.group !== e.group && <span className="enrol_g">{e.group}</span>}
           {e.soon
             ? <span role="link" aria-disabled="true" className="dis">{e.label} <small>Coming soon</small></span>
             : <Link href={e.href}>{e.label}</Link>}
@@ -82,12 +83,6 @@ export default function Header() {
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/logo.webp" alt="ISKUL INDIA logo" width={720} height={480} />
           </Link>
-          <nav className="nav_d" aria-label="Quick links">
-            <Link href="/agricultural-education/" aria-current={here("/agricultural-education/")}>Learn</Link>
-            <Link href="/home-farming/" aria-current={here("/home-farming/")}>Home farming</Link>
-            <Link href="/investment/" aria-current={here("/investment/")}>Investment</Link>
-            <Link href="/dashboards/" aria-current={here("/dashboards/")}>Dashboards</Link>
-          </nav>
           <div className="bar_r">
             <div className="enrol hide-sm" ref={enrolRef} onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget as Node)) setEnrol(false); }}>
               <button type="button" className="btn sm nav_cta" aria-expanded={enrol} aria-controls="enrol-list" onClick={() => setEnrol((v) => !v)}>
