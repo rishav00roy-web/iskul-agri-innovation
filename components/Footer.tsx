@@ -15,7 +15,7 @@ export default function Footer() {
         </div>
         <div className="fbrand fbrand_low">
           <span className="logotile">{/* eslint-disable-next-line @next/next/no-img-element */}<img src="/logo.webp" alt="ISKUL INDIA" width={720} height={480} loading="lazy" /></span>
-          <p><b>AGRIKUL</b>, an ISKUL INDIA Initiative.</p><p className="tagline">Learn. Cultivate. Innovate. Prosper.</p>
+          <p><b>AGRIKUL · An ISKUL INDIA Initiative</b></p><p className="tagline">Learn. Cultivate. Innovate. Prosper.</p>
           <p className="small">Owned and managed by <b>LIOS LAB PRIVATE LIMITED</b>. Joint-venture partners: Gousamuh Gramaya Foundation, Lios Agrotech Private Limited, Gramya Sarvodaya Foundation.</p>
         </div>
         <p className="small legal">

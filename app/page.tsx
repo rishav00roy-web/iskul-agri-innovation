@@ -3,7 +3,7 @@ import { Btn, InvestNote, ProcureNote, WelfareNote } from "@/components/ui";
 import Phases from "@/components/Phases";
 import { IMAGES, pageMeta, type Slot } from "@/lib/site";
 
-export const metadata = pageMeta("Learn. Cultivate. Innovate. Prosper.", "AGRIKUL, an ISKUL INDIA Initiative: agricultural education, smart farming, student home farming and market-linked entrepreneurship.", "/");
+export const metadata = pageMeta("Learn. Cultivate. Innovate. Prosper.", "AGRIKUL · An ISKUL INDIA Initiative. Agricultural education, smart farming, student home farming and market-linked entrepreneurship.", "/");
 metadata.title = { absolute: "AGRIKUL | Learn. Cultivate. Innovate. Prosper." };
 
 const BENTO: { href: string; title: string; text: string; slot: Slot; c: string }[] = [
@@ -23,7 +23,7 @@ export default function Home() {
           <div className="hero_t hero2_t">
             <p className="pill_eyebrow">AGRIKUL · An ISKUL INDIA Initiative</p>
             <h1>FROM CLASSROOM TO FARM.</h1>
-            <p className="lead">Learn it. Grow it. Connect to markets.</p>
+            <p className="lead">Learn. Cultivate. Innovate. Prosper.</p>
           </div>
           <figure className="hero2_img">
             {/* eslint-disable-next-line @next/next/no-img-element */}

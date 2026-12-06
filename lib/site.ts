@@ -49,7 +49,7 @@ export const NAV: NavGroup[] = [
 
 export const ALL_PAGES = ["/", ...NAV.flatMap((g) => g.items.map((i) => i.href)).filter((v, i, a) => a.indexOf(v) === i)];
 
-const OG_IMAGE = { url: "/opengraph-image.jpg", width: 1200, height: 630, alt: "AGRIKUL: learn agriculture, grow at home, connect to markets." };
+const OG_IMAGE = { url: "/opengraph-image.jpg", width: 1200, height: 630, alt: "AGRIKUL · An ISKUL INDIA Initiative. Learn. Cultivate. Innovate. Prosper." };
 
 export function pageMeta(title: string, description: string, path: string): Metadata {
   return {
