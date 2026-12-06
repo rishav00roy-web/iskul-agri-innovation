@@ -23,7 +23,7 @@ export default function Page() {
           { kind: "text", name: "land", label: "Available land or garden space", hint: "For example: 2,000 sq ft", full: true },
           { kind: "select", name: "water", label: "Water availability", required: true, options: ["Piped water","Borewell or well","Pond or river nearby","Limited","None"] },
           { kind: "textarea", name: "facilities", label: "Existing agricultural facilities" },
-          { kind: "checks", name: "programmes", label: "Programmes of interest", options: ["Organic Farming","Integrated Farming","Livestock (including fish and poultry)","Smart Agriculture","Entrepreneurship"] },
+          { kind: "checks", name: "programmes", label: "Programmes of interest", options: ["Organic Farming","Integrated Farming","Livestock","Smart Agriculture","Entrepreneurship"] },
           { kind: "textarea", name: "support", label: "Infrastructure and training support needed" },
           { kind: "file", name: "photo", label: "Institution photo (optional)", accept: "image/jpeg,image/png", maxMB: 5, hint: "JPG or PNG, up to 5 MB." },
           { kind: "file", name: "regcert", label: "Registration certificate (optional)", accept: "application/pdf,image/jpeg,image/png", maxMB: 5, hint: "PDF, JPG or PNG, up to 5 MB." },

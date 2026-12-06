@@ -39,6 +39,16 @@
       "source": "/register/institution/",
       "destination": "/register/education-institute/",
       "permanent": true
+    },
+    {
+      "source": "/fish-farming",
+      "destination": "/livestock-farming/",
+      "permanent": true
+    },
+    {
+      "source": "/fish-farming/",
+      "destination": "/livestock-farming/",
+      "permanent": true
     }
   ]
 }

@@ -19,7 +19,6 @@ export const ENROL: { href: string; label: string; soon?: boolean; group?: strin
 export const NAV: NavGroup[] = [
   { label: "Learn", items: [
     { href: "/agricultural-education/", label: "Agricultural Education" },
-    { href: "/fish-farming/", label: "ISKUL Fish Farming" },
     { href: "/livestock-farming/", label: "ISKUL Livestock Farming" },
     { href: "/integrated-farming/", label: "Integrated Farming" },
     { href: "/learning-library/", label: "Digital Learning Library" } ] },

@@ -23,7 +23,7 @@ export default function Page() {
           { kind: "textarea", name: "address", label: "Address", required: true },
           { kind: "text", name: "district", label: "District", required: true },
           { kind: "text", name: "state", label: "State", required: true },
-          { kind: "checks", name: "interests", label: "Agricultural interests", options: ["Organic farming","Livestock (including fish and poultry)","Smart agriculture","Agribusiness"] },
+          { kind: "checks", name: "interests", label: "Agricultural interests", options: ["Organic farming","Livestock","Smart agriculture","Agribusiness"] },
           { kind: "textarea", name: "exp", label: "Previous agricultural experience (if any)" },
           { kind: "select", name: "prog", label: "Preferred training programme", required: true, options: ["Organic and Natural Farming","Integrated Farming","Smart Agriculture","Agricultural Entrepreneurship"] },
           { kind: "file", name: "photo", label: "Student photograph (optional)", accept: "image/jpeg,image/png", maxMB: 5, hint: "A photo of the student. JPG or PNG, up to 5 MB." },
