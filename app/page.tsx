@@ -87,7 +87,6 @@ export default function Home() {
         <div className="wrap">
                     <h2>Safe, voluntary and clearly separated</h2>
           <p className="lead">Education, investment and commercial procurement are kept apart.</p>
-          <MinorNote />
           <WelfareNote />
           <InvestNote />
           <ProcureNote />

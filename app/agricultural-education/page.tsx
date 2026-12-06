@@ -1,4 +1,4 @@
-import { PageHead, Section, Cards, Ticks, Btn, Split, MinorNote, WelfareNote } from "@/components/ui";
+import { PageHead, Section, Cards, Ticks, Btn, Split, WelfareNote } from "@/components/ui";
 import Photo from "@/components/Photo";
 import { pageMeta } from "@/lib/site";
 export const metadata = pageMeta("Agricultural Education and Training", "A structured agricultural learning system: organic, integrated and smart agriculture, plus entrepreneurship.", "/agricultural-education/");
@@ -24,7 +24,6 @@ export default function Page() {
     <Section title="D. Agricultural Entrepreneurship"><Cards small items={[["Plan","Farm planning, production costing and business planning."],["Quality & packaging","Product quality management, packaging and branding."],["Sell","Marketing, value addition and agricultural supply chains."],["Money skills","Financial literacy for young farmers."]]} /></Section>
     <Section title="How training is managed">
       <Cards small items={[["Online courses & videos","Lessons students can follow in the digital library."],["Practical schedules","Training timetables and trainer assignments."],["Attendance","Attendance records for every session."],["Assignments & assessments","Written assignments and practical assessments."],["Final evaluation","A final evaluation at the end of each course."],["Certificates","Training certificates issued by ISKUL. These are not government certificates."]]} />
-      <MinorNote />
       <WelfareNote />
       <p><Btn href="/learning-library/">Digital learning library</Btn> <Btn href="/dashboards/student/" tone="dark">See the student dashboard</Btn></p>
     </Section>

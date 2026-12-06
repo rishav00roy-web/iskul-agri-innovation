@@ -1,4 +1,4 @@
-import { PageHead, Section, MinorNote } from "@/components/ui";
+import { PageHead, Section } from "@/components/ui";
 import RegForm from "@/components/RegForm";
 import { pageMeta } from "@/lib/site";
 export const metadata = pageMeta("Student Registration", "Enrol as a student in AGRIKUL training through your school, college or other institution.", "/register/student/");
@@ -6,7 +6,6 @@ export default function Page() {
   return (<>
     <PageHead title="Student Registration" sub="Enrol in agricultural training through a participating institution." />
     <Section title="Student details">
-      <MinorNote />
       <RegForm title="Student registration"
         fields={[
           { kind: "text", name: "name", label: "Student full name", required: true },

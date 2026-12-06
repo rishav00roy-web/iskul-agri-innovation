@@ -1,4 +1,4 @@
-import { PageHead, Section, Chips, MinorNote, Btn, Split } from "@/components/ui";
+import { PageHead, Section, Chips, Btn, Split } from "@/components/ui";
 import Journey from "@/components/Journey";
 import Photo from "@/components/Photo";
 import { pageMeta } from "@/lib/site";
@@ -11,7 +11,6 @@ export default function Page() {
         <p className="lead">After successfully completing the relevant agricultural training and assessment, eligible students can apply to start suitable agricultural activities at home, with the involvement and supervision of their parents or guardians.</p>
         <Btn href="/register/student/" tone="green">Enrol as a student</Btn>
       </Split>
-      <MinorNote />
     </Section>
     <Section title="The ten steps" alt>
       <Journey steps={[
