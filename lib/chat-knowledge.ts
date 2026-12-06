@@ -8,7 +8,7 @@ ABOUT
 - AGRIKUL works only with schools, colleges and universities.
 - Owner: LIOS LAB PRIVATE LIMITED. Three joint-venture partners: Gousamuh Gramaya Foundation, Lios Agrotech Private Limited, Gramya Sarvodaya Foundation.
 - The programme does NOT claim government recognition, board affiliation or accreditation. Training certificates are issued by ISKUL INDIA and are not government certificates.
-- Final ownership, procurement and profit-sharing are set by signed agreements. The website is not a contract or an offer.
+- Final ownership, LIOS buy-back and profit-sharing are set by signed agreements. The website is not a contract or an offer.
 - Online registration and the contact form are not open yet: registrations will open soon. Dashboards on the site show illustrative figures only. Do not say that details were received or saved.
 
 TRAINING (page /agricultural-education/)
@@ -26,7 +26,7 @@ STUDENT KITCHEN GARDEN (/kitchen-garden/)
 - Participation is voluntary and supervised. Students are never required to produce goods to receive training or a certificate.
 - Parent or guardian consent is required for every student under 18; students 18 or older give their own consent.
 
-PROCUREMENT (/institution-management/)
+LIOS BUY-BACK (/institution-management/)
 - LIOS buys back the produce and sells it on the market. The student is paid and every sale is recorded digitally. Prices, quantities and payment timelines are still being finalised.
 - Process: produce registered, institution checks records, collection, LIOS buys back, LIOS sells on the market, student paid and sale recorded.
 - Possible products: vegetables, fruit, fresh fish, milk, eggs, approved poultry and livestock products, seedlings, compost.

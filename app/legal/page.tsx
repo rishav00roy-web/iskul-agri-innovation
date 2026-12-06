@@ -16,7 +16,7 @@ export default function Page() {
         <li>AGRIKUL does not claim government recognition, board affiliation or accreditation.</li>
         <li>No investment returns are guaranteed.</li>
         <li>LIOS buys back the produce and sells it on the market.</li>
-        <li>Final ownership, intellectual property, procurement and profit-sharing follow signed agreements.</li>
+        <li>Final ownership, intellectual property, LIOS buy-back and profit-sharing follow signed agreements.</li>
         <li>Student participation is voluntary and supervised, with parent or guardian consent for students under 18 and the student&apos;s own consent for adults.</li>
       </ul>
       <p className="small">&copy; 2026 ISKUL INDIA. See also our <a href="/privacy/">Privacy Policy</a>.</p>

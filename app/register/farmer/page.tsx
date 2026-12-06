@@ -18,7 +18,7 @@ export default function Page() {
           { kind: "text", name: "crops", label: "Crops grown" },
           { kind: "text", name: "livestock", label: "Livestock details (if any)" },
           { kind: "text", name: "products", label: "Products you can supply" },
-          { kind: "checks", name: "interest", label: "I am interested in", options: ["Training","Institution interaction programmes","Procurement opportunities"] },
+          { kind: "checks", name: "interest", label: "I am interested in", options: ["Training","Institution interaction programmes","Selling produce to LIOS"] },
           { kind: "consent", name: "consent", label: "I declare that the information is true. I understand that LIOS buys products that meet its quality and safety standards, under a signed agreement." },
         ]} />
     </Section>

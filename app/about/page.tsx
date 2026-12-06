@@ -5,7 +5,7 @@ export default function Page() {
   return (<>
     <PageHead title="About AGRIKUL" sub="Learn. Cultivate. Innovate. Prosper." />
     <Section title="What it is">
-      <p className="lead">AGRIKUL is an ISKUL INDIA Initiative. Students at schools, colleges and universities train in one of three programmes: organic and natural farming, livestock farming or fishery farming. After training, they can grow produce in a kitchen garden at home, and LIOS buys it back, so they earn while they learn and can help pay for their own education.</p>
+      <p className="lead">AGRIKUL is the agricultural training initiative of ISKUL INDIA for schools, colleges and universities. See how the <a href="/kitchen-garden/">Student Kitchen Garden</a> works.</p>
       <p><a className="plus" href={MAIN_SITE}>Visit ISKUL INDIA (www.iskulindia.org)</a></p>
     </Section>
     <Section title="Organisation structure" alt>

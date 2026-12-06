@@ -32,19 +32,6 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="sec">
-        <div className="wrap">
-          <h2>Earn while you learn</h2>
-          <p className="lead">AGRIKUL trains students in three areas: organic and natural farming, livestock farming and fishery farming. After training, students grow produce in a kitchen garden at home, and LIOS buys it back. The money helps them pay for their own education.</p>
-          <div className="four">
-            <div><b>Learn</b> Hands-on training at your school, college or university, with a certificate when you finish.</div>
-            <div><b>Earn</b> LIOS buys back what you grow and sells it on the market, so you can pay for your studies.</div>
-            <div><b>Eat well</b> Your family eats fresh food grown without chemical fertilisers or pesticides.</div>
-            <div><b>Protect nature</b> Organic methods help protect soil and biodiversity. Growing food at home without chemical fertilisers can also lower its carbon footprint.</div>
-          </div>
-        </div>
-      </section>
-
       <section className="sec dark">
         <div className="wrap">
           <h2>From training to market</h2>

@@ -4,7 +4,7 @@ export const metadata = pageMeta("AGRIKUL Investment Partnership", "Voluntary, c
 const rows: [string, string, string, string][] = [["LIOS", "₹10,00,000", "50%", "₹2,50,000"], ["Institution Management A", "₹6,00,000", "30%", "₹1,50,000"], ["Institution Management B", "₹4,00,000", "20%", "₹1,00,000"]];
 export default function Page() {
   return (<>
-    <PageHead title="AGRIKUL Investment Partnership" sub="For investors, agricultural entrepreneurs and education institutions or their authorised management organisations." />
+    <PageHead title="AGRIKUL Investment Partnership" sub="For investors, agricultural entrepreneurs and schools, colleges and universities or their authorised management organisations." />
     <Section title="Read this first"><InvestNote /><AgreementNote /></Section>
     <Section title="Investment models" alt>
       <Cards items={[["A. LIOS Investment Partnership","Investment in agricultural infrastructure, technology, equipment, production units and project expansion."],["B. Institution Management Investment Partnership","Participating institutions or their management organisations may contribute approved financial resources, infrastructure, land access or other agreed resources."],["C. Joint Investment Projects","LIOS and participating institution management organisations may jointly set up projects such as those listed below."]]} />
