@@ -10,6 +10,12 @@ export const DEMO_INSTITUTIONS: DemoInstitution[] = [
   { name: "Majuli Riverside Public School (Demo)", type: "School", district: "Majuli", students: 410, demo: true },
   { name: "Kaziranga College of Science (Demo)", type: "College", district: "Golaghat", students: 1200, demo: true },
   { name: "Assam Green Valley University (Demo)", type: "University", district: "Jorhat", students: 5400, demo: true },
+  { name: "Tezpur Hills Senior Secondary School (Demo)", type: "School", district: "Sonitpur", students: 520, demo: true },
+  { name: "Dibrugarh Tea Garden Model School (Demo)", type: "School", district: "Dibrugarh", students: 380, demo: true },
+  { name: "Barak Valley College of Agriculture (Demo)", type: "College", district: "Cachar", students: 950, demo: true },
+  { name: "Nagaon Women's College (Demo)", type: "College", district: "Nagaon", students: 1100, demo: true },
+  { name: "Northeast Rural University (Demo)", type: "University", district: "Kamrup", students: 4200, demo: true },
+  { name: "Kokrajhar Open University (Demo)", type: "University", district: "Kokrajhar", students: 3100, demo: true },
 ];
 
 export const DEMO_STUDENTS: DemoStudent[] = [
