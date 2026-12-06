@@ -11,10 +11,10 @@ export default function Page() {
       </Split>
     </Section>
     <Section title="Modern livestock management" alt>
-      <Cards items={[["Scientific cattle farming","Feeding, milking hygiene and herd records."],["Modern cattle sheds","Clean, ventilated and safe housing."],["Goat farming systems","Housing, grazing and feed planning."],["Integrated duck and poultry farming","Ducks and hens raised alongside ponds and crops."],["Animal health monitoring","Routine checks and early signs of illness."],["Digital livestock management","Simple digital records."],["Manure and waste recycling","Turning manure into compost and fertiliser."]]} />
+      <Cards items={[["Scientific cattle farming","Feeding, milking hygiene and herd records."],["Modern cattle sheds","Clean, ventilated and safe housing."],["Goat farming systems","Housing, grazing and feed planning."],["Integrated duck and poultry farming","Ducks and hens raised alongside ponds and crops."],["Animal health monitoring","Routine checks and spotting early signs of illness."],["Digital livestock management","Keeping simple digital records."],["Manure and waste recycling","Turning manure into compost and fertiliser."]]} />
     </Section>
     <Section title="Livestock management dashboard">
-      <p className="lead">The record-keeping screen a farm project may use, shown with illustrative figures.</p>
+      <p className="lead">The screen a farm project could use to keep records, shown here with illustrative figures.</p>
       <Ticks items={["Farmer registration and farm profile","Animal species and numbers","Animal health and vaccination records","Feed management","Milk and egg production, and other approved products","Product procurement and payment tracking"]} />
       <Btn href="/dashboards/farm/" tone="green">See the farm dashboard</Btn>
       <WelfareNote />

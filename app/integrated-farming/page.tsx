@@ -9,7 +9,7 @@ export default function Page() {
       <IntegratedMap />
     </Section>
     <Section title="Why integrate?" alt>
-      <Cards small items={[["Reuse water","Pond water can irrigate crops, in suitable conditions."],["Reuse residues","Crop residues feed animals or become compost."],["Reuse by-products","Manure and spent mushroom substrate return to the soil."],["Spread risk","Several activities can steady a family's income."]]} />
+      <Cards small items={[["Reuse water","Pond water can irrigate crops where conditions allow."],["Reuse residues","Crop residues feed animals or become compost."],["Reuse by-products","Manure and spent mushroom substrate return to the soil."],["Spread risk","Several activities can steady a family's income."]]} />
       <Notice title="Responsible reuse">By-products should be treated and used safely: composted before use, kept away from water sources, and handled in line with food-safety and animal-welfare rules. An integrated farm still depends on weather, markets and good management, and income is not guaranteed.</Notice>
     </Section>
   </>);

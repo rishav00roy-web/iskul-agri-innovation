@@ -5,7 +5,7 @@ import { pageMeta } from "@/lib/site";
 export const metadata = pageMeta("Student Home Farming Programme", "Learn at your institution, grow at home: a voluntary, supervised path from agricultural training to suitable home farming.", "/home-farming/");
 export default function Page() {
   return (<>
-    <PageHead title="Student Home Farming Programme" sub="LEARN AT YOUR INSTITUTION – GROW AT HOME." />
+    <PageHead title="Student Home Farming Programme" sub="LEARN AT YOUR INSTITUTION. GROW AT HOME." />
     <Section title="The idea">
       <Split media={<Photo slot="home-garden" />}>
         <p className="lead">After successfully completing the relevant agricultural training and assessment, eligible students can apply to start suitable agricultural activities at home, with the involvement and supervision of their parents or guardians.</p>
@@ -16,15 +16,15 @@ export default function Page() {
     <Section title="The ten steps" alt>
       <Journey steps={[
         { phase: "school", title: "Student enrolment", text: "The student registers through a participating institution: a school, college, ITI or other learning centre." },
-        { phase: "school", title: "Agricultural training", text: "Theoretical and practical agricultural education." },
-        { phase: "school", title: "Assessment and certification", text: "The student completes the required training and practical assessment." },
+        { phase: "school", title: "Agricultural training", text: "The student learns agriculture in theory and in practice." },
+        { phase: "school", title: "Assessment and certification", text: "The student completes the required training and practical assessment and earns a certificate." },
         { phase: "home", title: "Home farming application", text: "The student submits an application. For students under 18, a parent or guardian applies with them." },
         { phase: "home", title: "Farm assessment", text: "The programme team looks at available space, water, family support and suitability." },
         { phase: "home", title: "Farming support", text: "Eligible participants receive an approved farming plan, technical guidance and access to available inputs or support." },
         { phase: "home", title: "Home production", text: "The family carries out the approved activity." },
         { phase: "market", title: "Product registration", text: "Eligible products are registered with quantity, quality and production details." },
         { phase: "market", title: "LIOS procurement", text: "LIOS buys accepted products from the student or family under written agreements, quality standards and legal requirements, with the institution coordinating the administration. No purchase of any product or quantity is promised." },
-        { phase: "market", title: "Payment and records", text: "Digital records of collection, quality checks, weighing, pricing and payment." },
+        { phase: "market", title: "Payment and records", text: "Collection, quality checks, weighing, pricing and payment are all recorded digitally." },
       ]} />
     </Section>
     <Section title="Suggested home farming activities">

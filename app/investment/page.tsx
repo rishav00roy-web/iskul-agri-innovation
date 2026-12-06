@@ -1,10 +1,10 @@
 import { PageHead, Section, Cards, Ticks, Btn, InvestNote, AgreementNote, Notice } from "@/components/ui";
 import { pageMeta } from "@/lib/site";
-export const metadata = pageMeta("Join AGRIKUL Investment", "Voluntary, contract-based agricultural investment partnerships. No guaranteed or fixed returns; risks disclosed.", "/investment/");
+export const metadata = pageMeta("AGRIKUL Investment Partnership", "Voluntary, contract-based agricultural investment partnerships. No guaranteed or fixed returns; risks disclosed.", "/investment/");
 const rows: [string, string, string, string][] = [["LIOS", "₹10,00,000", "50%", "₹2,50,000"], ["Institution Management A", "₹6,00,000", "30%", "₹1,50,000"], ["Institution Management B", "₹4,00,000", "20%", "₹1,00,000"]];
 export default function Page() {
   return (<>
-    <PageHead title="Join AGRIKUL Investment" sub="For investors, agricultural entrepreneurs and education institutions or their authorised management organisations." />
+    <PageHead title="AGRIKUL Investment Partnership" sub="For investors, agricultural entrepreneurs and education institutions or their authorised management organisations." />
     <Section title="Read this first"><InvestNote /><AgreementNote /></Section>
     <Section title="Investment models" alt>
       <Cards items={[["A. LIOS Investment Partnership","Investment in agricultural infrastructure, technology, equipment, production units and project expansion."],["B. Institution Management Investment Partnership","Participating institutions or their management organisations may contribute approved financial resources, infrastructure, land access or other agreed resources."],["C. Joint Investment Projects","LIOS and participating institution management organisations may jointly set up projects such as those listed below."]]} />
@@ -21,7 +21,7 @@ export default function Page() {
           <tr><th scope="row">Total</th><td><b>₹20,00,000</b></td><td><b>100%</b></td><td><b>₹5,00,000</b></td></tr></tbody></table></div>
     </Section>
     <Section title="Financial management features" alt>
-      <Ticks items={["Investment percentage calculation","Project-wise accounting and operating expense records","Revenue and expenditure statements","Net profit calculation and profit-sharing statements","Investor payment history and digital agreements","Audit and financial reports"]} />
+      <Ticks items={["Investment percentage calculation","Accounts for each project and records of operating expenses","Revenue and expenditure statements","Net profit calculation and profit-sharing statements","Investor payment history and digital agreements","Audit and financial reports"]} />
       <p className="small">Participation must comply with applicable company, tax and investment laws, and the legal authority of each organisation will be verified.</p>
     </Section>
   </>);

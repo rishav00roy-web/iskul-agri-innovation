@@ -23,9 +23,9 @@ export default function Page() {
       <div className="tblw" tabIndex={0} role="region" aria-label="Procurement details to be confirmed"><table className="tbl">
         <thead><tr><th scope="col">Item</th><th scope="col">What will be shown here</th></tr></thead>
         <tbody>
-          <tr><td>Quality standards</td><td>Published specifications and food-safety requirements per product (to be confirmed).</td></tr>
+          <tr><td>Quality standards</td><td>Published specifications and food-safety requirements for each product (to be confirmed).</td></tr>
           <tr><td>Pricing method</td><td>How prices are set and reviewed (to be confirmed).</td></tr>
-          <tr><td>Accepted quantities</td><td>Minimum and maximum quantities per product (to be confirmed).</td></tr>
+          <tr><td>Accepted quantities</td><td>Minimum and maximum quantities for each product (to be confirmed).</td></tr>
           <tr><td>Collection arrangements</td><td>Collection points, days and packing needs (to be confirmed).</td></tr>
           <tr><td>Payment timelines</td><td>When payment is made after acceptance (to be confirmed).</td></tr>
         </tbody></table></div>

@@ -7,7 +7,7 @@ export default function Page() {
       <Tiles items={[["APP-0001","Application ID"],["Approved","Application status"],["124","Students enrolled"],["3","Home farming applications"]]} />
       <div className="twocol">
         <Box title="Institution profile"><p>Institution A<br />Type: Vocational institute · District: District A<br />Head: Name of head</p></Box>
-        <Box title="Notifications"><ul><li>Training batch B starts next Monday.</li><li>Collection scheduled for Friday.</li><li>3 documents waiting for review.</li></ul></Box>
+        <Box title="Notifications"><ul><li>Training for Batch B starts next Monday.</li><li>Collection scheduled for Friday.</li><li>3 documents waiting for review.</li></ul></Box>
       </div>
       <Box title="Students enrolled by batch"><Bars data={[["Batch A",30],["Batch B",34],["Batch C",32],["Batch D",28]]} label="Students by batch" /></Box>
       <Box title="Training schedule"><Table head={["Batch","Topic","Trainer","Day"]} rows={[["Batch A","Soil and seeds","Trainer A","Mon"],["Batch B","Nursery management","Trainer B","Wed"],["Batch C","Composting","Trainer A","Fri"]]} /></Box>
@@ -16,7 +16,7 @@ export default function Page() {
         <Box title="Home farming applications"><Table head={["Student","Status"]} rows={[["Student B",<Pill key="a">Approved</Pill>],["Student C",<Pill key="b" tone="amber">Under assessment</Pill>],["Student D",<Pill key="c" tone="blue">Submitted</Pill>]]} /></Box>
       </div>
       <div className="twocol">
-        <Box title="LIOS purchase records"><Table head={["Product","Qty","Status"]} rows={[["Vegetables","18 kg",<Pill key="a">Accepted</Pill>],["Eggs","60",<Pill key="b" tone="amber">Awaiting check</Pill>]]} /></Box>
+        <Box title="LIOS purchase records"><Table head={["Product","Quantity","Status"]} rows={[["Vegetables","18 kg",<Pill key="a">Accepted</Pill>],["Eggs","60",<Pill key="b" tone="amber">Awaiting check</Pill>]]} /></Box>
         <Box title="Financial report"><Table head={["Item","Amount"]} rows={[["Accepted products","₹4,200"],["Paid so far","₹3,000"],["Pending","₹1,200"]]} /></Box>
       </div>
     </DashPage>

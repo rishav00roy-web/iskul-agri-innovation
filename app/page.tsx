@@ -7,11 +7,11 @@ export const metadata = pageMeta("Learn. Cultivate. Innovate. Prosper.", "AGRIKU
 metadata.title = { absolute: "AGRIKUL | Learn. Cultivate. Innovate. Prosper." };
 
 const BENTO: { href: string; title: string; text: string; slot: Slot; c: string }[] = [
-  { href: "/agricultural-education/", title: "Agricultural Education", text: "Four tracks from organic to smart farming.", slot: "agri-farm", c: "t1" },
+  { href: "/agricultural-education/", title: "Agricultural Education", text: "Four tracks, from organic to smart farming.", slot: "agri-farm", c: "t1" },
   { href: "/fish-farming/", title: "ISKUL Fish Farming", text: "Ponds, biofloc, RAS and aquaponics.", slot: "fish", c: "t2" },
   { href: "/livestock-farming/", title: "ISKUL Livestock Farming", text: "Cattle, goats, ducks and poultry.", slot: "livestock", c: "t3" },
   { href: "/integrated-farming/", title: "Integrated Farming", text: "How a farm shares water and by-products.", slot: "institution", c: "t4" },
-  { href: "/home-farming/", title: "Student Home Farming", text: "Learn in training, grow at home.", slot: "home-garden", c: "t5" },
+  { href: "/home-farming/", title: "Student Home Farming", text: "Learn in training, then grow at home.", slot: "home-garden", c: "t5" },
   { href: "/learning-library/", title: "Digital Learning Library", text: "Videos and guides by age and level.", slot: "smart-agri", c: "t6" },
 ];
 
@@ -34,11 +34,11 @@ export default function Home() {
 
       <section className="sec">
         <div className="wrap">
-                    <p className="bigquote">Institutions teach, families grow, and LIOS buys the products that are accepted.</p>
+                    <p className="bigquote">Institutions teach, families grow, and LIOS buys the products it accepts.</p>
           <div className="four">
-            <div><b>Learn</b>Agriculture, with supervised practical training.</div>
-            <div><b>Grow</b>Suitable activities at home, with parents or guardians.</div>
-            <div><b>Connect</b>Technical support and a market through LIOS purchasing.</div>
+            <div><b>Learn</b>Agriculture through supervised, hands-on training.</div>
+            <div><b>Grow</b>Suitable crops and activities at home, with parents or guardians.</div>
+            <div><b>Connect</b>With technical support and a market through LIOS.</div>
             <div><b>Build</b>Skills and enterprise for your future.</div>
           </div>
         </div>
@@ -48,8 +48,8 @@ export default function Home() {
         <div className="wrap">
                     <h2>From the classroom to the market</h2>
           <Phases>
-            <div className="phase"><span className="dot">1</span><h3>In training</h3><p>Enrol through your institution, learn in theory and practice, take the assessment and earn a certificate. Producing goods is never required.</p></div>
-            <div className="phase"><span className="dot">2</span><h3>At home</h3><p>Eligible students may apply for a suitable activity and an approved farming plan, with a parent or guardian if under 18.</p></div>
+            <div className="phase"><span className="dot">1</span><h3>In training</h3><p>Enrol through your institution, learn the theory and practice, take the assessment and earn a certificate. Producing goods is never required.</p></div>
+            <div className="phase"><span className="dot">2</span><h3>At home</h3><p>Eligible students may apply for a suitable home activity and get an approved farming plan. Students under 18 apply with a parent or guardian.</p></div>
             <div className="phase"><span className="dot">3</span><h3>To market</h3><p>Products are registered and checked. LIOS buys accepted products under written agreements and quality standards. No purchase of any product or quantity is promised.</p></div>
           </Phases>
           <p><Btn href="/home-farming/">See all 10 steps</Btn></p>
@@ -75,10 +75,10 @@ export default function Home() {
         <div className="wrap">
                     <h2>Who takes part</h2>
           <div className="join4">
-            <Link className="jcard a" href="/register/education-institute/"><h3>Education institutes</h3><p>Schools, colleges, ITIs, coaching and learning centres.</p><span className="plus">Register institution</span></Link>
+            <Link className="jcard a" href="/register/education-institute/"><h3>Education institutes</h3><p>Schools, colleges, ITIs, coaching centres and other learning centres.</p><span className="plus">Register your institution</span></Link>
             <Link className="jcard b" href="/investment/"><h3>Investors</h3><p>Voluntary, contract-based partnerships.</p><span className="plus">Investment</span></Link>
             <Link className="jcard c" href="/partners/"><h3>Trainers</h3><p>Teach what you know to students and farmers.</p><span className="plus">Join as a trainer</span></Link>
-            <Link className="jcard d" href="/register/farmer/"><h3>Farmers</h3><p>Train, connect with institutions and sell to LIOS.</p><span className="plus">Join as a farmer</span></Link>
+            <Link className="jcard d" href="/register/farmer/"><h3>Farmers</h3><p>Train, work with institutions and offer products to LIOS.</p><span className="plus">Join as a farmer</span></Link>
           </div>
         </div>
       </section>
@@ -92,7 +92,7 @@ export default function Home() {
           <InvestNote />
           <ProcureNote />
           <div className="cta_band" style={{ marginTop: 40 }}>
-            <h2>See how it may work</h2>
+            <h2>See how it could work</h2>
             <p>Sample dashboards show how institutions, students, parents, investors and farm projects could follow progress. All figures are illustrative.</p>
             <Btn href="/dashboards/">See dashboards</Btn><Btn href="/about/" tone="ghost">Who runs it</Btn>
           </div>

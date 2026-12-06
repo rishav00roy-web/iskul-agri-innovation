@@ -39,7 +39,7 @@ export default function RegForm({ title, fields, variant }: { title: string; fie
       const need = ("required" in f && f.required) || ("requiredIf" in f && f.requiredIf && String(fd.get(f.requiredIf[0]) ?? "") === f.requiredIf[1]);
       if (need && !v) { errs[f.name] = "This field is required."; continue; }
       if (f.kind === "combo" && !f.options.includes(String(v))) errs[f.name] = "Choose a name from the list, or choose Other.";
-      if (f.kind === "combo" && v === OTHER && !String(fd.get(f.name + "_other") ?? "").trim()) errs[f.name + "_other"] = "Type the name.";
+      if (f.kind === "combo" && v === OTHER && !String(fd.get(f.name + "_other") ?? "").trim()) errs[f.name + "_other"] = "Type the institution name.";
       if (!v) continue;
       if (f.kind === "aadhaar") { const d = String(v).replace(/\D/g, ""); if (d.length !== 12 || !/^[2-9]/.test(d)) errs[f.name] = "Enter the 12-digit Aadhaar number."; }
       if (f.kind === "file") { const file = fd.get(f.name) as File; if (f.maxMB && file.size > f.maxMB * 1048576) errs[f.name] = `The file must be ${f.maxMB} MB or smaller.`; else if (f.accept && !f.accept.split(",").includes(file.type)) errs[f.name] = "This file type is not accepted."; }

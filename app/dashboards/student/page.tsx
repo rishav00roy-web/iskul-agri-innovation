@@ -16,7 +16,7 @@ export default function Page() {
       <Box title="Weekly attendance"><Bars data={[["W1",100],["W2",80],["W3",90],["W4",85]]} label="Attendance percent" unit="%" /></Box>
       <div className="twocol">
         <Box title="Digital certificates"><p>No certificate yet: Organic and Natural Farming is 85% complete. A certificate is issued after the course and practical assessment are finished. It is an ISKUL training certificate, not a government certificate, and never depends on producing goods.</p></Box>
-        <Box title="Home farming and project"><p>Eligible after assessment, with parent or guardian involvement. Participation is voluntary.</p><Prog pct={0} label="Home farming application" /><p className="small">Product registration will appear here once the student is eligible.</p></Box>
+        <Box title="Home farming and project"><p>Students become eligible after the assessment, with parent or guardian involvement. Participation is voluntary.</p><Prog pct={0} label="Home farming application" /><p className="small">Product registration will appear here once the student is eligible.</p></Box>
       </div>
     </DashPage>
   );

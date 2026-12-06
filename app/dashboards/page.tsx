@@ -8,7 +8,7 @@ export default function Page() {
       <Teasers items={[
         { href: "/dashboards/institution/", title: "Education institute", text: "Applications, students, training schedule, procurement and notifications." },
         { href: "/dashboards/student/", title: "Student", text: "Courses, attendance, assessments, certificates and home farming." },
-        { href: "/dashboards/parent/", title: "Parent / Guardian", text: "For students under 18: follow learning and consent." },
+        { href: "/dashboards/parent/", title: "Parent / Guardian", text: "For students under 18: follow learning progress and consent." },
         { href: "/dashboards/investor/", title: "Investor", text: "Contributions, reports and statements." },
         { href: "/dashboards/farm/", title: "Farm project", text: "Production, records, procurement and payments." } ]} />
     </Section>

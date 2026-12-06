@@ -14,8 +14,8 @@ export default function Page() {
         <Box title="Crop plan and harvest"><Prog pct={60} label="Vegetable season plan" /><Prog pct={30} label="Mushroom batch" /></Box>
         <Box title="Feed and inputs"><Table head={["Input","Stock"]} rows={[["Fish feed","40 kg"],["Goat feed","95 kg"],["Compost","300 kg"]]} /></Box>
       </div>
-      <Box title="Monthly harvest, kg"><Bars data={[["Jul",40],["Aug",75],["Sep",110],["Oct",95]]} label="Harvest in kilograms" unit="" /></Box>
-      <Box title="Procurement and payments"><Table head={["Product","Qty","Status","Payment"]} rows={[["Fish","40 kg",<Pill key="a">Accepted</Pill>,"Paid"],["Eggs","120",<Pill key="b" tone="amber">Awaiting check</Pill>,"Pending"],["Vegetables","30 kg",<Pill key="c" tone="blue">Scheduled</Pill>,"—"]]} /><ProcureNote /></Box>
+      <Box title="Monthly harvest (kg)"><Bars data={[["Jul",40],["Aug",75],["Sep",110],["Oct",95]]} label="Harvest in kilograms" unit="" /></Box>
+      <Box title="Procurement and payments"><Table head={["Product","Quantity","Status","Payment"]} rows={[["Fish","40 kg",<Pill key="a">Accepted</Pill>,"Paid"],["Eggs","120",<Pill key="b" tone="amber">Awaiting check</Pill>,"Pending"],["Vegetables","30 kg",<Pill key="c" tone="blue">Scheduled</Pill>,"—"]]} /><ProcureNote /></Box>
       <Box title="Expenses, profit and loss"><Table head={["Item","Amount"]} rows={[["Revenue","₹18,400"],["Expenses","₹22,100"],["Net","−₹3,700"]]} /></Box>
     </DashPage>
   );

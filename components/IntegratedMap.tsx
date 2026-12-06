@@ -8,13 +8,13 @@ const NODES: Node[] = [
   { id: "fruit", label: "Fruit trees", x: 600, y: 80, text: "Fallen fruit and leaves go to compost. Trees give shade and fodder leaves.", gives: ["compost", "goat", "agro"], takes: "Compost, irrigation from pond water" },
   { id: "fish", label: "Fish pond", x: 130, y: 150, text: "Nutrient-rich pond water irrigates crops. Pond silt enriches soil after proper drying.", gives: ["veg", "fruit", "nursery"], takes: "Duck droppings in controlled amounts, plant waste, feed" },
   { id: "duck", label: "Ducks", x: 90, y: 300, text: "Ducks can share pond space where welfare and water quality allow. Their droppings add nutrients.", gives: ["fish", "compost"], takes: "Pond access, feed, kitchen scraps" },
-  { id: "dairy", label: "Cattle", x: 210, y: 440, text: "Manure feeds compost and biogas-style reuse; fodder crops come from the farm.", gives: ["compost", "fish", "veg"], takes: "Fodder, crop residues, clean water" },
+  { id: "dairy", label: "Cattle", x: 210, y: 440, text: "Manure goes to compost or biogas, and fodder crops come from the farm.", gives: ["compost", "fish", "veg"], takes: "Fodder, crop residues, clean water" },
   { id: "goat", label: "Goats", x: 400, y: 470, text: "Goats use leaf fodder and crop residues. Manure goes to compost.", gives: ["compost"], takes: "Leaf fodder, vegetable trimmings" },
   { id: "poultry", label: "Poultry", x: 590, y: 440, text: "Poultry litter is composted before use. Hens eat insects and residues.", gives: ["compost"], takes: "Feed, crop residues" },
   { id: "mush", label: "Mushrooms", x: 710, y: 330, text: "Mushrooms grow on straw and agricultural residues. Spent substrate goes to compost.", gives: ["compost", "veg"], takes: "Straw and residues" },
   { id: "agro", label: "Agroforestry", x: 710, y: 190, text: "Trees give fodder, shade, timber and leaf litter, and protect soil and water.", gives: ["compost", "goat"], takes: "Saplings, compost" },
   { id: "nursery", label: "Nursery", x: 250, y: 50, text: "Seedlings and saplings are raised using compost and pond water, then supplied to beds and the agroforestry plot.", gives: ["veg", "fruit", "agro"], takes: "Compost, water, seeds" },
-  { id: "waste", label: "Waste recycling", x: 240, y: 330, text: "Sorting and reusing farm waste cuts what leaves the farm. Plastics and chemicals are handled safely and never mixed into compost or ponds.", gives: ["compost"], takes: "Residues, packaging for safe disposal" },
+  { id: "waste", label: "Waste recycling", x: 240, y: 330, text: "Sorting and reusing farm waste reduces what leaves the farm. Plastics and chemicals are handled safely and never mixed into compost or ponds.", gives: ["compost"], takes: "Residues, packaging for safe disposal" },
 ];
 const W = 130, H = 44;
 
@@ -43,7 +43,7 @@ export default function IntegratedMap() {
               <button key={n.id} className={`node${cur.gives.includes(n.id) ? " linked" : ""}${suppliers.includes(n.id) ? " linked in" : ""}`} aria-pressed={sel === n.id} onClick={() => setSel(n.id)}>{n.label}</button>
             ))}
           </div>
-          <p className="legend">Choose an activity. Light green: receives from it (green moving lines). Sand, dashed: supplies it (brown moving lines).</p>
+          <p className="legend">Choose an activity. Light green: these receive from it (green moving lines). Sand, dashed: these supply it (brown moving lines).</p>
         </div>
         <div className="ifs_info" aria-live="polite">
           <h3>{cur.label}</h3>

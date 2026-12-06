@@ -4,10 +4,10 @@ import { pageMeta } from "@/lib/site";
 export const metadata = pageMeta("Trainer and Farmer Partnership", "Join AGRIKUL as an agriculture trainer, expert or partner farmer.", "/partners/");
 export default function Page() {
   return (<>
-    <PageHead title="Trainer and Farmer Partnership" sub="Qualified professionals and farmers who want to teach, learn and supply." />
+    <PageHead title="Trainer and Farmer Partnership" sub="For qualified professionals who want to teach, and for farmers who want to learn and supply products." />
     <Section title="Agriculture expert and trainer">
       <Split media={<Photo slot="teacher" />}>
-        <Chips items={["Agriculture trainers","Agronomists","Horticulture experts","Fish farming specialists","Aquaculture experts","Veterinary and livestock experts","Cattle and livestock experts","Smart agriculture specialists","Agricultural entrepreneurs"]} />
+        <Chips items={["Agriculture trainers","Agronomists","Horticulture experts","Fish farming specialists","Aquaculture experts","Veterinary and livestock experts","Cattle experts","Smart agriculture specialists","Agricultural entrepreneurs"]} />
         <p>Registration covers your profile, qualifications, experience and specialisation. Your documents are verified, and you can track your application.</p>
         <Btn href="/register/trainer/" tone="green">Join as a trainer</Btn>
       </Split>
