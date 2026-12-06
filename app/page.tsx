@@ -3,15 +3,16 @@ import { Btn, InvestNote, ProcureNote, WelfareNote } from "@/components/ui";
 import Phases from "@/components/Phases";
 import { IMAGES, pageMeta, type Slot } from "@/lib/site";
 
-export const metadata = pageMeta("Learn. Cultivate. Innovate. Prosper.", "AGRIKUL · An ISKUL INDIA Initiative. Agricultural education, smart farming, student home farming and market-linked entrepreneurship.", "/");
+export const metadata = pageMeta("Learn. Cultivate. Innovate. Prosper.", "AGRIKUL · An ISKUL INDIA Initiative. Students train in organic and natural farming, livestock farming or fishery farming, grow produce at home, and earn while they learn.", "/");
 metadata.title = { absolute: "AGRIKUL | Learn. Cultivate. Innovate. Prosper." };
 
 const BENTO: { href: string; title: string; text: string; slot: Slot; c: string }[] = [
-  { href: "/agricultural-education/", title: "Agricultural Education", text: "Four tracks, from organic to smart farming.", slot: "agri-farm", c: "t1" },
-  { href: "/livestock-farming/", title: "ISKUL Livestock Farming", text: "Cattle, goats, poultry, ducks and fish farming.", slot: "livestock", c: "t2" },
-  { href: "/integrated-farming/", title: "Integrated Farming", text: "How a farm shares water and by-products.", slot: "institution", c: "t4" },
-  { href: "/home-farming/", title: "Student Home Farming", text: "Learn in training, then grow at home.", slot: "home-garden", c: "t5" },
-  { href: "/learning-library/", title: "Digital Learning Library", text: "Videos and guides by age and level.", slot: "smart-agri", c: "t6" },
+  { href: "/organic-farming/", title: "Organic and Natural Farming", text: "Grow crops without chemical fertilisers or pesticides.", slot: "agri-farm", c: "t1" },
+  { href: "/livestock-farming/", title: "Livestock Farming", text: "Care for cattle, goats, poultry and ducks.", slot: "livestock", c: "t2" },
+  { href: "/fish-farming/", title: "Fishery Farming", text: "Raise fish in ponds and tanks.", slot: "fish", c: "t3" },
+  { href: "/kitchen-garden/", title: "Student Kitchen Garden", text: "Train first, then grow at home and earn.", slot: "home-garden", c: "t3" },
+  { href: "/agricultural-education/", title: "Agricultural Training", text: "How training, assessment and certificates work.", slot: "institution", c: "t3" },
+  { href: "/learning-library/", title: "Digital Learning Library", text: "Videos and guides by age and level.", slot: "smart-agri", c: "t3" },
 ];
 
 export default function Home() {
@@ -21,7 +22,7 @@ export default function Home() {
         <div className="wrap hero2_in">
           <div className="hero_t hero2_t">
             <p className="pill_eyebrow">AGRIKUL · An ISKUL INDIA Initiative</p>
-            <h1>FROM LEARNING TO LIVELIHOOD.</h1>
+            <h1>From learning to livelihood.</h1>
             <p className="lead">Learn. Cultivate. Innovate. Prosper.</p>
           </div>
           <figure className="hero2_img">
@@ -33,12 +34,13 @@ export default function Home() {
 
       <section className="sec">
         <div className="wrap">
-                    <p className="bigquote">Institutions teach, families grow, and LIOS buys the products it accepts.</p>
+          <h2>Earn while you learn</h2>
+          <p className="lead">AGRIKUL trains students in three areas: organic and natural farming, livestock farming and fishery farming. After training, students grow produce in a kitchen garden at home, and LIOS buys it back. The money helps them pay for their own education.</p>
           <div className="four">
-            <div><b>Learn</b>Agriculture through supervised, hands-on training.</div>
-            <div><b>Grow</b>Suitable crops and activities at home, with parents or guardians.</div>
-            <div><b>Connect</b>With technical support and a market through LIOS.</div>
-            <div><b>Build</b>Skills and enterprise for your future.</div>
+            <div><b>Learn</b> Hands-on training at your school, college or university, with a certificate when you finish.</div>
+            <div><b>Earn</b> LIOS buys back the produce you grow, so you can help pay for your studies.</div>
+            <div><b>Eat well</b> Your family eats fresh food grown without chemical fertilisers or pesticides.</div>
+            <div><b>Protect nature</b> Organic methods help protect soil and biodiversity and can lower the carbon footprint of food.</div>
           </div>
         </div>
       </section>
@@ -47,11 +49,11 @@ export default function Home() {
         <div className="wrap">
                     <h2>From training to market</h2>
           <Phases>
-            <div className="phase"><span className="dot">1</span><h3>In training</h3><p>Enrol through your institution, learn the theory and practice, take the assessment and earn a certificate. Producing goods is never required.</p></div>
-            <div className="phase"><span className="dot">2</span><h3>At home</h3><p>Eligible students may apply for a suitable home activity and get an approved farming plan. Students under 18 apply with a parent or guardian.</p></div>
-            <div className="phase"><span className="dot">3</span><h3>To market</h3><p>Products are registered and checked. LIOS buys accepted products under written agreements and quality standards.</p></div>
+            <div className="phase"><span className="dot">1</span><h3>In training</h3><p>Enrol through your school, college or university. Complete your training and pass the assessment to earn a certificate.</p></div>
+            <div className="phase"><span className="dot">2</span><h3>At home</h3><p>Apply through your institution to start a kitchen garden at home. You get a farming plan and guidance from trainers.</p></div>
+            <div className="phase"><span className="dot">3</span><h3>To market</h3><p>Register your produce. LIOS checks it, buys back what it accepts and pays you.</p></div>
           </Phases>
-          <p><Btn href="/home-farming/">See all 10 steps</Btn></p>
+          <p><Btn href="/kitchen-garden/">See all 10 steps</Btn></p>
         </div>
       </section>
 
@@ -74,7 +76,7 @@ export default function Home() {
         <div className="wrap">
                     <h2>Who takes part</h2>
           <div className="join4">
-            <Link className="jcard a" href="/register/education-institute/"><h3>Education institutes</h3><p>Schools, colleges, ITIs, coaching centres and other learning centres.</p><span className="plus">Register your institution</span></Link>
+            <Link className="jcard a" href="/register/education-institute/"><h3>Institutions</h3><p>Schools, colleges and universities.</p><span className="plus">Register your institution</span></Link>
             <Link className="jcard b" href="/investment/"><h3>Investors</h3><p>Voluntary, contract-based partnerships.</p><span className="plus">Investment</span></Link>
             <Link className="jcard c" href="/partners/"><h3>Trainers</h3><p>Teach what you know to students and farmers.</p><span className="plus">Learn more</span></Link>
             <div className="jcard d soon_card" aria-disabled="true"><h3>Farmers</h3><p>Train, work with institutions and sell to LIOS.</p><span className="soon_tag">Join as a farmer: coming soon</span></div>

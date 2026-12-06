@@ -69,7 +69,7 @@ function RegFormInner({ title, fields, variant }: { title: string; fields: Field
       if (f.kind === "aadhaar") { const d = String(v).replace(/\D/g, ""); if (d.length !== 12 || !/^[2-9]/.test(d)) errs[f.name] = "Enter the 12-digit Aadhaar number."; }
       if (f.kind === "file") { const file = fd.get(f.name) as File; if (f.maxMB && file.size > f.maxMB * 1048576) errs[f.name] = `The file must be ${f.maxMB} MB or smaller.`; else if (f.accept && !f.accept.split(",").includes(file.type)) errs[f.name] = "This file type is not accepted."; }
       if (f.kind === "email" && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(v))) errs[f.name] = "Enter a valid email address.";
-      if (f.kind === "tel") { const d = String(v).replace(/\D/g, ""); if (!/^[+]?[0-9\s-]+$/.test(String(v)) || d.length < 10 || d.length > 12) errs[f.name] = "Enter a valid phone number with 10 to 12 digits."; }
+      if (f.kind === "tel") { const d = String(v).replace(/\D/g, ""); if (!/^[+]?[0-9\s()-]+$/.test(String(v)) || d.length < 10 || d.length > 12) errs[f.name] = "Enter a valid phone number with 10 to 12 digits."; }
       if (f.kind === "date" && String(v) > today()) errs[f.name] = "The date cannot be in the future.";
       if (f.kind === "number" && Number(v) < 0) errs[f.name] = "Enter a number that is zero or more.";
     }
@@ -85,8 +85,9 @@ function RegFormInner({ title, fields, variant }: { title: string; fields: Field
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
-  if (done) {
-    return (
+  const eid = (n: string) => `e_${n}`;
+  return (<>
+    {done && (
       <div className="thanks" role="status">
         <h2>{variant === "contact" ? "Messages open soon" : "Registrations open soon"}</h2>
         {variant === "contact" ? (
@@ -94,14 +95,11 @@ function RegFormInner({ title, fields, variant }: { title: string; fields: Field
         ) : (
           <p>Online registration is not open yet, so your details have not been received or saved. Registrations will open soon. In the meantime, you can reach the team through the <Link href="/contact/">Contact page</Link>.</p>
         )}
-        <button className="btn dark" onClick={() => { setDone(false); setCombo({}); setErrors({}); }}>Back to the form</button>
+        {/* The form stays on the page (hidden), so going back keeps everything the visitor typed. */}
+        <button type="button" className="btn dark" onClick={() => setDone(false)}>Back to the form</button>
       </div>
-    );
-  }
-
-  const eid = (n: string) => `e_${n}`;
-  return (
-    <form className="form wide" onSubmit={submit} noValidate aria-label={title}>
+    )}
+    <form className="form wide" onSubmit={submit} noValidate aria-label={title} hidden={done}>
       {Object.keys(errors).length > 0 && (
         <div className="errsum full" role="alert" tabIndex={-1} ref={sumRef} aria-labelledby="errsum_t">
           <h2 id="errsum_t">There is a problem</h2>
@@ -162,5 +160,5 @@ function RegFormInner({ title, fields, variant }: { title: string; fields: Field
         <p className="small">Fields marked * are required. Read how we handle your information in our <Link href="/privacy/">Privacy Policy</Link>.</p>
       </div>
     </form>
-  );
+  </>);
 }

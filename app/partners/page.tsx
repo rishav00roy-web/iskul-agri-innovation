@@ -7,7 +7,7 @@ export default function Page() {
     <PageHead title="Trainer and Farmer Partnership" sub="For qualified professionals who want to teach, and for farmers who want to learn and supply products." />
     <Section title="Agriculture expert and trainer">
       <Split media={<Photo slot="teacher" />}>
-        <Chips items={["Agriculture trainers","Agronomists","Horticulture experts","Fish farming specialists","Aquaculture experts","Veterinary and livestock experts","Cattle experts","Smart agriculture specialists","Agricultural entrepreneurs"]} />
+        <Chips items={["Organic and natural farming trainers","Agronomists","Livestock and veterinary experts","Fishery and aquaculture experts"]} />
         <p>Registration covers your profile, qualifications, experience and specialisation. Your documents are verified, and you can track your application.</p>
         <SoonBtn>Join as a trainer</SoonBtn>
       </Split>

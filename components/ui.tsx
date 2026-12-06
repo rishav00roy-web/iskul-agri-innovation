@@ -93,8 +93,8 @@ export const ProcureNote = () => (
 );
 
 export const InstitutionNote = () => (
-  <Notice title="For every kind of education institution" green>
-    AGRIKUL is open to schools, colleges, universities, ITIs and vocational institutes, coaching centres and other learning centres. Terms depend on each institution and are set out in a signed agreement.
+  <Notice title="For schools, colleges and universities" green>
+    AGRIKUL works with schools, colleges and universities. Terms depend on each institution and are set out in a signed agreement.
   </Notice>
 );
 

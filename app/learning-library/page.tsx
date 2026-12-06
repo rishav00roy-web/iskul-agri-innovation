@@ -1,7 +1,7 @@
 import { PageHead, Section, Cards, Chips } from "@/components/ui";
 import { pageMeta } from "@/lib/site";
 export const metadata = pageMeta("Agriculture Digital Learning Library", "Tutorials, videos and guides organised by age group, skill level and subject.", "/learning-library/");
-const subjects: [string, string][] = [["Farming tutorials","Step-by-step agricultural tutorials."],["Farming videos","Short video lessons."],["Smart farming guides","IoT, drones, greenhouses and hydroponics."],["Crop cultivation modules","Crop-by-crop learning modules."],["Soil health resources","Soil testing, composting and care."],["Organic farming lessons","Organic and natural practices."],["Fish farming guides","Ponds, feed and water quality."],["Livestock management guides","Animal care and health."],["Poultry training","Poultry and egg production basics."],["Integrated farming lessons","Making farm activities work together."],["Entrepreneurship courses","Costing, branding and marketing."]];
+const subjects: [string, string][] = [["Organic and natural farming","Soil health, compost, natural inputs and growing vegetables and fruit."],["Livestock farming","Housing, feeding, health and care of cattle, goats, poultry and ducks."],["Fishery farming","Ponds and tanks, fish feed, water quality and fish health."],["Kitchen garden guides","Planning, growing and selling produce from a kitchen garden at home."]];
 export default function Page() {
   return (<>
     <PageHead title="Agriculture Digital Learning Library" sub="Learning materials organised by age group, skill level and subject." />
@@ -10,7 +10,7 @@ export default function Page() {
     </Section>
     <Section title="Age group and skill level" alt>
       <p className="lead">Every item will carry an age group and a skill level, so students can find material that suits them.</p>
-      <h3>Age group</h3><Chips items={["Classes 5 to 7","Classes 8 to 10","Classes 11 and 12","Adults and families"]} />
+      <h3>Age group</h3><Chips items={["Classes 5 to 7","Classes 8 to 10","Classes 11 and 12","College and university students"]} />
       <h3>Skill level</h3><Chips items={["Beginner","Intermediate","Advanced"]} />
     </Section>
   </>);

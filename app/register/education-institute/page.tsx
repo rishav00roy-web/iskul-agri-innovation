@@ -1,18 +1,17 @@
 import { PageHead, Section, InstitutionNote } from "@/components/ui";
 import RegForm, { OTHER } from "@/components/RegForm";
-import { pageMeta } from "@/lib/site";
-import { INSTITUTION_TYPES, INSTITUTIONS_BY_TYPE, AFFILIATING_UNIVERSITIES } from "@/lib/assamInstitutions";
-export const metadata = pageMeta("Education Institute Registration", "Register your school, college, university, ITI, coaching centre or learning centre as an agricultural learning centre.", "/register/education-institute/");
+import { pageMeta, PROGRAMMES } from "@/lib/site";
+import { INSTITUTION_TYPES, INSTITUTIONS_BY_TYPE } from "@/lib/assamInstitutions";
+export const metadata = pageMeta("Institution Registration", "Register your school, college or university with AGRIKUL.", "/register/education-institute/");
 export default function Page() {
   return (<>
-    <PageHead title="Education Institute Registration" sub="For schools, colleges, universities, ITIs and vocational institutes, coaching centres and other learning centres." />
-    <Section title="Education institute details">
+    <PageHead title="Institution Registration" sub="For schools, colleges and universities." />
+    <Section title="Institution details">
       <InstitutionNote />
-      <RegForm title="Education institute registration"
+      <RegForm title="Institution registration"
         fields={[
           { kind: "select", name: "cat", label: "Institution type", required: true, options: INSTITUTION_TYPES },
           { kind: "combo", name: "name", label: "Institution name (Assam)", required: true, other: "Name of your institution", hint: "Click or start typing to search. If your institution is not listed, choose Other and type the name.", options: [OTHER], by: { field: "cat", lists: INSTITUTIONS_BY_TYPE, prompt: "institution type" } },
-          { kind: "combo", name: "univ", label: "Affiliated university", required: true, other: "Name of the university", hint: "The university your college is affiliated to. If it is not listed, choose Other and type the name.", options: [...AFFILIATING_UNIVERSITIES, OTHER], showIf: ["cat", ["College"]] },
           { kind: "text", name: "reg", label: "Registration number (optional)" },
           { kind: "textarea", name: "address", label: "Institution address", required: true },
           { kind: "text", name: "state", label: "State", required: true },
@@ -24,7 +23,7 @@ export default function Page() {
           { kind: "text", name: "land", label: "Available land or garden space", hint: "For example: 2,000 sq ft", full: true },
           { kind: "select", name: "water", label: "Water availability", required: true, options: ["Piped water","Borewell or well","Pond or river nearby","Limited","None"] },
           { kind: "textarea", name: "facilities", label: "Existing agricultural facilities" },
-          { kind: "checks", name: "programmes", label: "Programmes of interest", options: ["Organic Farming","Integrated Farming","Livestock","Smart Agriculture","Entrepreneurship"] },
+          { kind: "checks", name: "programmes", label: "Programmes of interest", options: PROGRAMMES },
           { kind: "textarea", name: "support", label: "Infrastructure and training support needed" },
           { kind: "file", name: "photo", label: "Institution photo (optional)", accept: "image/jpeg,image/png", maxMB: 5, hint: "JPG or PNG, up to 5 MB." },
           { kind: "file", name: "regcert", label: "Registration certificate (optional)", accept: "application/pdf,image/jpeg,image/png", maxMB: 5, hint: "PDF, JPG or PNG, up to 5 MB." },

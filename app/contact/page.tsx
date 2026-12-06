@@ -8,7 +8,7 @@ export default function Page() {
     <Section title="Send a message">
       <RegForm variant="contact" title="Contact"
         fields={[{ kind: "text", name: "name", label: "Name", required: true }, { kind: "email", name: "email", label: "Email", required: true },
-          { kind: "select", name: "who", label: "I am a", required: true, options: ["Student or parent","Education institution","Investor","Trainer or expert","Farmer","Other"], full: true },
+          { kind: "select", name: "who", label: "I am", required: true, options: ["A student or parent","An institution","An investor","A trainer or expert","A farmer","Someone else"], full: true },
           { kind: "textarea", name: "msg", label: "Message", required: true }]} />
     </Section>
     <Section title="Contact details" alt>

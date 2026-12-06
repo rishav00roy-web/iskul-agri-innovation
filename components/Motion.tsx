@@ -16,7 +16,7 @@ export function EnquireChip() {
     f(); window.addEventListener("scroll", f, { passive: true });
     return () => window.removeEventListener("scroll", f);
   }, []);
-  return <aside aria-label="Quick link"><Link href="/register/student/" className={`chip${show ? " on" : ""}`} tabIndex={show ? 0 : -1} aria-hidden={!show}><span className="plusg" aria-hidden="true" />Enrol as a Student</Link></aside>;
+  return <aside aria-label="Quick link"><Link href="/register/student/" className={`chip${show ? " on" : ""}`} tabIndex={show ? 0 : -1} aria-hidden={!show}><span className="plusg" aria-hidden="true" />Register as a Student</Link></aside>;
 }
 
 /** Horizontal scroll-snap row with arrow buttons and drag-to-scroll. */

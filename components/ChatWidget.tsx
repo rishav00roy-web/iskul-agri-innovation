@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 
 const MAX_CHARS = 500;
 const MAX_USER = 10;
-const SUGGEST = ["What is AGRIKUL?", "How does student home farming work?", "Are investment returns guaranteed?", "Who owns the programme?"];
+const SUGGEST = ["What is AGRIKUL?", "How does the student kitchen garden work?", "Are investment returns guaranteed?", "Who owns the programme?"];
 type Msg = { role: "user" | "assistant"; content: string; err?: boolean };
 
 /** Floating AI assistant. Conversations live only in this component's state: nothing is stored. */

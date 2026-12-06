@@ -3,14 +3,12 @@
  *
  * Sources (read 5 Dec 2026): Wikipedia "List of institutions of higher education in Assam" and
  * "List of accredited colleges in Assam"; Directorate of Technical Education, Assam
- * (dte.assam.gov.in, section B: engineering colleges and polytechnics).
+ * (dte.assam.gov.in, section B: engineering colleges).
  * Only names found in those lists are included. Each is stored as "Name, Town" under a type.
  *
- * GAPS: the school list is a small sample and the ITI list covers government ITIs only (see their
- * sources below). Coaching centres and other learning centres have no list: the form asks for the name
- * in a text box. Add a list for a type
- * by adding it to INSTITUTIONS_BY_TYPE below (for example from UDISE+ for schools, or the NCVT MIS
- * ITI list for Assam). The form then shows a dropdown for that type automatically.
+ * Only schools, colleges and universities are listed: these are the only institution types the
+ * programme works with. GAPS: the school list is a small sample. Add more entries by extending the
+ * lists below (for example from UDISE+ for schools). The form shows a dropdown for each type.
  *
  * This is only a convenience list for typing faster. Appearing here does not mean the institution
  * is a partner of, or recognised by, AGRIKUL.
@@ -42,12 +40,6 @@ const GROUPS: Group[] = [
     "Assam Engineering College, Guwahati", "Jorhat Engineering College, Jorhat", "Barak Valley Engineering College, Karimganj", "Bineswar Brahma Engineering College, Kokrajhar",
     "Dhemaji Engineering College, Dhemaji", "Golaghat Engineering College, Golaghat", "Jorhat Institute of Science & Technology, Jorhat", "Dibrugarh University Institute of Engineering and Technology, Dibrugarh",
     "Girijananda Chowdhury Institute of Management and Technology, Guwahati", "Don Bosco College of Engineering and Technology, Guwahati", "Assam Engineering Institute, Guwahati", "Assam Textile Institute, Guwahati" ] },
-  { type: "Polytechnic", names: [
-    "Baksa Polytechnic, Baksa", "Barpeta Polytechnic, Barpeta", "Bongaigaon Polytechnic, Bongaigaon", "Chirang Polytechnic, Bijni", "Dhemaji Polytechnic, Dhemaji", "Dibrugarh Polytechnic, Lahowal",
-    "Diphu Polytechnic, Diphu", "Girls' Polytechnic, Guwahati", "Goalpara Polytechnic, Goalpara", "Golaghat Polytechnic, Furkating", "H.R.H. Prince of Wales Institute, Jorhat",
-    "Hailakandi Polytechnic, Hailakandi", "Kamrup Polytechnic, Baihata Chariali", "Karimganj Polytechnic, Karimganj", "Lakhimpur Polytechnic, Bihpuria", "Morigaon Polytechnic, Morigaon",
-    "Nalbari Polytechnic, Nalbari", "Nowgong Polytechnic, Nagaon", "Residential Girls' Polytechnic, Kachugaon", "Sibsagar Polytechnic, Demow", "Silchar Polytechnic, Silchar",
-    "Sonitpur Polytechnic, Sonitpur", "Tinsukia Polytechnic, Makum", "Udalguri Polytechnic, Udalguri" ] },
   { type: "Law college", names: [
     "D.H.S.K. Law College, Dibrugarh", "Dr. Rohini Kanta Barua Law College, Dibrugarh", "Golaghat Law College, Golaghat", "Jorhat Law College, Jorhat", "NERIM Law College, Guwahati",
     "North Lakhimpur Law College, North Lakhimpur", "Tinsukia Law College, Tinsukia", "S.I.P.E. Law College, Dibrugarh", "Dhemaji Law College, Dhemaji", "Bongaigaon Law College, Bongaigaon",
@@ -173,52 +165,9 @@ const SCHOOLS: string[] = [
   "Y.W.C.A. English High School, Satribari, Guwahati",
 ];
 
-/**
- * ITIs. Sources read 6 Dec 2026: list of government ITIs in Assam on getmyuni.com (28, with districts) and the
- * DECT Assam notice "Allocation of ITIs under PPP mode" (dect.assam.gov.in, further ITIs, no districts given).
- * Private ITIs are not included.
- */
-const ITIS: string[] = [
-  "Industrial Training Institute, Guwahati (Kamrup Metro district)",
-  "Industrial Training Institute, Bongaigaon (Bongaigaon district)",
-  "Industrial Training Institute, Tezpur (Sonitpur district)",
-  "Industrial Training Institute, Jorhat (Jorhat district)",
-  "Industrial Training Institute, Nagaon (Nagaon district)",
-  "Industrial Training Institute, Tinsukia (Tinsukia district)",
-  "Industrial Training Institute, Srikona (Cachar district)",
-  "Industrial Training Institute for Women, Guwahati (Kamrup district)",
-  "Industrial Training Institute, Nalbari (Nalbari district)",
-  "Industrial Training Institute, Kokrajhar (Kokrajhar district)",
-  "Industrial Training Institute, Bhergaon (Udalguri district)",
-  "Industrial Training Institute for Women, Mazbat (Udalguri district)",
-  "Industrial Training Institute, Dhemaji (Dhemaji district)",
-  "Industrial Training Institute for Women, North Lakhimpur (Lakhimpur district)",
-  "Industrial Training Institute, Majuli (Majuli district)",
-  "Industrial Training Institute, Gargaon (Sivasagar district)",
-  "Industrial Training Institute, Diphu (Karbi Anglong district)",
-  "Industrial Training Institute, Haflong (Dima Hasao district)",
-  "Industrial Training Institute, Karimganj (Karimganj district)",
-  "Industrial Training Institute for Women, Silchar (Cachar district)",
-  "Industrial Training Institute, Dhansiri (Golaghat district)",
-  "Industrial Training Institute, Goalpara (Goalpara district)",
-  "Industrial Training Institute for Women, Tinsukia (Tinsukia district)",
-  "Industrial Training Institute, Morigaon (Morigaon district)",
-  "Industrial Training Institute, Dibrugarh (Dibrugarh district)",
-  "Industrial Training Institute, Hailakandi (Hailakandi district)",
-  "Industrial Training Institute, Barpeta (Barpeta district)",
-  "Industrial Training Institute, South Salmara (Dhubri district)",
-  "ITI Borkhetri (MDSD)",
-  "ITI Chotogirigaon",
-  "ITI Dalgaon",
-  "ITI Jugijan",
-  "ITI Kuchila",
-  "ITI Tapattary",
-  "ITI Tingkhong (MDSD)",
-  "ITI for Women, Bowalguri",
-];
 
-/** Institution types asked first on the forms. Types without a list ask for the name in a text box. */
-export const INSTITUTION_TYPES = ["School", "College", "University", "Polytechnic", "ITI or vocational institute", "Coaching centre", "Other learning centre"];
+/** Institution types asked first on the forms. ISKUL INDIA and AGRIKUL work only with schools, colleges and universities. */
+export const INSTITUTION_TYPES = ["School", "College", "University"];
 
 const sorted = (a: string[]) => [...a].sort((x, y) => x.localeCompare(y, "en"));
 const names = (t: string) => GROUPS.find((g) => g.type === t)?.names ?? [];
@@ -227,20 +176,9 @@ const names = (t: string) => GROUPS.find((g) => g.type === t)?.names ?? [];
 export const INSTITUTIONS_BY_TYPE: Record<string, string[]> = {
   College: sorted([...names("College"), ...["Medical college", "Engineering college", "Law college"].flatMap((t) => names(t).map((n) => `${n} (${t})`))]),
   University: sorted(names("University")),
-  Polytechnic: sorted(names("Polytechnic")),
   School: sorted(SCHOOLS),
-  "ITI or vocational institute": sorted(ITIS),
 };
 
-/** State universities in Assam that a college may be affiliated to (all taken from the University list above). */
-export const AFFILIATING_UNIVERSITIES: string[] = sorted([
-  "Gauhati University, Guwahati", "Dibrugarh University, Dibrugarh", "Assam University, Silchar", "Bodoland University, Kokrajhar", "Cotton University, Guwahati",
-  "Bhattadev University, Pathsala", "Madhabdev University, Narayanpur", "Birangana Sati Sadhani Rajyik Vishwavidyalaya, Golaghat", "Bongaigaon University, Bongaigaon",
-  "Gurucharan University, Silchar", "Jagannath Barooah University, Jorhat", "North Lakhimpur University, North Lakhimpur", "Nagaon University, Nagaon",
-  "Sibsagar University, Sivasagar", "Kokrajhar University, Kokrajhar", "Rabindranath Tagore University, Hojai", "Srimanta Sankaradeva University of Health Sciences, Guwahati",
-  "Assam Science and Technology University, Guwahati", "Assam Agricultural University, Jorhat", "Kumar Bhaskar Varma Sanskrit and Ancient Studies University, Nalbari",
-  "Krishna Kanta Handique State Open University, Guwahati",
-]);
 
 /** Sorted by name; each entry reads "Name, Town (Type)". */
 export const ASSAM_INSTITUTIONS: string[] = GROUPS.flatMap((g) => g.names.map((n) => `${n} (${g.type})`)).sort((a, b) => a.localeCompare(b, "en"));
