@@ -87,8 +87,8 @@ export const InvestNote = ({ level }: { level?: "h2" | "h3" }) => (
 );
 
 export const ProcureNote = () => (
-  <Notice title="LIOS buys accepted products">
-    LIOS purchases accepted products from students, families, farmers and institutions under written agreements, published quality standards, food-safety rules and legal requirements.
+  <Notice title="LIOS buy-back">
+    LIOS buys back the produce and sells it on the market.
   </Notice>
 );
 

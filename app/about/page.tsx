@@ -22,7 +22,7 @@ export default function Page() {
       <Notice title="Recognition">AGRIKUL does not claim government recognition, board affiliation or accreditation.</Notice>
     </Section>
     <Section title="Three things kept separate">
-      <Cards small items={[["Education","Training and certificates, never tied to production or income."],["Investment","Voluntary and contract-based, with risks disclosed. No returns are guaranteed."],["Procurement","Commercial purchases by LIOS under written agreements."]]} />
+      <Cards small items={[["Education","Training and certificates, never tied to production or income."],["Investment","Voluntary and contract-based, with risks disclosed. No returns are guaranteed."],["LIOS buy-back","LIOS buys back the produce and sells it on the market."]]} />
       <Btn href="/contact/">Contact us</Btn>
     </Section>
   </>);

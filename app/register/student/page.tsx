@@ -1,6 +1,6 @@
 import { PageHead, Section } from "@/components/ui";
-import RegForm, { OTHER } from "@/components/RegForm";
-import { INSTITUTION_TYPES, INSTITUTIONS_BY_TYPE } from "@/lib/assamInstitutions";
+import RegForm from "@/components/RegForm";
+import { INSTITUTION_TYPES } from "@/lib/assamInstitutions";
 import { pageMeta, PROGRAMMES } from "@/lib/site";
 export const metadata = pageMeta("Student Registration", "Enrol as a student in AGRIKUL training through your school, college or university.", "/register/student/");
 export default function Page() {
@@ -13,13 +13,12 @@ export default function Page() {
           { kind: "date", name: "dob", label: "Date of birth", required: true },
           { kind: "select", name: "age", label: "The student is", required: true, options: ["Under 18","18 or older"] },
           { kind: "select", name: "insttype", label: "Institution type", required: true, options: INSTITUTION_TYPES },
-          { kind: "combo", name: "institution", label: "Institution (Assam)", required: true, other: "Name of your institution", hint: "Click or start typing to search. If your institution is not listed, choose Other and type the name.", options: [OTHER], by: { field: "insttype", lists: INSTITUTIONS_BY_TYPE, prompt: "institution type" } },
-          { kind: "aadhaar", name: "aadhaar", label: "Aadhaar number (optional)", hint: "Asked only to verify identity. You can leave it blank." },
+          { kind: "text", name: "institution", label: "Institution name", required: true },
+          { kind: "aadhaar", name: "aadhaar", label: "Aadhaar number", required: true, hint: "Used only to verify identity." },
           { kind: "text", name: "class", label: "Class, course or year", required: true },
           { kind: "text", name: "sid", label: "Student ID number (if available)" },
           { kind: "text", name: "guardian", label: "Parent or guardian name (required if under 18)", requiredIf: ["age", "Under 18"] },
-          { kind: "tel", name: "gphone", label: "Parent or guardian mobile (required if under 18)", requiredIf: ["age", "Under 18"] },
-          { kind: "tel", name: "sphone", label: "Student mobile number (required if 18 or older)", requiredIf: ["age", "18 or older"] },
+          { kind: "tel", name: "gphone", label: "Parent or guardian phone number (required if under 18)", requiredIf: ["age", "Under 18"] },
           { kind: "email", name: "email", label: "Email address (optional)" },
           { kind: "textarea", name: "address", label: "Address", required: true },
           { kind: "text", name: "district", label: "District", required: true },
