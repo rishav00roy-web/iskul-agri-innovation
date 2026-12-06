@@ -392,3 +392,4 @@ body{color:var(--ink)}
 .hero2_img:before{content:"";position:absolute;inset:-14px -14px auto auto;width:62%;height:62%;border-radius:999px 999px 0 0;background:var(--sprout);opacity:.28;z-index:0}
 .hero2_img img{position:relative;z-index:1;width:100%;aspect-ratio:4/5;max-height:74svh;object-fit:cover;object-position:24% 50%;border-radius:999px 999px 28px 28px;box-shadow:0 30px 60px #00000055}
 @media(max-width:899px){.hero2_in{grid-template-columns:1fr;padding-top:112px;padding-bottom:56px}.hero2_img img{aspect-ratio:4/3;max-height:none;border-radius:140px 28px 28px 28px;object-position:38% 50%}.hero2_img:before{display:none}}
+.fbrand_low{margin-top:40px;padding-top:28px;border-top:1px solid #ffffff2b;position:relative}
