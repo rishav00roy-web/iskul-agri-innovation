@@ -2,6 +2,7 @@
 import Link from "next/link";
 import Combo from "./Combo";
 import { useEffect, useRef, useState, type FormEvent } from "react";
+import { institutionsByType, maskAadhaar, store, type DemoInstitution } from "@/lib/demo";
 
 /** Today as YYYY-MM-DD in the visitor's own time zone. */
 const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
@@ -13,22 +14,25 @@ export type Field =
   | { kind: "text" | "email" | "tel" | "date" | "number" | "aadhaar"; name: string; label: string; required?: boolean; requiredIf?: [string, string]; full?: boolean; hint?: string }
   | { kind: "select"; name: string; label: string; options: string[]; required?: boolean; full?: boolean; showIf?: [string, string[]] }
   /** `by`: the list depends on another field's value (for example institution type). A type with no list asks for the name in a text box. */
-  | { kind: "combo"; name: string; label: string; options: string[]; required?: boolean; full?: boolean; other: string; hint?: string; by?: { field: string; lists: Record<string, string[]>; prompt: string }; showIf?: [string, string[]] }
+  | { kind: "combo"; name: string; label: string; options: string[]; required?: boolean; full?: boolean; other: string; hint?: string; by?: { field: string; lists: Record<string, string[]>; prompt: string }; showIf?: [string, string[]]; noOther?: boolean }
   | { kind: "textarea"; name: string; label: string; required?: boolean; full?: boolean }
   | { kind: "checks"; name: string; label: string; options: string[] }
   | { kind: "file"; name: string; label: string; hint?: string; required?: boolean; accept?: string; maxMB?: number }
   | { kind: "consent"; name: string; label: string };
 
 /** Options of a combo field, given the current value of the field it depends on. */
-function comboOptions(f: Extract<Field, { kind: "combo" }>, dep: string): string[] {
+function comboOptions(f: Extract<Field, { kind: "combo" }>, dep: string, lists?: Record<string, string[]>): string[] {
   if (!f.by) return f.options;
-  return [...(f.by.lists[dep] ?? []), OTHER];
+  return [...((lists ?? f.by.lists)[dep] ?? []), ...(f.noOther ? [] : [OTHER])];
 }
+
+type Demo = "student" | "institution";
 const visible = (f: Field, get: (n: string) => string) => !("showIf" in f && f.showIf) || f.showIf[1].includes(get(f.showIf[0]));
 
 /** Registration form: validates in the browser. Submission is not connected yet, so it never claims that details were received. */
 /** `closed` forms are listed on the site but cannot be filled in yet: a short notice shows instead. */
-export default function RegForm(props: { title: string; fields: Field[]; variant?: "contact"; closed?: boolean }) {
+/** `demo` forms save the sign-up in this browser only (see lib/demo.ts) and show it on the demo pages. */
+export default function RegForm(props: { title: string; fields: Field[]; variant?: "contact"; closed?: boolean; demo?: Demo }) {
   if (props.closed) {
     return (
       <div className="thanks" role="status">
@@ -40,7 +44,7 @@ export default function RegForm(props: { title: string; fields: Field[]; variant
   return <RegFormInner {...props} />;
 }
 
-function RegFormInner({ title, fields, variant }: { title: string; fields: Field[]; variant?: "contact" }) {
+function RegFormInner({ title, fields, variant, demo }: { title: string; fields: Field[]; variant?: "contact"; demo?: Demo }) {
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [done, setDone] = useState(false);
   const sumRef = useRef<HTMLDivElement>(null);
@@ -50,6 +54,11 @@ function RegFormInner({ title, fields, variant }: { title: string; fields: Field
   const [combo, setCombo] = useState<Record<string, string>>({});
   const [maxDate, setMaxDate] = useState<string | undefined>(undefined);
   useEffect(() => { setMaxDate(today()); }, []);
+  // Student picker: the demo institutions plus any institution signed up in this browser.
+  const [lists, setLists] = useState<Record<string, string[]> | undefined>(undefined);
+  const [saving, setSaving] = useState(false);
+  const [saveErr, setSaveErr] = useState("");
+  useEffect(() => { if (demo === "student") store.institutions().then((l) => setLists(institutionsByType(l))).catch(() => {}); }, [demo]);
 
   function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -63,7 +72,7 @@ function RegFormInner({ title, fields, variant }: { title: string; fields: Field
       if (f.kind === "consent") { if (!fd.get(f.name)) errs[f.name] = "Please tick this box to continue."; continue; }
       const need = ("required" in f && f.required) || ("requiredIf" in f && f.requiredIf && String(fd.get(f.requiredIf[0]) ?? "") === f.requiredIf[1]);
       if (need && !v) { errs[f.name] = "This field is required."; continue; }
-      if (f.kind === "combo" && v && !comboOptions(f, f.by ? get(f.by.field) : "").includes(String(v))) errs[f.name] = "Choose a name from the list, or choose Other.";
+      if (f.kind === "combo" && v && !comboOptions(f, f.by ? get(f.by.field) : "", lists).includes(String(v))) errs[f.name] = "Choose a name from the list, or choose Other.";
       if (f.kind === "combo" && v === OTHER && !String(fd.get(f.name + "_other") ?? "").trim()) errs[f.name + "_other"] = "Type the name.";
       if (!v) continue;
       if (f.kind === "aadhaar") { const d = String(v).replace(/\D/g, ""); if (d.length !== 12 || !/^[2-9]/.test(d)) errs[f.name] = "Enter the 12-digit Aadhaar number."; }
@@ -81,13 +90,30 @@ function RegFormInner({ title, fields, variant }: { title: string; fields: Field
     }
     setErrors(errs);
     if (Object.keys(errs).length) { setTried((n) => n + 1); return; }
+    if (demo) {
+      const rec = demo === "institution"
+        ? { name: get("name") === OTHER ? get("name_other").trim() : get("name"), type: get("cat") as DemoInstitution["type"], district: get("district"), students: Number(get("students")) || 0 }
+        : { name: get("name"), institution: get("institution"), type: get("insttype"), cls: get("class"), programme: get("prog") || (fd.getAll("interests").map(String)[0] ?? "").replace(/^AGRIKUL: /, ""), age: get("age"), aadhaar: maskAadhaar(get("aadhaar")) };
+      setSaving(true); setSaveErr("");
+      store.add(demo, rec).then(() => { setDone(true); window.scrollTo({ top: 0, behavior: "smooth" }); })
+        .catch((err: Error) => setSaveErr(err.message === "exists" ? "An institution with this name has already signed up." : "The sign-up could not be saved. Please try again in a moment."))
+        .finally(() => setSaving(false));
+      return;
+    }
     setDone(true);
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
   const eid = (n: string) => `e_${n}`;
   return (<>
-    {done && (
+    {done && demo && (
+      <div className="thanks" role="status">
+        <h2>Demo sign-up saved</h2>
+        <p>Thank you. Your demo sign-up has been saved. Only the last 4 digits of an Aadhaar number are kept.</p>
+        <p><Link className="btn green" href="/register/registered/">See demo sign-ups</Link></p>
+      </div>
+    )}
+    {done && !demo && (
       <div className="thanks" role="status">
         <h2>{variant === "contact" ? "Messages open soon" : "Registrations open soon"}</h2>
         {variant === "contact" ? (
@@ -124,15 +150,17 @@ function RegFormInner({ title, fields, variant }: { title: string; fields: Field
           case "combo": {
             const oe = errors[f.name + "_other"];
             const dep = f.by ? combo[f.by.field] ?? "" : "";
-            const opts = comboOptions(f, dep);
+            const opts = comboOptions(f, dep, lists);
             if (f.by && !dep) return <div key={f.name} className={`cfield${full}`}><label htmlFor={`f_${f.name}`}>{f.label}{f.required && " *"}</label>
               <input type="text" id={`f_${f.name}`} disabled placeholder={`Choose the ${f.by.prompt} first`} {...aria} />{em}</div>;
-            if (f.by && opts.length === 1) return <div key={f.name} className={`cfield${full}`}><label htmlFor={`f_${f.name}_other`}>{f.label}{f.required && " *"}</label>
+            if (f.by && f.noOther && !opts.length) return <div key={f.name} className={`cfield${full}`}><label htmlFor={`f_${f.name}`}>{f.label}{f.required && " *"}</label>
+              <input type="text" id={`f_${f.name}`} disabled placeholder={`No ${dep.toLowerCase()} has signed up yet`} {...aria} />{em}</div>;
+            if (f.by && opts.length === 1 && !f.noOther) return <div key={f.name} className={`cfield${full}`}><label htmlFor={`f_${f.name}_other`}>{f.label}{f.required && " *"}</label>
               <input type="hidden" name={f.name} value={OTHER} />
               <input type="text" name={`${f.name}_other`} id={`f_${f.name}_other`} aria-required="true" aria-invalid={oe ? true : undefined} aria-describedby={oe ? eid(f.name + "_other") : undefined} />
               <span className="small">Type the full name of your {dep.toLowerCase()}.</span>{oe && <p className="err" id={eid(f.name + "_other")}>{oe}</p>}</div>;
             return <div key={f.name} className={`cfield${full}`}><label htmlFor={`f_${f.name}`}>{f.label}{f.required && " *"}</label>
-              <Combo id={`f_${f.name}`} name={f.name} value={combo[f.name] ?? ""} onChange={(v) => setCombo((o) => ({ ...o, [f.name]: v }))} options={opts} other={OTHER} aria={aria} />
+              <Combo id={`f_${f.name}`} name={f.name} value={combo[f.name] ?? ""} onChange={(v) => setCombo((o) => ({ ...o, [f.name]: v }))} options={opts} other={f.noOther ? "" : OTHER} aria={aria} />
               {f.hint && <span className="small" id={`h_${f.name}`}>{f.hint}</span>}{em}
               {combo[f.name] === OTHER && <div className="other"><label>{f.other} *<input type="text" name={`${f.name}_other`} id={`f_${f.name}_other`} aria-required="true" aria-invalid={oe ? true : undefined} aria-describedby={oe ? eid(f.name + "_other") : undefined} />{oe && <p className="err" id={eid(f.name + "_other")}>{oe}</p>}</label></div>}</div>;
           }
@@ -156,7 +184,8 @@ function RegFormInner({ title, fields, variant }: { title: string; fields: Field
         }
       })}
       <div className="full">
-        <button className="btn green" type="submit">Submit</button>
+        {saveErr && <p className="err" role="alert">{saveErr}</p>}
+        <button className="btn green" type="submit" disabled={saving}>{saving ? "Saving…" : "Submit"}</button>
         <p className="small">Fields marked * are required. Read how we handle your information in our <Link href="/privacy/">Privacy Policy</Link>.</p>
       </div>
     </form>

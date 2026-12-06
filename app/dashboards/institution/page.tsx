@@ -1,5 +1,6 @@
 import { DashPage, Tiles, Box, Table, Pill, Prog, Bars } from "@/components/DashBits";
 import { pageMeta } from "@/lib/site";
+import { DemoStudents } from "@/components/DemoList";
 export const metadata = pageMeta("Institution Dashboard", "Illustrative institution dashboard.", "/dashboards/institution/");
 export default function Page() {
   return (
@@ -9,6 +10,7 @@ export default function Page() {
         <Box title="Institution profile"><p>Institution A<br />Type: College · District: District A<br />Head: Name of head</p></Box>
         <Box title="Notifications"><ul><li>Training for Batch B starts next Monday.</li><li>Collection scheduled for Friday.</li><li>3 documents waiting for review.</li></ul></Box>
       </div>
+      <Box title="Registered students (demo)"><DemoStudents /><p className="small">Includes students signed up in this browser. <a href="/register/registered/">See all demo sign-ups</a>.</p></Box>
       <Box title="Students enrolled by batch"><Bars data={[["Batch A",30],["Batch B",34],["Batch C",32],["Batch D",28]]} label="Students by batch" /></Box>
       <Box title="Training schedule"><Table head={["Batch","Topic","Trainer","Day"]} rows={[["Batch A","Soil and seeds","Trainer A","Mon"],["Batch B","Nursery management","Trainer B","Wed"],["Batch C","Composting","Trainer A","Fri"]]} /></Box>
       <div className="twocol">
