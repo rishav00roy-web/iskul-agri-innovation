@@ -30,6 +30,12 @@ export default function ChatWidget() {
   }, [open]);
   useEffect(() => { log.current?.scrollTo({ top: log.current.scrollHeight }); }, [msgs, busy]);
   useEffect(() => () => abort.current?.abort(), []);
+  // On phones the panel fills the screen, so stop the page behind it from scrolling.
+  useEffect(() => {
+    if (!open || !window.matchMedia("(max-width:560px)").matches) return;
+    document.body.style.overflow = "hidden";
+    return () => { document.body.style.overflow = ""; };
+  }, [open]);
 
   function close() { setOpen(false); btn.current?.focus(); }
 
@@ -54,7 +60,7 @@ export default function ChatWidget() {
   }
 
   return (
-    <aside aria-label="Site assistant" className="cw">
+    <aside aria-label="Site assistant" className={open ? "cw open" : "cw"}>
       {open && (
         <div className="cw_panel" role="dialog" aria-label="AGRIKUL assistant" onKeyDown={(e) => { if (e.key === "Escape") { e.stopPropagation(); close(); } }}>
           <div className="cw_head">
