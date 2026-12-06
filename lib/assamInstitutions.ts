@@ -6,8 +6,9 @@
  * (dte.assam.gov.in, section B: engineering colleges and polytechnics).
  * Only names found in those lists are included. Each is stored as "Name, Town" under a type.
  *
- * GAPS: schools, ITIs, coaching centres and other learning centres are NOT listed (no clean public
- * list was found). For those types the form asks for the name in a text box. Add a list for a type
+ * GAPS: the school list is a small sample and the ITI list covers government ITIs only (see their
+ * sources below). Coaching centres and other learning centres have no list: the form asks for the name
+ * in a text box. Add a list for a type
  * by adding it to INSTITUTIONS_BY_TYPE below (for example from UDISE+ for schools, or the NCVT MIS
  * ITI list for Assam). The form then shows a dropdown for that type automatically.
  *
@@ -81,6 +82,141 @@ const GROUPS: Group[] = [
 
 export const INSTITUTION_COUNTS: Record<string, number> = Object.fromEntries(GROUPS.map((g) => [g.type, g.names.length]));
 
+
+/**
+ * Schools (partial). Sources read 6 Dec 2026: Wikipedia "List of educational institutions in Guwahati"
+ * (schools section) and the Kendriya Vidyalaya list for Assam on targetstudy.com.
+ * This is a small sample: Assam has about 75,000 schools (UDISE+), so most schools use "Other".
+ */
+const SCHOOLS: string[] = [
+  "Kendriya Vidyalaya AFS Chabua, Dibrugarh",
+  "Kendriya Vidyalaya ARC Doomdooma, Tinsukia",
+  "Kendriya Vidyalaya Borjhar, Guwahati",
+  "Kendriya Vidyalaya CRPF (CG), Guwahati",
+  "Kendriya Vidyalaya Dinjan, Dibrugarh",
+  "Kendriya Vidyalaya HPC Panchgram, Hailakandi",
+  "Kendriya Vidyalaya IOC, Guwahati",
+  "Kendriya Vidyalaya Karimganj, Karimganj",
+  "Kendriya Vidyalaya Khanapara, Guwahati",
+  "Kendriya Vidyalaya Kokrajhar, Kokrajhar",
+  "Kendriya Vidyalaya Kumbhirgram, Cachar",
+  "Kendriya Vidyalaya Lokra, Sonitpur",
+  "Kendriya Vidyalaya Masimpur, Cachar",
+  "Kendriya Vidyalaya Misa Cantt, Nagaon",
+  "Kendriya Vidyalaya Mohanbari, Dibrugarh",
+  "Kendriya Vidyalaya Nagaon, Nagaon",
+  "Kendriya Vidyalaya Namrup, Dibrugarh",
+  "Kendriya Vidyalaya Narangi, Guwahati",
+  "Kendriya Vidyalaya NEIST (RRL) Jorhat, Jorhat",
+  "Kendriya Vidyalaya New Bongaigaon, Bongaigaon",
+  "Kendriya Vidyalaya No. 1 Tezpur, Sonitpur",
+  "Kendriya Vidyalaya No. 2 AFS Tezpur, Sonitpur",
+  "Kendriya Vidyalaya ONGC Nazira, Sivasagar",
+  "Kendriya Vidyalaya Panbari, Dhubri",
+  "Kendriya Vidyalaya Silchar, Silchar",
+  "Kendriya Vidyalaya Srikona, Cachar",
+  "Kendriya Vidyalaya Tinsukia, Tinsukia",
+  "Kendriya Vidyalaya Lekhapani, Tinsukia",
+  "Kendriya Vidyalaya ONGC Jorhat, Jorhat",
+  "Vivekananda Kendra Vidyalaya (NEC) Baragolai, Margherita",
+  "Vivekananda Kendra Vidyalaya Dipota, Tezpur",
+  "Anand Academy High School, Super Market, Dispur (Guwahati)",
+  "Army Public School, Narangi (Guwahati)",
+  "Assam Jatiya Bidyalay (Guwahati)",
+  "Ascent Academy High School, Guwahati",
+  "Axel Public School, Guwahati",
+  "Central Public School, Guwahati",
+  "Cotton Collegiate Government H.S. School, Panbazar (Guwahati)",
+  "Don Bosco School, Dakhingaon, Sonaighuli (Guwahati)",
+  "Don Bosco School, Panbazar (Guwahati)",
+  "Delhi Public School, Guwahati",
+  "East Point Montessori School, Birkuchi (Guwahati)",
+  "Faculty Higher Secondary School, Amingaon (Guwahati)",
+  "Fairyland School (Guwahati)",
+  "GEMS NPS International School, Guwahati",
+  "Godwins Public School, Near Sarusajai, Guwahati",
+  "Gopal Boro Government Higher Secondary School (Guwahati)",
+  "Gurukul Grammar Senior Secondary School, Geeta Nagar, Mathgharia (Guwahati)",
+  "Guwahati Public School, Batahghuli, Panjabari",
+  "Gyan Educational Institution (Guwahati)",
+  "Happy Child High School, Rehabari (Guwahati)",
+  "Hindustani Kendriya Vidyalaya (Guwahati)",
+  "Holy Child School Guwahati",
+  "Delhi Public School Khanapara (Guwahati)",
+  "Kendriya Vidyalaya 9th Mile (Guwahati)",
+  "Kendriya Vidyalaya Maligaon (Guwahati)",
+  "Little Flower School, Hatigaon (Guwahati)",
+  "Little Pearls School, Narengi Tinali, Bonda (Guwahati)",
+  "Maharishi Vidya Mandir School, Krishna Nagar, Silpukhuri (Guwahati)",
+  "Maharishi Vidya Mandir Senior Secondary School, Barsajai, Lalmati (Guwahati)",
+  "Maria's Public School, Birkuchi, Narengi (Guwahati)",
+  "Miles Bronson Residential School, Guwahati",
+  "Modern English School, Odalbakra, Kahilipara (Guwahati)",
+  "Montfort School, Amerigog, Guwahati",
+  "NPS International School, Lokhra, Saukuchi (Guwahati)",
+  "Pearl Valley High School (Guwahati)",
+  "Pragjyotish Senior Secondary School, Paschim Boragaon (Guwahati)",
+  "Purbasha Vidyaniketan (Guwahati)",
+  "Royal Global School (Guwahati)",
+  "Saint Francis D'Assisi Senior Secondary School, Pub Boragaon, Garchuk (Guwahati)",
+  "Sarala Birla Gyan Jyoti (Guwahati)",
+  "S.B.O.A Public School, Garchuk (Guwahati)",
+  "Shrimanta Shankar Academy (Guwahati)",
+  "South Point School (Guwahati)",
+  "St. Francis De Sales Higher Secondary School, Pathar Quarry, Narengi (Guwahati)",
+  "St. Stephen's School, Christian Basti (Guwahati)",
+  "Suderashan Public School, Khanapara (Guwahati)",
+  "St. Mary's English High School, Guwahati",
+  "St. Vivekananda English Academy, Maligaon (Guwahati)",
+  "Tarini Choudhury Govt. Girls H.S. & M.P. School (Guwahati)",
+  "The Scholar School, Bagharbari, Satgaon (Guwahati)",
+  "Y.W.C.A. English High School, Satribari, Guwahati",
+];
+
+/**
+ * ITIs. Sources read 6 Dec 2026: list of government ITIs in Assam on getmyuni.com (28, with districts) and the
+ * DECT Assam notice "Allocation of ITIs under PPP mode" (dect.assam.gov.in, further ITIs, no districts given).
+ * Private ITIs are not included.
+ */
+const ITIS: string[] = [
+  "Industrial Training Institute, Guwahati (Kamrup Metro district)",
+  "Industrial Training Institute, Bongaigaon (Bongaigaon district)",
+  "Industrial Training Institute, Tezpur (Sonitpur district)",
+  "Industrial Training Institute, Jorhat (Jorhat district)",
+  "Industrial Training Institute, Nagaon (Nagaon district)",
+  "Industrial Training Institute, Tinsukia (Tinsukia district)",
+  "Industrial Training Institute, Srikona (Cachar district)",
+  "Industrial Training Institute for Women, Guwahati (Kamrup district)",
+  "Industrial Training Institute, Nalbari (Nalbari district)",
+  "Industrial Training Institute, Kokrajhar (Kokrajhar district)",
+  "Industrial Training Institute, Bhergaon (Udalguri district)",
+  "Industrial Training Institute for Women, Mazbat (Udalguri district)",
+  "Industrial Training Institute, Dhemaji (Dhemaji district)",
+  "Industrial Training Institute for Women, North Lakhimpur (Lakhimpur district)",
+  "Industrial Training Institute, Majuli (Majuli district)",
+  "Industrial Training Institute, Gargaon (Sivasagar district)",
+  "Industrial Training Institute, Diphu (Karbi Anglong district)",
+  "Industrial Training Institute, Haflong (Dima Hasao district)",
+  "Industrial Training Institute, Karimganj (Karimganj district)",
+  "Industrial Training Institute for Women, Silchar (Cachar district)",
+  "Industrial Training Institute, Dhansiri (Golaghat district)",
+  "Industrial Training Institute, Goalpara (Goalpara district)",
+  "Industrial Training Institute for Women, Tinsukia (Tinsukia district)",
+  "Industrial Training Institute, Morigaon (Morigaon district)",
+  "Industrial Training Institute, Dibrugarh (Dibrugarh district)",
+  "Industrial Training Institute, Hailakandi (Hailakandi district)",
+  "Industrial Training Institute, Barpeta (Barpeta district)",
+  "Industrial Training Institute, South Salmara (Dhubri district)",
+  "ITI Borkhetri (MDSD)",
+  "ITI Chotogirigaon",
+  "ITI Dalgaon",
+  "ITI Jugijan",
+  "ITI Kuchila",
+  "ITI Tapattary",
+  "ITI Tingkhong (MDSD)",
+  "ITI for Women, Bowalguri",
+];
+
 /** Institution types asked first on the forms. Types without a list ask for the name in a text box. */
 export const INSTITUTION_TYPES = ["School", "College", "University", "Polytechnic", "ITI or vocational institute", "Coaching centre", "Other learning centre"];
 
@@ -92,6 +228,8 @@ export const INSTITUTIONS_BY_TYPE: Record<string, string[]> = {
   College: sorted([...names("College"), ...["Medical college", "Engineering college", "Law college"].flatMap((t) => names(t).map((n) => `${n} (${t})`))]),
   University: sorted(names("University")),
   Polytechnic: sorted(names("Polytechnic")),
+  School: sorted(SCHOOLS),
+  "ITI or vocational institute": sorted(ITIS),
 };
 
 /** State universities in Assam that a college may be affiliated to (all taken from the University list above). */
