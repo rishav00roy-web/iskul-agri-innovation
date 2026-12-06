@@ -1,6 +1,7 @@
 import type { RowDataPacket } from "mysql2/promise";
 import { db, dbConfigured } from "@/lib/db";
 import { PROGRAMMES } from "@/lib/site";
+import { sendSignUpEmails, type Site } from "@/lib/mail";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -29,6 +30,14 @@ const AGES = ["Under 18", "18 or older"];
 /** The three AGRIKUL programmes, plus the other ISKUL INDIA programmes the main site's form offers. */
 const ALLOWED_PROGRAMMES = [...PROGRAMMES, "Academic Programmes", "Skill Development", "Courses", "Scholarship Programme"];
 const str = (v: unknown, max: number) => (typeof v === "string" ? v.trim().slice(0, max) : "");
+/** Optional email: kept only long enough to send the confirmation, never stored. */
+const email = (v: unknown) => { const e = str(v, 160); return /^[^\s@<>,;"]+@[^\s@<>,;"]+\.[a-z]{2,}$/i.test(e) ? e : ""; };
+/** Sign-ups from the main site's pages get emails from info@, the rest from agrikul@. */
+const siteOf = (req: Request): Site => {
+  const o = req.headers.get("origin") ?? "";
+  return /^https:\/\/(www\.)?iskulindia\.org$/.test(o) || /^https:\/\/iskullindia-[a-z0-9-]+\.vercel\.app$/.test(o) ? "main" : "agri";
+};
+const ref = (site: Site, kind: "S" | "I", id: number) => `${site === "main" ? "ISK" : "AGK"}-${kind}-${String(id).padStart(6, "0")}`;
 
 export function OPTIONS(req: Request) { return new Response(null, { status: 204, headers: cors(req) }); }
 
@@ -57,9 +66,12 @@ export async function POST(req: Request) {
     if (body.kind === "institution") {
       const name = str(r.name, 160), type = str(r.type, 20), district = str(r.district, 80), students = Math.max(0, Math.min(1_000_000, Number(r.students) || 0));
       if (!name || !TYPES.includes(type) || !district) return json(req, { error: "invalid" }, 400);
-      const [res] = await p.query<RowDataPacket[] & { affectedRows: number }>("INSERT IGNORE INTO demo_institutions (name,type,district,students) VALUES (?,?,?,?)", [name, type, district, students]);
-      if (!(res as unknown as { affectedRows: number }).affectedRows) return json(req, { error: "exists" }, 409);
-      return json(req, { ok: true });
+      const [res] = await p.query("INSERT IGNORE INTO demo_institutions (name,type,district,students) VALUES (?,?,?,?)", [name, type, district, students]);
+      const { affectedRows, insertId } = res as unknown as { affectedRows: number; insertId: number };
+      if (!affectedRows) return json(req, { error: "exists" }, 409);
+      const site = siteOf(req), reference = ref(site, "I", insertId);
+      void sendSignUpEmails(site, { kind: "institution", ref: reference, email: email(r.email), name, type, district, students });
+      return json(req, { ok: true, ref: reference });
     }
     if (body.kind === "student") {
       const name = str(r.name, 120), institution = str(r.institution, 160), cls = str(r.cls, 80), programme = str(r.programme, 60), age = str(r.age, 20);
@@ -68,8 +80,10 @@ export async function POST(req: Request) {
       if (!name || !cls || !ALLOWED_PROGRAMMES.includes(programme) || !AGES.includes(age)) return json(req, { error: "invalid" }, 400);
       const [found] = await p.query<RowDataPacket[]>("SELECT type FROM demo_institutions WHERE name = ?", [institution]);
       if (!found.length) return json(req, { error: "unknown_institution" }, 400);
-      await p.query("INSERT INTO demo_students (name,institution,type,cls,programme,age,aadhaar_last4) VALUES (?,?,?,?,?,?,?)", [name, institution, found[0].type, cls, programme, age, last4]);
-      return json(req, { ok: true });
+      const [res] = await p.query("INSERT INTO demo_students (name,institution,type,cls,programme,age,aadhaar_last4) VALUES (?,?,?,?,?,?,?)", [name, institution, found[0].type, cls, programme, age, last4]);
+      const site = siteOf(req), reference = ref(site, "S", (res as unknown as { insertId: number }).insertId);
+      void sendSignUpEmails(site, { kind: "student", ref: reference, email: email(r.email), name, institution, cls, programme, age });
+      return json(req, { ok: true, ref: reference });
     }
     return json(req, { error: "bad_request" }, 400);
   } catch (e) { console.error("demo POST", e); return json(req, { error: "db_error" }, 500); }

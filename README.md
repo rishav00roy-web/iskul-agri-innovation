@@ -77,4 +77,6 @@ Rotate straight away if a key was ever pasted in a chat, email, screenshot or co
 ## Demo sign-ups (MySQL)
 The institution and student forms save demo sign-ups through `/api/demo` into MySQL on Hostinger.
 Set these Node.js environment variables on the server (never commit them): `DB_HOST` (127.0.0.1), `DB_NAME`, `DB_USER`, `DB_PASSWORD`.
+
+Sign-up emails: set `SMTP_PASSWORD` to the password of the support@iskulindia.org mailbox. Each sign-up then sends a confirmation to the email the person gave (if any) and an alert to support@. Main-site sign-ups are sent as info@, AGRIKUL sign-ups as agrikul@ (both aliases of support@). Aadhaar is never included, and the email address is not stored. Optional: `SMTP_USER`, `SMTP_HOST`, `SMTP_PORT`. Without `SMTP_PASSWORD`, sign-ups still save but no email is sent.
 The tables are created and the 4 demo institutions and 4 demo students are seeded on first use (`lib/db.ts`). Only the last 4 digits of an Aadhaar number are stored. The main site's forms post to the same API.

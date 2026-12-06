@@ -58,6 +58,7 @@ function RegFormInner({ title, fields, variant, demo }: { title: string; fields:
   const [lists, setLists] = useState<Record<string, string[]> | undefined>(undefined);
   const [saving, setSaving] = useState(false);
   const [saveErr, setSaveErr] = useState("");
+  const [sent, setSent] = useState<{ ref: string; email: string } | null>(null);
   useEffect(() => { if (demo === "student") store.institutions().then((l) => setLists(institutionsByType(l))).catch(() => {}); }, [demo]);
 
   function submit(e: FormEvent<HTMLFormElement>) {
@@ -92,10 +93,10 @@ function RegFormInner({ title, fields, variant, demo }: { title: string; fields:
     if (Object.keys(errs).length) { setTried((n) => n + 1); return; }
     if (demo) {
       const rec = demo === "institution"
-        ? { name: get("name") === OTHER ? get("name_other").trim() : get("name"), type: get("cat") as DemoInstitution["type"], district: get("district"), students: Number(get("students")) || 0 }
-        : { name: get("name"), institution: get("institution"), type: get("insttype"), cls: get("class"), programme: get("prog") || (fd.getAll("interests").map(String)[0] ?? "").replace(/^AGRIKUL: /, ""), age: get("age"), aadhaar: maskAadhaar(get("aadhaar")) };
+        ? { name: get("name") === OTHER ? get("name_other").trim() : get("name"), type: get("cat") as DemoInstitution["type"], district: get("district"), students: Number(get("students")) || 0, email: get("email") }
+        : { name: get("name"), institution: get("institution"), type: get("insttype"), cls: get("class"), programme: get("prog") || (fd.getAll("interests").map(String)[0] ?? "").replace(/^AGRIKUL: /, ""), age: get("age"), aadhaar: maskAadhaar(get("aadhaar")), email: get("email") };
       setSaving(true); setSaveErr("");
-      store.add(demo, rec).then(() => { setDone(true); window.scrollTo({ top: 0, behavior: "smooth" }); })
+      store.add(demo, rec).then((ref) => { setSent({ ref, email: get("email") }); setDone(true); window.scrollTo({ top: 0, behavior: "smooth" }); })
         .catch((err: Error) => setSaveErr(err.message === "exists" ? "An institution with this name has already signed up." : "The sign-up could not be saved. Please try again in a moment."))
         .finally(() => setSaving(false));
       return;
@@ -110,6 +111,7 @@ function RegFormInner({ title, fields, variant, demo }: { title: string; fields:
       <div className="thanks" role="status">
         <h2>Demo sign-up saved</h2>
         <p>Thank you. Your demo sign-up has been saved. Only the last 4 digits of an Aadhaar number are kept.</p>
+        {sent?.ref && <p>Your reference number is <b>{sent.ref}</b>.{sent.email && " A confirmation email is on its way to the address you gave."}</p>}
         <p><Link className="btn green" href="/register/registered/">See demo sign-ups</Link></p>
       </div>
     )}
