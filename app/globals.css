@@ -411,3 +411,4 @@ body{color:var(--ink)}
 .soon_card{opacity:.7;cursor:not-allowed;filter:grayscale(.6)}
 .soon_tag{display:inline-block;margin-top:8px;font:600 12px var(--sans);background:#0c3a2b14;color:#4a4a42;border-radius:99px;padding:4px 10px}
 footer.site .dis{color:#b9d8bd;opacity:.75}footer.site .dis small{background:#ffffff1f;color:#e3efe0}
+.legal_logo{display:inline-block;margin-bottom:18px;background:#fff;border-radius:18px;padding:10px}.legal_logo img{height:80px;width:auto}
