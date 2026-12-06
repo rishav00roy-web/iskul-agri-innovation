@@ -1,6 +1,6 @@
 import { PageHead, Section, Teasers } from "@/components/ui";
 import { pageMeta } from "@/lib/site";
-export const metadata = pageMeta("Registration Forms", "Register your institution, enrol as a student, or join as an investor, trainer or farmer.", "/register/");
+export const metadata = pageMeta("Registration Forms", "Register your institution, register as a student, or join as an investor, trainer or farmer.", "/register/");
 export default function Page() {
   return (<>
     <PageHead title="Registration Forms" sub="Choose the form that fits you." />

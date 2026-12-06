@@ -10,7 +10,7 @@ export default function Page() {
       <RegForm closed title="Investor registration"
         fields={[
           { kind: "text", name: "name", label: "Investor or organisation name", required: true },
-          { kind: "select", name: "type", label: "Investor type", required: true, options: ["Individual","Company","Education institution or its management","Foundation or trust","Other"] },
+          { kind: "select", name: "type", label: "Investor type", required: true, options: ["Individual","Company","School, college or university, or its management","Foundation or trust","Other"] },
           { kind: "text", name: "contact", label: "Contact person", required: true },
           { kind: "tel", name: "phone", label: "Phone", required: true },
           { kind: "email", name: "email", label: "Email (optional)" },

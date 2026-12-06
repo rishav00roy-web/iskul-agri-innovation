@@ -16,7 +16,7 @@ export default function Page() {
         <Box title="Kitchen garden applications"><Table head={["Student","Status"]} rows={[["Student B",<Pill key="a">Approved</Pill>],["Student C",<Pill key="b" tone="amber">Under assessment</Pill>],["Student D",<Pill key="c" tone="blue">Submitted</Pill>]]} /></Box>
       </div>
       <div className="twocol">
-        <Box title="LIOS purchase records"><Table head={["Product","Quantity","Status"]} rows={[["Vegetables","18 kg",<Pill key="a">Bought back</Pill>],["Eggs","60",<Pill key="b" tone="amber">Awaiting check</Pill>]]} /></Box>
+        <Box title="LIOS buy-back records"><Table head={["Product","Quantity","Status"]} rows={[["Vegetables","18 kg",<Pill key="a">Bought back</Pill>],["Eggs","60",<Pill key="b" tone="amber">Awaiting check</Pill>]]} /></Box>
         <Box title="Financial report"><Table head={["Item","Amount"]} rows={[["Produce bought back","₹4,200"],["Paid so far","₹3,000"],["Pending","₹1,200"]]} /></Box>
       </div>
     </DashPage>

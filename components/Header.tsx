@@ -60,6 +60,32 @@ export default function Header() {
 
   const here = (href: string) => (path === href || path === href.replace(/\/$/, "") ? "page" : undefined);
 
+  // One menu column. Join gets a highlighted card with the "Join as" options shown as chips.
+  const renderGroup = (g: (typeof NAV)[number]) => {
+    const plain = g.items.filter((i) => !i.group);
+    const group = g.items.filter((i) => i.group);
+    const cls = group.length ? "pc pc_join" : g.items.some((i) => i.desc) ? "pc" : "pc pc_sm";
+    return (
+      <div key={g.label} className={cls}>
+        <p className="panel_h">{g.label}</p>
+        <ul>
+          {plain.map((i) => (
+            <li key={i.href + i.label}>
+              <Link href={i.href} aria-current={here(i.href)}><b>{i.label}</b>{i.desc && <span>{i.desc}</span>}</Link>
+            </li>
+          ))}
+        </ul>
+        {group.length > 0 && <>
+          <p className="panel_sub">{group[0].group} <small>Coming soon</small></p>
+          <ul className="pj_soon">
+            {group.map((i) => <li key={i.href}><span role="link" aria-disabled="true" className="dis">{i.label}</span></li>)}
+          </ul>
+        </>}
+      </div>
+    );
+  };
+  const isBig = (g: (typeof NAV)[number]) => g.items.some((i) => i.desc || i.group);
+
   return (
     <>
       <header className={`site${hidden && !open ? " hide" : ""}`}>
@@ -94,23 +120,11 @@ export default function Header() {
             </button>
           </div>
           <div className="panel_cols">
-            {NAV.map((g) => (
-              <div key={g.label}>
-                <p className="panel_h">{g.label}</p>
-                {g.items.some((i) => i.group)
-                  ? <JoinList items={g.items} cls="panel_join" current={here} />
-                  : <ul>
-                    {g.items.map((i) => (
-                      <li key={i.href + i.label}>{i.soon
-                        ? <span role="link" aria-disabled="true" className="dis">{i.label} <small>Coming soon</small></span>
-                        : <Link href={i.href} aria-current={here(i.href)}>{i.label}</Link>}</li>
-                    ))}
-                  </ul>}
-              </div>
-            ))}
+            {NAV.filter(isBig).map(renderGroup)}
+            <div className="pc_side">{NAV.filter((g) => !isBig(g)).map(renderGroup)}</div>
           </div>
           <div className="panel_foot">
-            <Link className="btn ghost" href="/contact/">Contact</Link> <Link className="btn ghost" href="/">Home</Link>
+            <Link className="btn ghost sm" href="/">Home</Link>
           </div>
         </div>
       </nav>

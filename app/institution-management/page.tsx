@@ -10,7 +10,7 @@ export default function Page() {
         <InstitutionNote />
         <p>Institutions run the programme day to day, from enrolment and training to records of what is grown and collected.</p>
       </Split>
-      <Cards small items={[["Students and training","Student enrolment, training management and progress monitoring."],["People","Trainer coordination and communication with parents or guardians of students under 18."],["Kitchen gardens","Kitchen garden applications and registration."],["Products","Product registration, collection scheduling, and quantity and quality records."],["Money","Procurement management and payment tracking."],["Reports","Reports for each institution."]]} />
+      <Cards small items={[["Students and training","Student enrolment, training management and progress monitoring."],["People","Trainer coordination and communication with parents or guardians of students under 18."],["Kitchen gardens","Kitchen garden applications and registration."],["Products","Product registration, collection scheduling, and quantity and quality records."],["Money","LIOS buy-back and payment tracking."],["Reports","Reports for each institution."]]} />
       <p><Btn href="/register/education-institute/" tone="green">Register your institution</Btn> <Btn href="/dashboards/institution/" tone="dark">See the institution dashboard</Btn></p>
     </Section>
     <Section title="How the LIOS buy-back works" alt>

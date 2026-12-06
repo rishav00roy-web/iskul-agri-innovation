@@ -37,7 +37,7 @@ export default function Page() {
     <Section title="Who can see it">
       <ul>
         <li>The AGRIKUL team at LIOS LAB PRIVATE LIMITED, and only the people who need it for their work.</li>
-        <li>The student&apos;s own education institution, for programme records.</li>
+        <li>The student&apos;s own school, college or university, for programme records.</li>
         <li>Service providers that help us run the website, such as hosting. Chat messages are sent to our AI service provider, Groq, to produce a reply. The website itself does not save chat conversations.</li>
         <li>Government authorities, only when the law requires it.</li>
       </ul>

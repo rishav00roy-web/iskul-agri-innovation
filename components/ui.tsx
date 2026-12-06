@@ -112,7 +112,7 @@ export const WelfareNote = () => (
 
 export const AgreementNote = () => (
   <Notice title="Signed agreements decide">
-    Final ownership, intellectual property, procurement and profit-sharing are set by the signed agreements between the parties. This website describes the programme in general terms and is not a contract or an offer.
+    Final ownership, intellectual property, LIOS buy-back and profit-sharing are set by the signed agreements between the parties. This website describes the programme in general terms and is not a contract or an offer.
   </Notice>
 );
 
