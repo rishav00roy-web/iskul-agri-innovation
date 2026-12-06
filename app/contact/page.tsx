@@ -12,7 +12,7 @@ export default function Page() {
           { kind: "textarea", name: "msg", label: "Message", required: true }]} />
     </Section>
     <Section title="Contact details" alt>
-      <ul><li>Email: {CONTACT.email ? <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a> : "to be added"}</li><li>WhatsApp: <a href={CONTACT.whatsapp} target="_blank" rel="noopener noreferrer">{CONTACT.phone}</a></li><li>Call: <a href={CONTACT.tel}>{CONTACT.phone}</a></li><li>Address: to be added</li></ul>
+      <ul><li>Email: {CONTACT.email ? <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a> : "to be added"}</li><li>WhatsApp: <a href={CONTACT.whatsapp} target="_blank" rel="noopener noreferrer">{CONTACT.phone}</a></li><li>Call: <a href={CONTACT.tel}>{CONTACT.phone}</a></li><li>Address: {CONTACT.address}</li></ul>
     </Section>
   </>);
 }
