@@ -6,8 +6,10 @@
  * (dte.assam.gov.in, section B: engineering colleges and polytechnics).
  * Only names found in those lists are included. Each is stored as "Name, Town" under a type.
  *
- * GAPS: ITIs and schools are NOT listed (no clean public list was found). Those institutions
- * use the "Other (type the name)" option in the form. Add more entries under any type below.
+ * GAPS: schools, ITIs, coaching centres and other learning centres are NOT listed (no clean public
+ * list was found). For those types the form asks for the name in a text box. Add a list for a type
+ * by adding it to INSTITUTIONS_BY_TYPE below (for example from UDISE+ for schools, or the NCVT MIS
+ * ITI list for Assam). The form then shows a dropdown for that type automatically.
  *
  * This is only a convenience list for typing faster. Appearing here does not mean the institution
  * is a partner of, or recognised by, AGRIKUL.
@@ -78,6 +80,29 @@ const GROUPS: Group[] = [
 ];
 
 export const INSTITUTION_COUNTS: Record<string, number> = Object.fromEntries(GROUPS.map((g) => [g.type, g.names.length]));
+
+/** Institution types asked first on the forms. Types without a list ask for the name in a text box. */
+export const INSTITUTION_TYPES = ["School", "College", "University", "Polytechnic", "ITI or vocational institute", "Coaching centre", "Other learning centre"];
+
+const sorted = (a: string[]) => [...a].sort((x, y) => x.localeCompare(y, "en"));
+const names = (t: string) => GROUPS.find((g) => g.type === t)?.names ?? [];
+
+/** Institutions of each form type. "College" covers general, medical, engineering and law colleges (sub-type shown in brackets). */
+export const INSTITUTIONS_BY_TYPE: Record<string, string[]> = {
+  College: sorted([...names("College"), ...["Medical college", "Engineering college", "Law college"].flatMap((t) => names(t).map((n) => `${n} (${t})`))]),
+  University: sorted(names("University")),
+  Polytechnic: sorted(names("Polytechnic")),
+};
+
+/** State universities in Assam that a college may be affiliated to (all taken from the University list above). */
+export const AFFILIATING_UNIVERSITIES: string[] = sorted([
+  "Gauhati University, Guwahati", "Dibrugarh University, Dibrugarh", "Assam University, Silchar", "Bodoland University, Kokrajhar", "Cotton University, Guwahati",
+  "Bhattadev University, Pathsala", "Madhabdev University, Narayanpur", "Birangana Sati Sadhani Rajyik Vishwavidyalaya, Golaghat", "Bongaigaon University, Bongaigaon",
+  "Gurucharan University, Silchar", "Jagannath Barooah University, Jorhat", "North Lakhimpur University, North Lakhimpur", "Nagaon University, Nagaon",
+  "Sibsagar University, Sivasagar", "Kokrajhar University, Kokrajhar", "Rabindranath Tagore University, Hojai", "Srimanta Sankaradeva University of Health Sciences, Guwahati",
+  "Assam Science and Technology University, Guwahati", "Assam Agricultural University, Jorhat", "Kumar Bhaskar Varma Sanskrit and Ancient Studies University, Nalbari",
+  "Krishna Kanta Handique State Open University, Guwahati",
+]);
 
 /** Sorted by name; each entry reads "Name, Town (Type)". */
 export const ASSAM_INSTITUTIONS: string[] = GROUPS.flatMap((g) => g.names.map((n) => `${n} (${g.type})`)).sort((a, b) => a.localeCompare(b, "en"));

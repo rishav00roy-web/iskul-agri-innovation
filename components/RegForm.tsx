@@ -11,12 +11,20 @@ export const OTHER = "Other (type the name)";
 
 export type Field =
   | { kind: "text" | "email" | "tel" | "date" | "number" | "aadhaar"; name: string; label: string; required?: boolean; requiredIf?: [string, string]; full?: boolean; hint?: string }
-  | { kind: "select"; name: string; label: string; options: string[]; required?: boolean; full?: boolean }
-  | { kind: "combo"; name: string; label: string; options: string[]; required?: boolean; full?: boolean; other: string; hint?: string }
+  | { kind: "select"; name: string; label: string; options: string[]; required?: boolean; full?: boolean; showIf?: [string, string[]] }
+  /** `by`: the list depends on another field's value (for example institution type). A type with no list asks for the name in a text box. */
+  | { kind: "combo"; name: string; label: string; options: string[]; required?: boolean; full?: boolean; other: string; hint?: string; by?: { field: string; lists: Record<string, string[]>; prompt: string }; showIf?: [string, string[]] }
   | { kind: "textarea"; name: string; label: string; required?: boolean; full?: boolean }
   | { kind: "checks"; name: string; label: string; options: string[] }
   | { kind: "file"; name: string; label: string; hint?: string; required?: boolean; accept?: string; maxMB?: number }
   | { kind: "consent"; name: string; label: string };
+
+/** Options of a combo field, given the current value of the field it depends on. */
+function comboOptions(f: Extract<Field, { kind: "combo" }>, dep: string): string[] {
+  if (!f.by) return f.options;
+  return [...(f.by.lists[dep] ?? []), OTHER];
+}
+const visible = (f: Field, get: (n: string) => string) => !("showIf" in f && f.showIf) || f.showIf[1].includes(get(f.showIf[0]));
 
 /** Registration form: validates in the browser. Submission is not connected yet, so it never claims that details were received. */
 /** `closed` forms are listed on the site but cannot be filled in yet: a short notice shows instead. */
@@ -47,13 +55,16 @@ function RegFormInner({ title, fields, variant }: { title: string; fields: Field
     e.preventDefault();
     const fd = new FormData(e.currentTarget);
     const errs: Record<string, string> = {};
+    const get = (n: string) => String(fd.get(n) ?? "");
     for (const f of fields) {
+      if (!visible(f, get)) continue;
+      if (f.kind === "combo" && f.by && !get(f.by.field)) { if (f.required) errs[f.name] = `Choose the ${f.by.prompt} first.`; continue; }
       const v = f.kind === "checks" ? fd.getAll(f.name).length : f.kind === "file" ? (fd.get(f.name) as File | null)?.name : String(fd.get(f.name) ?? "").trim();
       if (f.kind === "consent") { if (!fd.get(f.name)) errs[f.name] = "Please tick this box to continue."; continue; }
       const need = ("required" in f && f.required) || ("requiredIf" in f && f.requiredIf && String(fd.get(f.requiredIf[0]) ?? "") === f.requiredIf[1]);
       if (need && !v) { errs[f.name] = "This field is required."; continue; }
-      if (f.kind === "combo" && !f.options.includes(String(v))) errs[f.name] = "Choose a name from the list, or choose Other.";
-      if (f.kind === "combo" && v === OTHER && !String(fd.get(f.name + "_other") ?? "").trim()) errs[f.name + "_other"] = "Type the institution name.";
+      if (f.kind === "combo" && v && !comboOptions(f, f.by ? get(f.by.field) : "").includes(String(v))) errs[f.name] = "Choose a name from the list, or choose Other.";
+      if (f.kind === "combo" && v === OTHER && !String(fd.get(f.name + "_other") ?? "").trim()) errs[f.name + "_other"] = "Type the name.";
       if (!v) continue;
       if (f.kind === "aadhaar") { const d = String(v).replace(/\D/g, ""); if (d.length !== 12 || !/^[2-9]/.test(d)) errs[f.name] = "Enter the 12-digit Aadhaar number."; }
       if (f.kind === "file") { const file = fd.get(f.name) as File; if (f.maxMB && file.size > f.maxMB * 1048576) errs[f.name] = `The file must be ${f.maxMB} MB or smaller.`; else if (f.accept && !f.accept.split(",").includes(file.type)) errs[f.name] = "This file type is not accepted."; }
@@ -95,11 +106,12 @@ function RegFormInner({ title, fields, variant }: { title: string; fields: Field
         <div className="errsum full" role="alert" tabIndex={-1} ref={sumRef} aria-labelledby="errsum_t">
           <h2 id="errsum_t">There is a problem</h2>
           <ul>{fields.flatMap((f) => [f.name, f.name + "_other"].filter((k) => errors[k]).map((k) => (
-            <li key={k}><a href={`#f_${k}`} onClick={(ev) => { ev.preventDefault(); document.getElementById(`f_${k}`)?.focus(); }}>{f.kind === "consent" ? "Consent" : k.endsWith("_other") ? "Name of your institution" : f.label.replace(/\s*\(.*\)$/, "")}: {errors[k]}</a></li>
+            <li key={k}><a href={`#f_${k}`} onClick={(ev) => { ev.preventDefault(); document.getElementById(`f_${k}`)?.focus(); }}>{f.kind === "consent" ? "Consent" : k.endsWith("_other") && f.kind === "combo" ? f.other : f.label.replace(/\s*\(.*\)$/, "")}: {errors[k]}</a></li>
           )))}</ul>
         </div>
       )}
       {fields.map((f) => {
+        if (!visible(f, (n) => combo[n] ?? "")) return null;
         const err = errors[f.name];
         const hasHint = "hint" in f && !!f.hint;
         const desc = [hasHint ? `h_${f.name}` : "", err ? eid(f.name) : ""].filter(Boolean).join(" ") || undefined;
@@ -110,11 +122,19 @@ function RegFormInner({ title, fields, variant }: { title: string; fields: Field
         switch (f.kind) {
           case "select":
             return <label key={f.name} className={full.trim()}>{f.label}{f.required && " *"}
-              <select name={f.name} id={`f_${f.name}`} defaultValue="" {...aria}><option value="" disabled>Select</option>{f.options.map((o) => <option key={o}>{o}</option>)}</select>{em}</label>;
+              <select name={f.name} id={`f_${f.name}`} value={combo[f.name] ?? ""} onChange={(e) => { const v = e.target.value; setCombo((o) => { const n = { ...o, [f.name]: v }; for (const g of fields) if (g.kind === "combo" && g.by?.field === f.name) delete n[g.name]; return n; }); }} {...aria}><option value="" disabled>Select</option>{f.options.map((o) => <option key={o}>{o}</option>)}</select>{em}</label>;
           case "combo": {
             const oe = errors[f.name + "_other"];
+            const dep = f.by ? combo[f.by.field] ?? "" : "";
+            const opts = comboOptions(f, dep);
+            if (f.by && !dep) return <div key={f.name} className={`cfield${full}`}><label htmlFor={`f_${f.name}`}>{f.label}{f.required && " *"}</label>
+              <input type="text" id={`f_${f.name}`} disabled placeholder={`Choose the ${f.by.prompt} first`} {...aria} />{em}</div>;
+            if (f.by && opts.length === 1) return <div key={f.name} className={`cfield${full}`}><label htmlFor={`f_${f.name}_other`}>{f.label}{f.required && " *"}</label>
+              <input type="hidden" name={f.name} value={OTHER} />
+              <input type="text" name={`${f.name}_other`} id={`f_${f.name}_other`} aria-required="true" aria-invalid={oe ? true : undefined} aria-describedby={oe ? eid(f.name + "_other") : undefined} />
+              <span className="small">Type the full name of your {dep.toLowerCase()}.</span>{oe && <p className="err" id={eid(f.name + "_other")}>{oe}</p>}</div>;
             return <div key={f.name} className={`cfield${full}`}><label htmlFor={`f_${f.name}`}>{f.label}{f.required && " *"}</label>
-              <Combo id={`f_${f.name}`} name={f.name} value={combo[f.name] ?? ""} onChange={(v) => setCombo((o) => ({ ...o, [f.name]: v }))} options={f.options} other={OTHER} aria={aria} />
+              <Combo id={`f_${f.name}`} name={f.name} value={combo[f.name] ?? ""} onChange={(v) => setCombo((o) => ({ ...o, [f.name]: v }))} options={opts} other={OTHER} aria={aria} />
               {f.hint && <span className="small" id={`h_${f.name}`}>{f.hint}</span>}{em}
               {combo[f.name] === OTHER && <div className="other"><label>{f.other} *<input type="text" name={`${f.name}_other`} id={`f_${f.name}_other`} aria-required="true" aria-invalid={oe ? true : undefined} aria-describedby={oe ? eid(f.name + "_other") : undefined} />{oe && <p className="err" id={eid(f.name + "_other")}>{oe}</p>}</label></div>}</div>;
           }

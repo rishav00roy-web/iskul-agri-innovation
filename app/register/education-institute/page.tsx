@@ -1,7 +1,7 @@
 import { PageHead, Section, InstitutionNote } from "@/components/ui";
 import RegForm, { OTHER } from "@/components/RegForm";
 import { pageMeta } from "@/lib/site";
-import { ASSAM_INSTITUTIONS } from "@/lib/assamInstitutions";
+import { INSTITUTION_TYPES, INSTITUTIONS_BY_TYPE, AFFILIATING_UNIVERSITIES } from "@/lib/assamInstitutions";
 export const metadata = pageMeta("Education Institute Registration", "Register your school, college, university, ITI, coaching centre or learning centre as an agricultural learning centre.", "/register/education-institute/");
 export default function Page() {
   return (<>
@@ -10,8 +10,9 @@ export default function Page() {
       <InstitutionNote />
       <RegForm title="Education institute registration"
         fields={[
-          { kind: "combo", name: "name", label: "Institution name (Assam)", required: true, other: "Name of your institution", hint: "Click or start typing to search colleges, universities and polytechnics. For a school, ITI or any institution not listed, choose Other and type the name.", options: [...ASSAM_INSTITUTIONS, OTHER] },
-          { kind: "select", name: "cat", label: "Institution type", required: true, options: ["School","College","University","ITI or vocational institute","Coaching centre","Other learning centre"] },
+          { kind: "select", name: "cat", label: "Institution type", required: true, options: INSTITUTION_TYPES },
+          { kind: "combo", name: "name", label: "Institution name (Assam)", required: true, other: "Name of your institution", hint: "Click or start typing to search. If your institution is not listed, choose Other and type the name.", options: [OTHER], by: { field: "cat", lists: INSTITUTIONS_BY_TYPE, prompt: "institution type" } },
+          { kind: "combo", name: "univ", label: "Affiliated university", required: true, other: "Name of the university", hint: "The university your college is affiliated to. If it is not listed, choose Other and type the name.", options: [...AFFILIATING_UNIVERSITIES, OTHER], showIf: ["cat", ["College"]] },
           { kind: "text", name: "reg", label: "Registration number (optional)" },
           { kind: "textarea", name: "address", label: "Institution address", required: true },
           { kind: "text", name: "state", label: "State", required: true },
