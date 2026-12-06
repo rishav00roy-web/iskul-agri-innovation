@@ -1,10 +1,12 @@
 import { DashPage, Tiles, Box, Table, Pill, Prog, Bars } from "@/components/DashBits";
 import { pageMeta } from "@/lib/site";
+import { LatestStudent } from "@/components/DemoList";
 export const metadata = pageMeta("Student Dashboard", "Illustrative student dashboard.", "/dashboards/student/");
 export default function Page() {
   return (
     <DashPage id="student" title="Student Dashboard" sub="Illustrative view for Student A, Class 8." who="Student A" initials="SA">
       <Tiles items={[["Organic and Natural Farming","Programme"],["88%","Attendance"],["0","Certificates earned so far"],["Not yet","Kitchen garden status"]]} />
+      <Box title="Registration (demo)"><LatestStudent /></Box>
       <div className="twocol">
         <Box title="Programme progress"><Prog pct={85} label="Soil health and compost" /><Prog pct={45} label="Seeds and nursery" /><Prog pct={10} label="Natural pest control" /></Box>
         <Box title="Online learning materials"><ul><li>Soil preparation video</li><li>Seed germination guide</li><li>Composting tutorial</li></ul></Box>

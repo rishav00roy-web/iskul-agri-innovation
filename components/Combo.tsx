@@ -18,7 +18,7 @@ export default function Combo({ id, name, value, onChange, options, other, aria 
     const words = value.toLowerCase().split(/\s+/).filter(Boolean);
     const opts = options.filter((o) => o !== other);
     const all = value === other || opts.includes(value) ? opts : opts.filter((o) => { const l = o.toLowerCase(); return words.every((w) => l.includes(w)); });
-    return { shown: [...all.slice(0, MAX), other], total: all.length };
+    return { shown: other ? [...all.slice(0, MAX), other] : all.slice(0, MAX), total: all.length };
   }, [value, options, other]);
 
   const pick = (v: string) => { onChange(v); setOpen(false); input.current?.focus(); };

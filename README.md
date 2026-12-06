@@ -73,3 +73,8 @@ Copy `.env.example` to `.env.local` (git ignores it), put the key after `GROQ_AP
 3. Check the assistant answers, then **delete the old key** in the Groq console.
 4. Update your local `.env.local`.
 Rotate straight away if a key was ever pasted in a chat, email, screenshot or commit. Never put the key in code, the README or a `NEXT_PUBLIC_` variable (those are sent to the browser).
+
+## Demo sign-ups (MySQL)
+The institution and student forms save demo sign-ups through `/api/demo` into MySQL on Hostinger.
+Set these Node.js environment variables on the server (never commit them): `DB_HOST` (127.0.0.1), `DB_NAME`, `DB_USER`, `DB_PASSWORD`.
+The tables are created and the 4 demo institutions and 4 demo students are seeded on first use (`lib/db.ts`). Only the last 4 digits of an Aadhaar number are stored. The main site's forms post to the same API.

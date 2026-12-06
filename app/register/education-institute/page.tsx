@@ -1,4 +1,4 @@
-import { PageHead, Section, InstitutionNote } from "@/components/ui";
+import { PageHead, Section, InstitutionNote, Notice } from "@/components/ui";
 import RegForm, { OTHER } from "@/components/RegForm";
 import { pageMeta, PROGRAMMES } from "@/lib/site";
 import { INSTITUTION_TYPES, INSTITUTIONS_BY_TYPE } from "@/lib/assamInstitutions";
@@ -8,7 +8,8 @@ export default function Page() {
     <PageHead title="Institution Registration" sub="For schools, colleges and universities." />
     <Section title="Institution details">
       <InstitutionNote />
-      <RegForm title="Institution registration"
+      <Notice title="Demo">This is a demo sign-up. Please use test details. Only the last 4 digits of an Aadhaar number are stored, and uploaded files are not saved.</Notice>
+      <RegForm demo="institution" title="Institution registration"
         fields={[
           { kind: "select", name: "cat", label: "Institution type", required: true, options: INSTITUTION_TYPES },
           { kind: "combo", name: "name", label: "Institution name", required: true, other: "Name of your institution", hint: "Click or start typing to search. If your institution is not listed, choose Other and type the name.", options: [OTHER], by: { field: "cat", lists: INSTITUTIONS_BY_TYPE, prompt: "institution type" } },
