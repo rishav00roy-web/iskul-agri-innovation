@@ -19,7 +19,6 @@ export const ENROL: { href: string; label: string; soon?: boolean; group?: strin
 export const NAV: NavGroup[] = [
   { label: "Learn", items: [
     { href: "/agricultural-education/", label: "Agricultural Education" },
-    { href: "/fish-farming/", label: "ISKUL Fish Farming" },
     { href: "/livestock-farming/", label: "ISKUL Livestock Farming" },
     { href: "/integrated-farming/", label: "Integrated Farming" },
     { href: "/learning-library/", label: "Digital Learning Library" } ] },
@@ -47,7 +46,7 @@ export const NAV: NavGroup[] = [
     { href: "/contact/", label: "Contact" } ] },
 ];
 
-export const ALL_PAGES = ["/", ...NAV.flatMap((g) => g.items.map((i) => i.href)).filter((v, i, a) => a.indexOf(v) === i), "/privacy/"];
+export const ALL_PAGES = ["/", ...NAV.flatMap((g) => g.items.map((i) => i.href)).filter((v, i, a) => a.indexOf(v) === i), "/privacy/", "/legal/"];
 
 const OG_IMAGE = { url: "/opengraph-image.jpg", width: 1200, height: 630, alt: "AGRIKUL · An ISKUL INDIA Initiative. Learn. Cultivate. Innovate. Prosper." };
 
