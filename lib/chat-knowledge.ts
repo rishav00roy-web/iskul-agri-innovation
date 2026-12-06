@@ -37,7 +37,7 @@ INSTITUTIONS
 
 INVESTMENT (/investment/)
 - Voluntary and contract-based. NO returns are guaranteed or fixed. Agriculture has risks (weather, disease, market prices, production shortfalls); an investor may receive less than expected or lose part or all of the amount. Terms, risks and profit-sharing are in a signed agreement; independent advice is recommended. Participation must follow company, tax and investment laws.
-- Models: A LIOS Investment Partnership; B Institution Management Investment Partnership; C Joint Investment Projects (institution farms, livestock units, fish units, processing).
+- Models: A LIOS Investment Partnership; B Institution Management Investment Partnership; C Joint Investment Projects (organic farms, livestock units, fishery units at institutions).
 - Profit is shared by verified contributions and the signed project agreement, after agreed expenses. The example table on the page is illustrative only and made up; it is not a forecast or offer.
 - Investor registration is shown as "Coming soon".
 

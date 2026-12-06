@@ -12,7 +12,7 @@ const BENTO: { href: string; title: string; text: string; slot: Slot; c: string 
   { href: "/fish-farming/", title: "Fishery Farming", text: "Raise fish in ponds and tanks.", slot: "fish", c: "t3" },
   { href: "/kitchen-garden/", title: "Student Kitchen Garden", text: "Train first, then grow at home and earn.", slot: "home-garden", c: "t3" },
   { href: "/agricultural-education/", title: "Agricultural Training", text: "How training, assessment and certificates work.", slot: "institution", c: "t3" },
-  { href: "/learning-library/", title: "Digital Learning Library", text: "Videos and guides by age and level.", slot: "smart-agri", c: "t3" },
+  { href: "/learning-library/", title: "Digital Learning Library", text: "Videos and guides by age and level.", slot: "classroom", c: "t3" },
 ];
 
 export default function Home() {
@@ -27,7 +27,7 @@ export default function Home() {
           </div>
           <figure className="hero2_img">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/images/drone-iot-1600.webp" srcSet="/images/drone-iot-800.webp 800w, /images/drone-iot-1600.webp 1600w" sizes="(min-width: 900px) 46vw, 92vw" alt={IMAGES["drone-iot"].alt} width={1600} height={900} fetchPriority="high" />
+            <img src="/images/hero-1600.webp" srcSet="/images/hero-800.webp 800w, /images/hero-1600.webp 1600w" sizes="(min-width: 900px) 46vw, 92vw" alt={IMAGES.hero.alt} width={1600} height={900} fetchPriority="high" />
           </figure>
         </div>
       </section>

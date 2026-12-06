@@ -24,7 +24,7 @@ export default function Page() {
           { kind: "textarea", name: "address", label: "Address", required: true },
           { kind: "text", name: "district", label: "District", required: true },
           { kind: "text", name: "state", label: "State", required: true },
-                    { kind: "textarea", name: "exp", label: "Previous agricultural experience (if any)" },
+          { kind: "textarea", name: "exp", label: "Previous agricultural experience (if any)" },
           { kind: "select", name: "prog", label: "Training programme", required: true, options: PROGRAMMES },
           { kind: "file", name: "photo", label: "Student photograph (optional)", accept: "image/jpeg,image/png", maxMB: 5, hint: "A photo of the student. JPG or PNG, up to 5 MB." },
           { kind: "file", name: "schoolid", label: "School or institution ID (optional)", accept: "application/pdf,image/jpeg,image/png", maxMB: 5, hint: "PDF, JPG or PNG, up to 5 MB." },

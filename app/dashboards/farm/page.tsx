@@ -4,7 +4,7 @@ import { pageMeta } from "@/lib/site";
 export const metadata = pageMeta("Farm Project Dashboard", "Illustrative farm and project management dashboard.", "/dashboards/farm/");
 export default function Page() {
   return (
-    <DashPage id="farm" title="Farm Project Dashboard" sub="Illustrative view of an institution's integrated farm." who="Institution farm" initials="IF">
+    <DashPage id="farm" title="Farm Project Dashboard" sub="Illustrative view of an institution's training farm." who="Institution farm" initials="IF">
       <Tiles items={[["3","Ponds"],["24","Animals"],["320 kg","Harvest this season"],["₹18,400","Sales"]]} />
       <div className="twocol">
         <Box title="Fish pond records"><Table head={["Pond","Species","Stocked","Water quality"]} rows={[["Pond 1","Rohu","500",<Pill key="a">Good</Pill>],["Pond 2","Catla","300",<Pill key="b" tone="amber">Check pH</Pill>],["Pond 3","Tilapia","400",<Pill key="d">Good</Pill>]]} /></Box>
