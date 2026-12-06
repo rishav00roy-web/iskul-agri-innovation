@@ -81,3 +81,6 @@ export const IMAGES: Record<Slot, { alt: string; placeholder?: boolean; pos?: st
   "home-garden": { alt: "A teenager and his mother tending a kitchen garden of leafy greens and tomatoes while a grandmother sits in a cane chair in front of the family home", pos: "46% 50%" },
   institution: { alt: "Students and staff walking along a paved path on a modern institution campus, with a glass-walled learning greenhouse and raised vegetable beds beside the path", pos: "55% 50%" },
 };
+
+/** Contact details shown on the contact page, privacy page and footer. Email is not set up yet. */
+export const CONTACT = { phone: "+91 91813 30755", tel: "tel:+919181330755", whatsapp: "https://wa.me/919181330755", email: "" };
