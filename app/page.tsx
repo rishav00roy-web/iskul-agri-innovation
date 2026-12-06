@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Btn, MinorNote, InvestNote, ProcureNote, WelfareNote } from "@/components/ui";
+import { Btn, InvestNote, ProcureNote, WelfareNote } from "@/components/ui";
 import Phases from "@/components/Phases";
 import { IMAGES, pageMeta, type Slot } from "@/lib/site";
 
