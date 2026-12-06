@@ -6,7 +6,7 @@ export const MAIN_SITE = "https://www.iskulindia.org";
 export const SITE_NAME = "AGRIKUL";
 
 /** `group` starts a small sub-heading (such as "Join as") above that item and the ones after it. `soon` items are greyed out. */
-export type NavItem = { href: string; label: string; soon?: boolean; group?: string };
+export type NavItem = { href: string; label: string; soon?: boolean; group?: string; desc?: string };
 export type NavGroup = { label: string; items: NavItem[] };
 
 /** The three AGRIKUL programmes. Use these names everywhere: pages, forms, chatbot. */
@@ -14,8 +14,8 @@ export const PROGRAMMES = ["Organic and Natural Farming", "Livestock Farming", "
 
 /** The ways to join: register as an institution or a student, or "Join as" an investor, trainer or farmer (coming soon, shown in a dropdown). */
 export const ENROL: NavItem[] = [
-  { href: "/register/education-institute/", label: "Register as an Institution" },
-  { href: "/register/student/", label: "Register as a Student" },
+  { href: "/register/education-institute/", label: "Register as an Institution", desc: "For schools, colleges and universities" },
+  { href: "/register/student/", label: "Register as a Student", desc: "Apply through your institution" },
   { href: "/register/investor/", label: "Investor", soon: true, group: "Join as" },
   { href: "/register/trainer/", label: "Trainer", soon: true, group: "Join as" },
   { href: "/register/farmer/", label: "Farmer", soon: true, group: "Join as" },
@@ -23,16 +23,16 @@ export const ENROL: NavItem[] = [
 
 export const NAV: NavGroup[] = [
   { label: "Learn", items: [
-    { href: "/agricultural-education/", label: "Agricultural Training" },
-    { href: "/organic-farming/", label: "Organic and Natural Farming" },
-    { href: "/livestock-farming/", label: "Livestock Farming" },
-    { href: "/fish-farming/", label: "Fishery Farming" },
-    { href: "/learning-library/", label: "Digital Learning Library" } ] },
+    { href: "/agricultural-education/", label: "Agricultural Training", desc: "How the training works" },
+    { href: "/organic-farming/", label: "Organic and Natural Farming", desc: "Soil, compost and chemical-free growing" },
+    { href: "/livestock-farming/", label: "Livestock Farming", desc: "Cattle, goats, poultry and ducks" },
+    { href: "/fish-farming/", label: "Fishery Farming", desc: "Ponds, tanks and fish care" },
+    { href: "/learning-library/", label: "Digital Learning Library", desc: "Videos and guides" } ] },
   { label: "Programmes", items: [
-    { href: "/kitchen-garden/", label: "Student Kitchen Garden" },
-    { href: "/institution-management/", label: "Institutions and LIOS Buy-back" },
-    { href: "/investment/", label: "Investment Partnership" },
-    { href: "/partners/", label: "Trainer and Farmer Partners" } ] },
+    { href: "/kitchen-garden/", label: "Student Kitchen Garden", desc: "Learn, grow at home and earn" },
+    { href: "/institution-management/", label: "Institutions and LIOS Buy-back", desc: "How LIOS buys back the produce" },
+    { href: "/investment/", label: "Investment Partnership", desc: "Voluntary and contract-based" },
+    { href: "/partners/", label: "Trainer and Farmer Partners", desc: "Teach, advise or supply" } ] },
   { label: "Join", items: ENROL },
   { label: "Dashboards", items: [
     { href: "/dashboards/", label: "All Dashboards" },
