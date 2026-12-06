@@ -1,5 +1,5 @@
 import "server-only";
-import nodemailer from "nodemailer";
+import nodemailer, { type Transporter } from "nodemailer";
 
 /**
  * Sign-up emails, sent through the support@iskulindia.org mailbox on Hostinger.
@@ -10,7 +10,7 @@ import nodemailer from "nodemailer";
 const USER = process.env.SMTP_USER || "support@iskulindia.org";
 export const mailConfigured = () => !!process.env.SMTP_PASSWORD;
 
-let tx: nodemailer.Transporter | null = null;
+let tx: Transporter | null = null;
 const transport = () => (tx ??= nodemailer.createTransport({
   host: process.env.SMTP_HOST || "smtp.hostinger.com", port: Number(process.env.SMTP_PORT) || 465, secure: (Number(process.env.SMTP_PORT) || 465) === 465,
   auth: { user: USER, pass: process.env.SMTP_PASSWORD },
