@@ -18,7 +18,7 @@ export function db() {
   return ready.then(() => pool!);
 }
 
-/** Creates the two tables, adds any missing demo institutions, and seeds the demo students the first time. */
+/** Creates the tables, adds any missing demo institutions, and seeds the demo students the first time. */
 async function init(p: mysql.Pool) {
   await p.query(`CREATE TABLE IF NOT EXISTS demo_institutions (
     id INT AUTO_INCREMENT PRIMARY KEY, name VARCHAR(160) NOT NULL UNIQUE, type VARCHAR(20) NOT NULL,
@@ -28,6 +28,11 @@ async function init(p: mysql.Pool) {
     id INT AUTO_INCREMENT PRIMARY KEY, name VARCHAR(120) NOT NULL, institution VARCHAR(160) NOT NULL,
     type VARCHAR(20) NOT NULL, cls VARCHAR(80) NOT NULL, programme VARCHAR(60) NOT NULL, age VARCHAR(20) NOT NULL,
     aadhaar_last4 CHAR(4) NULL, is_demo TINYINT(1) NOT NULL DEFAULT 0,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP) CHARACTER SET utf8mb4`);
+  await p.query(`CREATE TABLE IF NOT EXISTS demo_teachers (
+    id INT AUTO_INCREMENT PRIMARY KEY, name VARCHAR(120) NOT NULL, subjects VARCHAR(160) NOT NULL,
+    qualification VARCHAR(60) NOT NULL, experience VARCHAR(30) NOT NULL, institution VARCHAR(160) NOT NULL DEFAULT '',
+    district VARCHAR(80) NOT NULL, is_demo TINYINT(1) NOT NULL DEFAULT 0,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP) CHARACTER SET utf8mb4`);
   // Names are unique, so demo institutions added to the list later are inserted on the next start.
   await p.query("INSERT IGNORE INTO demo_institutions (name,type,district,students,is_demo) VALUES ?", [DEMO_INSTITUTIONS.map((i) => [i.name, i.type, i.district, i.students, 1])]);

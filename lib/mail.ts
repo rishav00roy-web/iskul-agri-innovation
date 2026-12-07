@@ -37,17 +37,20 @@ async function send(site: Site, to: string, subject: string, text: string) {
 
 export type SignUp =
   | { kind: "student"; ref: string; email: string; name: string; institution: string; cls: string; programme: string; age: string }
-  | { kind: "institution"; ref: string; email: string; name: string; type: string; district: string; students: number };
+  | { kind: "institution"; ref: string; email: string; name: string; type: string; district: string; students: number }
+  | { kind: "teacher"; ref: string; email: string; name: string; subjects: string; qualification: string; experience: string; institution: string; district: string };
 
 const details = (r: SignUp) => r.kind === "student"
   ? [`Name: ${r.name}`, `Institution: ${r.institution}`, `Class, course or year: ${r.cls}`, `Programme: ${r.programme}`, `Age group: ${r.age}`]
+  : r.kind === "teacher"
+  ? [`Name: ${r.name}`, `Subjects: ${r.subjects}`, `Qualification: ${r.qualification}`, `Teaching experience: ${r.experience}`, `Institution: ${r.institution || "not given"}`, `District: ${r.district}`]
   : [`Institution: ${r.name}`, `Type: ${r.type}`, `District: ${r.district}`, `Number of students: ${r.students}`];
 
 /** Confirmation to the person (only if they gave an email) and an alert to support@. Never includes Aadhaar. Errors are logged, not thrown. */
 export async function sendSignUpEmails(site: Site, r: SignUp) {
   if (!mailConfigured()) return;
   const s = SITES[site];
-  const what = r.kind === "student" ? "a student" : "an institution";
+  const what = r.kind === "institution" ? "an institution" : `a ${r.kind}`;
   const lines = details(r).map(oneLine).join("\n");
   const jobs: Promise<unknown>[] = [];
   if (r.email) jobs.push(send(site, r.email, `You have registered as ${what} with ${s.name}`,
