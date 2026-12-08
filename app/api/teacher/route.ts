@@ -72,7 +72,7 @@ export async function POST(req: Request) {
     await c.commit();
     const site = siteOf(req), reference = ref(site, "T", t.insertId);
     // The emails carry no identity numbers or files.
-    void sendSignUpEmails(site, { kind: "teacher", ref: reference, email: email(fd.get("email")), name, subjects, qualification, experience, institution: "", district });
+    void sendSignUpEmails(site, { kind: "teacher", ref: reference, email: email(fd.get("email")), name, subjects, qualification, experience, district });
     return json(req, { ok: true, ref: reference });
   } catch (e) {
     await c.rollback().catch(() => {});
