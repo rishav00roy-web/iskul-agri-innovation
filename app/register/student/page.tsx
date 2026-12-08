@@ -2,13 +2,11 @@ import { PageHead, Section } from "@/components/ui";
 import RegForm from "@/components/RegForm";
 import { INSTITUTION_TYPES } from "@/lib/assamInstitutions";
 import { pageMeta, PROGRAMMES } from "@/lib/site";
-import { Notice } from "@/components/ui";
 export const metadata = pageMeta("Student Registration", "Register as a student for AGRIKUL training through your school, college or university.", "/register/student/");
 export default function Page() {
   return (<>
     <PageHead title="Student Registration" sub="Register for agricultural training through your school, college or university." />
     <Section title="Student details">
-      <Notice title="Your details">Only the last 4 digits of the Aadhaar number are stored. Uploaded files are not saved yet. We will ask for them when we contact you.</Notice>
       <RegForm demo="student" title="Student registration"
         fields={[
           { kind: "text", name: "name", label: "Student full name", required: true },

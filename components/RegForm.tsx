@@ -187,7 +187,7 @@ function RegFormInner({ title, fields, variant, demo }: { title: string; fields:
       <div className="full">
         {saveErr && <p className="err" role="alert">{saveErr}</p>}
         <button className="btn green" type="submit" disabled={saving}>{saving ? "Saving…" : "Submit"}</button>
-        <p className="small">Fields marked * are required. Read how we handle your information in our <Link href="/privacy/">Privacy Policy</Link>.</p>
+        <p className="small">Fields marked * are required. By submitting, you agree to our <Link href="/terms/">Terms and Conditions</Link>. Read how we handle your information in our <Link href="/privacy/">Privacy Policy</Link>.</p>
       </div>
     </form>
   </>);

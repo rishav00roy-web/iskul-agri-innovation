@@ -9,7 +9,7 @@ export default function Page() {
     <PageHead title="Privacy Policy" sub="How we handle the information you give us." />
     <Section title="Before you read">
       <Notice title="Draft">This is a draft policy. It will be reviewed by a lawyer before online registration opens, and the final version will be published on this page.</Notice>
-      <p>AGRIKUL is an ISKUL INDIA Initiative, owned and managed by LIOS LAB PRIVATE LIMITED. This policy explains what information we ask for, why we ask for it and how we look after it. We aim to follow India&apos;s Digital Personal Data Protection Act, 2023.</p>
+      <p>AGRIKUL is an ISKUL INDIA Initiative, run by LIOS J.V. with Gousamuh Gramaya Foundation, Lios Agrotech Private Limited and Gramya Sarvodaya Foundation. This policy explains what information we ask for, why we ask for it and how we look after it. We aim to follow India&apos;s Digital Personal Data Protection Act, 2023.</p>
       <p><b>Online forms are not switched on yet.</b> When you press Submit, your entries are checked in your browser only. Apart from messages to the Ask AI assistant (see below), nothing you type or upload is sent to us or saved. This policy describes how we will handle information once registration opens.</p>
     </Section>
     <Section title="What we will collect" alt>

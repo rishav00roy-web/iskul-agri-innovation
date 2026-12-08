@@ -14,7 +14,7 @@ export default function Footer() {
           ))}
         </div>
         <p className="small legal">
-          &copy; 2026 ISKUL INDIA · <Link href="/legal/">Ownership and legal</Link> · <Link href="/privacy/">Privacy Policy</Link> · <a href="https://www.iskulindia.org">www.iskulindia.org</a>
+          &copy; 2026 ISKUL INDIA · <Link href="/legal/">Ownership and legal</Link> · <Link href="/terms/">Terms and Conditions</Link> · <Link href="/privacy/">Privacy Policy</Link> · <a href="https://www.iskulindia.org">www.iskulindia.org</a>
         </p>
       </div>
     </footer>

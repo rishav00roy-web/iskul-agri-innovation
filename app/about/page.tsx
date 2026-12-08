@@ -1,6 +1,6 @@
 import { PageHead, Section, Cards, Notice, AgreementNote, Btn } from "@/components/ui";
 import { pageMeta, MAIN_SITE } from "@/lib/site";
-export const metadata = pageMeta("About AGRIKUL", "AGRIKUL is owned by LIOS LAB PRIVATE LIMITED with three joint-venture partners.", "/about/");
+export const metadata = pageMeta("About AGRIKUL", "AGRIKUL is an initiative of LIOS J.V. with Gousamuh Gramaya Foundation, Lios Agrotech Private Limited and Gramya Sarvodaya Foundation.", "/about/");
 export default function Page() {
   return (<>
     <PageHead title="About AGRIKUL" sub="Learn. Cultivate. Innovate. Prosper." />
@@ -10,7 +10,7 @@ export default function Page() {
     </Section>
     <Section title="Organisation structure" alt>
       <div className="org">
-        <div className="top"><span className="small" style={{ color: "#d6e0f2" }}>Project owner</span><b>LIOS LAB PRIVATE LIMITED</b>Owner of AGRIKUL</div>
+        <div className="top"><span className="small" style={{ color: "#d6e0f2" }}>An initiative of</span><b>LIOS J.V.</b></div>
         <div className="wrapper"><b>Joint-venture partners</b></div>
         <div className="row">
           <div className="jv"><h3>Gousamuh Gramaya Foundation</h3><p className="small">Joint-venture partner</p></div>
