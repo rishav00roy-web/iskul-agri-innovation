@@ -1,4 +1,4 @@
-import { PageHead, Section, InstitutionNote, Notice } from "@/components/ui";
+import { PageHead, Section, InstitutionNote } from "@/components/ui";
 import RegForm, { OTHER } from "@/components/RegForm";
 import { pageMeta, PROGRAMMES } from "@/lib/site";
 import { INSTITUTION_TYPES, INSTITUTIONS_BY_TYPE } from "@/lib/assamInstitutions";
@@ -8,7 +8,6 @@ export default function Page() {
     <PageHead title="Institution Registration" sub="For schools, colleges and universities." />
     <Section title="Institution details">
       <InstitutionNote />
-      <Notice title="Uploaded files">Uploaded files are not saved yet. We will ask for them when we contact you.</Notice>
       <RegForm demo="institution" title="Institution registration"
         fields={[
           { kind: "select", name: "cat", label: "Institution type", required: true, options: INSTITUTION_TYPES },

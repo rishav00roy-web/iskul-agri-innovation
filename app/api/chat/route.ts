@@ -83,7 +83,7 @@ export async function POST(req: Request) {
   const key = process.env.GROQ_API_KEY;
   if (!key) {
     if (process.env.CHAT_MOCK === "1" && process.env.NODE_ENV !== "production") {
-      return json({ reply: "(Mock reply, local testing only.) AGRIKUL is a programme of ISKUL INDIA, owned by LIOS LAB PRIVATE LIMITED. For anything else, please use the contact page." });
+      return json({ reply: "(Mock reply, local testing only.) AGRIKUL is an ISKUL INDIA Initiative, run by LIOS J.V. with Gousamuh Gramaya Foundation, Lios Agrotech Private Limited and Gramya Sarvodaya Foundation. For anything else, please use the contact page." });
     }
     return fail("not_configured", 503);
   }
