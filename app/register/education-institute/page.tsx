@@ -8,7 +8,7 @@ export default function Page() {
     <PageHead title="Institution Registration" sub="For schools, colleges and universities." />
     <Section title="Institution details">
       <InstitutionNote />
-      <Notice title="Demo">This is a demo sign-up. Please use test details. Only the last 4 digits of an Aadhaar number are stored, and uploaded files are not saved.</Notice>
+      <Notice title="Uploaded files">Uploaded files are not saved yet. We will ask for them when we contact you.</Notice>
       <RegForm demo="institution" title="Institution registration"
         fields={[
           { kind: "select", name: "cat", label: "Institution type", required: true, options: INSTITUTION_TYPES },

@@ -9,7 +9,7 @@ ABOUT
 - Owner: LIOS LAB PRIVATE LIMITED. Three joint-venture partners: Gousamuh Gramaya Foundation, Lios Agrotech Private Limited, Gramya Sarvodaya Foundation.
 - The programme does NOT claim government recognition, board affiliation or accreditation. Training certificates are issued by ISKUL INDIA and are not government certificates.
 - Final ownership, LIOS buy-back and profit-sharing are set by signed agreements. The website is not a contract or an offer.
-- Online registration and the contact form are not open yet: registrations will open soon. Dashboards on the site show illustrative figures only. Do not say that details were received or saved.
+- Institutions and students can register online. The contact form is not switched on yet; for questions use the contact details on the contact page.
 
 TRAINING (page /agricultural-education/)
 - Exactly three programmes. Students choose one:
@@ -38,20 +38,17 @@ INSTITUTIONS
 INVESTMENT (/investment/)
 - Voluntary and contract-based. NO returns are guaranteed or fixed. Agriculture has risks (weather, disease, market prices, production shortfalls); an investor may receive less than expected or lose part or all of the amount. Terms, risks and profit-sharing are in a signed agreement; independent advice is recommended. Participation must follow company, tax and investment laws.
 - Models: A LIOS Investment Partnership; B Institution Management Investment Partnership; C Joint Investment Projects (organic farms, livestock units, fishery units at institutions).
-- Profit is shared by verified contributions and the signed project agreement, after agreed expenses. The example table on the page is illustrative only and made up; it is not a forecast or offer.
-- Investor registration is shown as "Coming soon".
+- Profit is shared by verified contributions and the signed project agreement, after agreed expenses.
+- Investors can ask about investment through the contact page.
 
 TRAINERS AND FARMERS (/partners/)
-- Trainers and experts (organic and natural farming, agronomy, livestock and veterinary, fishery and aquaculture) and farmers will be able to register soon: "Join as" Investor, Trainer and Farmer are all shown as "Coming soon". LIOS buys farmers' products that meet its quality and safety standards, under signed agreements.
+- Trainers and experts (organic and natural farming, agronomy, livestock and veterinary, fishery and aquaculture) and farmers can get in touch through the contact page. LIOS buys farmers' products that meet its quality and safety standards, under signed agreements.
 
 SAFEGUARDS
 - Animal welfare, food safety and local regulations are followed.
 
-DASHBOARDS (/dashboards/)
-- Institution, student, parent or guardian, investor and farm project dashboards show illustrative figures only.
-
 CONTACT
-- Use the contact page (${CONTACT_PATH}). The contact form is not switched on yet, so tell people not to rely on it for now and that contact details will be published there soon.
+- Use the contact page (${CONTACT_PATH}). The contact form is not switched on yet, so point people to the phone, WhatsApp and email details on that page.
 `.trim();
 
 export const SYSTEM_PROMPT = `You are the AGRIKUL Assistant, an AI assistant on the AGRIKUL website (a programme of ISKUL INDIA, owned by LIOS LAB PRIVATE LIMITED). You are an AI and can make mistakes.

@@ -21,7 +21,7 @@ export default function Page() {
     <Section title="How training is managed">
       <Cards small items={[["Online lessons and videos","Lessons students can follow in the digital library."],["Practical schedules","Training timetables and trainer assignments."],["Attendance","Attendance records for every session."],["Assignments and assessments","Written assignments and practical assessments."],["Final evaluation","A final evaluation at the end of each programme."],["Certificates","Training certificates issued by ISKUL INDIA. These are not government certificates."]]} />
       <WelfareNote />
-      <p><Btn href="/learning-library/">Digital learning library</Btn> <Btn href="/dashboards/student/" tone="dark">See the student dashboard</Btn></p>
+      <p><Btn href="/learning-library/">Digital learning library</Btn></p>
     </Section>
   </>);
 }

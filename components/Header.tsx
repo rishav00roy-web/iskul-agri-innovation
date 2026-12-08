@@ -76,7 +76,7 @@ export default function Header() {
           ))}
         </ul>
         {group.length > 0 && <>
-          <p className="panel_sub">{group[0].group} <small>Coming soon</small></p>
+          <p className="panel_sub">{group[0].group}</p>
           <ul className="pj_soon">
             {group.map((i) => <li key={i.href}><span role="link" aria-disabled="true" className="dis">{i.label}</span></li>)}
           </ul>

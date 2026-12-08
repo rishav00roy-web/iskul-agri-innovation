@@ -12,13 +12,10 @@ export type NavGroup = { label: string; items: NavItem[] };
 /** The three AGRIKUL programmes. Use these names everywhere: pages, forms, chatbot. */
 export const PROGRAMMES = ["Organic and Natural Farming", "Livestock Farming", "Fishery Farming"];
 
-/** The ways to join: register as an institution or a student, or "Join as" an investor, trainer or farmer (coming soon, shown in a dropdown). */
+/** The ways to join: register as an institution or a student. */
 export const ENROL: NavItem[] = [
   { href: "/register/education-institute/", label: "Register as an Institution", desc: "For schools, colleges and universities" },
   { href: "/register/student/", label: "Register as a Student", desc: "Apply through your institution" },
-  { href: "/register/investor/", label: "Investor", soon: true, group: "Join as" },
-  { href: "/register/trainer/", label: "Trainer", soon: true, group: "Join as" },
-  { href: "/register/farmer/", label: "Farmer", soon: true, group: "Join as" },
 ];
 
 export const NAV: NavGroup[] = [
@@ -34,20 +31,13 @@ export const NAV: NavGroup[] = [
     { href: "/investment/", label: "Investment Partnership", desc: "Voluntary and contract-based" },
     { href: "/partners/", label: "Trainer and Farmer Partners", desc: "Teach, advise or supply" } ] },
   { label: "Join", items: ENROL },
-  { label: "Dashboards", items: [
-    { href: "/dashboards/", label: "All Dashboards" },
-    { href: "/dashboards/institution/", label: "Institution" },
-    { href: "/dashboards/student/", label: "Student" },
-    { href: "/dashboards/parent/", label: "Parent or Guardian" },
-    { href: "/dashboards/investor/", label: "Investor" },
-    { href: "/dashboards/farm/", label: "Farm Project" } ] },
   { label: "About", items: [
     { href: "/about/", label: "About AGRIKUL" },
     { href: "/contact/", label: "Contact" } ] },
 ];
 
-/** Pages for the sitemap. Demo dashboards and forms that are not open yet are left out, so search engines do not index them. */
-export const ALL_PAGES = ["/", ...NAV.flatMap((g) => g.items.filter((i) => !i.soon && !i.href.startsWith("/dashboards/")).map((i) => i.href)).filter((v, i, a) => a.indexOf(v) === i), "/privacy/", "/legal/"];
+/** Pages for the sitemap. */
+export const ALL_PAGES = ["/", ...NAV.flatMap((g) => g.items.filter((i) => !i.soon).map((i) => i.href)).filter((v, i, a) => a.indexOf(v) === i), "/privacy/", "/legal/"];
 
 const OG_IMAGE = { url: "/opengraph-image.jpg", width: 1200, height: 630, alt: "AGRIKUL · An ISKUL INDIA Initiative. Learn. Cultivate. Innovate. Prosper." };
 
@@ -75,7 +65,7 @@ export const IMAGES: Record<Slot, { alt: string; placeholder?: boolean; pos?: st
   "drone-iot": { alt: "A teacher showing a small drone to students with tablets beside a school vegetable plot" },
   teacher: { alt: "A smiling teacher standing in front of a whiteboard in her classroom" },
   "learning-centre": { alt: "Adult learners practising on laptops at a community learning centre" },
-  partnership: { alt: "Placeholder image: institution leaders, farmers and community partners meeting", placeholder: true },
+  partnership: { alt: "Institution leaders, farmers and community partners meeting" },
   fish: { alt: "A trainer and four students in school uniform testing water quality beside a concrete fish pond with an aerator, hills in the background", pos: "68% 50%" },
   livestock: { alt: "A trainer talking to four students in school uniform, one holding a tablet, beside a brown and white cow eating fresh fodder in a clean cattle shed", pos: "58% 50%" },
   "home-garden": { alt: "A teenager and his mother tending a kitchen garden of leafy greens and tomatoes while a grandmother sits in a cane chair in front of the family home", pos: "46% 50%" },

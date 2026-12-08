@@ -48,13 +48,12 @@ export async function GET(req: Request) {
   if (!dbConfigured()) return json(req, { error: "db_not_configured" }, 503);
   try {
     const p = await db();
-    const [inst] = await p.query<RowDataPacket[]>("SELECT name,type,district,students,is_demo,created_at FROM demo_institutions ORDER BY is_demo DESC, id");
-    const [stu] = await p.query<RowDataPacket[]>("SELECT name,institution,type,cls,programme,age,aadhaar_last4,is_demo,created_at FROM demo_students ORDER BY is_demo DESC, id");
-    const [tea] = await p.query<RowDataPacket[]>("SELECT name,subjects,qualification,experience,institution,district,is_demo,created_at FROM demo_teachers ORDER BY is_demo DESC, id");
+    const [inst] = await p.query<RowDataPacket[]>("SELECT name,type,district,students,is_demo,created_at FROM demo_institutions WHERE is_demo = 0 ORDER BY id");
     return json(req, {
       institutions: inst.map((r) => ({ name: r.name, type: r.type, district: r.district, students: r.students, demo: r.is_demo ? true : undefined, at: r.created_at })),
-      students: stu.map((r) => ({ name: r.name, institution: r.institution, type: r.type, cls: r.cls, programme: r.programme, age: r.age, aadhaar: r.aadhaar_last4 ? `XXXX XXXX ${r.aadhaar_last4}` : "", demo: r.is_demo ? true : undefined, at: r.created_at })),
-      teachers: tea.map((r) => ({ name: r.name, subjects: r.subjects, qualification: r.qualification, experience: r.experience, institution: r.institution, district: r.district, demo: r.is_demo ? true : undefined, at: r.created_at })),
+      // Student and teacher records are not sent out: no page lists them.
+      students: [],
+      teachers: [],
     });
   } catch (e) { console.error("demo GET", e); return json(req, { error: "db_error" }, 500); }
 }
@@ -83,7 +82,7 @@ export async function POST(req: Request) {
       // Only the last 4 digits of an Aadhaar number are ever stored.
       const digits = String(r.aadhaar ?? "").replace(/\D/g, ""), last4 = digits.length >= 4 ? digits.slice(-4) : null;
       if (!name || !cls || !ALLOWED_PROGRAMMES.includes(programme) || !AGES.includes(age)) return json(req, { error: "invalid" }, 400);
-      const [found] = await p.query<RowDataPacket[]>("SELECT type FROM demo_institutions WHERE name = ?", [institution]);
+      const [found] = await p.query<RowDataPacket[]>("SELECT type FROM demo_institutions WHERE name = ? AND is_demo = 0", [institution]);
       if (!found.length) return json(req, { error: "unknown_institution" }, 400);
       const [res] = await p.query("INSERT INTO demo_students (name,institution,type,cls,programme,age,aadhaar_last4) VALUES (?,?,?,?,?,?,?)", [name, institution, found[0].type, cls, programme, age, last4]);
       const site = siteOf(req), reference = ref(site, "S", (res as unknown as { insertId: number }).insertId);

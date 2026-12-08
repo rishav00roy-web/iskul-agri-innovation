@@ -109,10 +109,9 @@ function RegFormInner({ title, fields, variant, demo }: { title: string; fields:
   return (<>
     {done && demo && (
       <div className="thanks" role="status">
-        <h2>Demo sign-up saved</h2>
-        <p>Thank you. Your demo sign-up has been saved. Only the last 4 digits of an Aadhaar number are kept.</p>
+        <h2>Registration received</h2>
+        <p>Thank you. Your registration has been saved. Only the last 4 digits of an Aadhaar number are kept.</p>
         {sent?.ref && <p>Your reference number is <b>{sent.ref}</b>.{sent.email && " A confirmation email is on its way to the address you gave."}</p>}
-        <p><Link className="btn green" href="/register/registered/">See demo sign-ups</Link></p>
       </div>
     )}
     {done && !demo && (

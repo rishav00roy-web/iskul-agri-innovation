@@ -1,6 +1,5 @@
 import "server-only";
 import mysql from "mysql2/promise";
-import { DEMO_INSTITUTIONS, DEMO_STUDENTS } from "@/lib/demo";
 
 /** MySQL on the same Hostinger server. Credentials come only from environment variables. */
 let pool: mysql.Pool | null = null;
@@ -18,7 +17,7 @@ export function db() {
   return ready.then(() => pool!);
 }
 
-/** Creates the tables, adds any missing demo institutions, and seeds the demo students the first time. */
+/** Creates the tables. Old seeded demo rows (is_demo = 1) stay in the database but are never shown or used. */
 async function init(p: mysql.Pool) {
   await p.query(`CREATE TABLE IF NOT EXISTS demo_institutions (
     id INT AUTO_INCREMENT PRIMARY KEY, name VARCHAR(160) NOT NULL UNIQUE, type VARCHAR(20) NOT NULL,
@@ -34,10 +33,4 @@ async function init(p: mysql.Pool) {
     qualification VARCHAR(60) NOT NULL, experience VARCHAR(30) NOT NULL, institution VARCHAR(160) NOT NULL DEFAULT '',
     district VARCHAR(80) NOT NULL, is_demo TINYINT(1) NOT NULL DEFAULT 0,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP) CHARACTER SET utf8mb4`);
-  // Names are unique, so demo institutions added to the list later are inserted on the next start.
-  await p.query("INSERT IGNORE INTO demo_institutions (name,type,district,students,is_demo) VALUES ?", [DEMO_INSTITUTIONS.map((i) => [i.name, i.type, i.district, i.students, 1])]);
-  const [[{ n }]] = await p.query<mysql.RowDataPacket[]>("SELECT COUNT(*) AS n FROM demo_students");
-  if (n === 0) {
-    await p.query("INSERT INTO demo_students (name,institution,type,cls,programme,age,aadhaar_last4,is_demo) VALUES ?", [DEMO_STUDENTS.map((s) => [s.name, s.institution, s.type, s.cls, s.programme, s.age, s.aadhaar.slice(-4), 1])]);
-  }
 }

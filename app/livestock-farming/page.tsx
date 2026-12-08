@@ -14,9 +14,8 @@ export default function Page() {
       <Cards items={[["Scientific cattle farming","Feeding, milking hygiene and herd records."],["Modern cattle sheds","Clean, ventilated and safe housing."],["Goat farming systems","Housing, grazing and feed planning."],["Integrated duck and poultry farming","Ducks and hens raised alongside ponds and crops."],["Animal health monitoring","Routine checks and spotting early signs of illness."],["Digital livestock management","Keeping simple digital records."],["Manure and waste recycling","Turning manure into compost and fertiliser."]]} />
     </Section>
     <Section title="Livestock records">
-      <p className="lead">The records a livestock farm keeps, shown on the sample farm dashboard with illustrative figures.</p>
+      <p className="lead">The records a livestock farm keeps.</p>
       <Ticks items={["Farm profile","Animal species and numbers","Animal health and vaccination records","Feed records","Milk, egg and other approved produce","LIOS buy-back and payment records"]} />
-      <Btn href="/dashboards/farm/" tone="green">See the farm dashboard</Btn>
       <WelfareNote />
       <ProcureNote />
     </Section>

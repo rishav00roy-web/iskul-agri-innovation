@@ -12,12 +12,12 @@
     },
     {
       "source": "/dashboards/school",
-      "destination": "/dashboards/institution/",
+      "destination": "/",
       "permanent": true
     },
     {
       "source": "/dashboards/school/",
-      "destination": "/dashboards/institution/",
+      "destination": "/",
       "permanent": true
     },
     {
