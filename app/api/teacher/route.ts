@@ -2,7 +2,7 @@ import type { ResultSetHeader } from "mysql2/promise";
 import { db, dbConfigured } from "@/lib/db";
 import { sendSignUpEmails } from "@/lib/mail";
 import { seal, vaultConfigured } from "@/lib/vault";
-import { cors, json, limited, ipOf, str, email, siteOf, ref, QUALIFICATIONS, EXPERIENCE } from "@/lib/http";
+import { cors, json, limited, ipOf, str, email, siteOf, ref, EXPERIENCE } from "@/lib/http";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -46,7 +46,7 @@ export async function POST(req: Request) {
   const mobile = phone(g("phone", 20)), whatsapp = phone(g("whatsapp", 20));
   const aadhaar = g("aadhaar", 20).replace(/\D/g, ""), pan = g("pan", 10).toUpperCase();
   if (!name || !subjects || !district || !state || !areas.length || !mobile || !whatsapp
-    || !QUALIFICATIONS.includes(qualification) || !EXPERIENCE.includes(experience)) return json(req, { error: "invalid" }, 400);
+    || !qualification || !EXPERIENCE.includes(experience)) return json(req, { error: "invalid" }, 400);
   if (!validAadhaar(aadhaar)) return json(req, { error: "invalid_aadhaar" }, 400);
   if (!validPan(pan)) return json(req, { error: "invalid_pan" }, 400);
 
