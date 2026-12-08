@@ -33,4 +33,12 @@ async function init(p: mysql.Pool) {
     qualification VARCHAR(60) NOT NULL, experience VARCHAR(30) NOT NULL, institution VARCHAR(160) NOT NULL DEFAULT '',
     district VARCHAR(80) NOT NULL, is_demo TINYINT(1) NOT NULL DEFAULT 0,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP) CHARACTER SET utf8mb4`);
+  // Secure store for teacher identity data. Every *_enc column is AES-256-GCM ciphertext (see lib/vault.ts).
+  await p.query(`CREATE TABLE IF NOT EXISTS teacher_vault (
+    teacher_id INT PRIMARY KEY, aadhaar_enc VARBINARY(128) NOT NULL, pan_enc VARBINARY(128) NOT NULL,
+    phone_enc VARBINARY(128) NOT NULL, whatsapp_enc VARBINARY(128) NOT NULL, state VARCHAR(80) NOT NULL DEFAULT '',
+    areas VARCHAR(255) NOT NULL DEFAULT '', created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP) CHARACTER SET utf8mb4`);
+  await p.query(`CREATE TABLE IF NOT EXISTS teacher_docs (
+    id INT AUTO_INCREMENT PRIMARY KEY, teacher_id INT NOT NULL, kind VARCHAR(20) NOT NULL, mime VARCHAR(40) NOT NULL,
+    data_enc LONGBLOB NOT NULL, created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP, INDEX (teacher_id)) CHARACTER SET utf8mb4`);
 }
