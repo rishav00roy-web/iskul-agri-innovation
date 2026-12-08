@@ -466,3 +466,6 @@ footer.site .enrol_g{padding:10px 0 2px;margin-top:6px;border-top-color:#ffffff2
   .lead,.pagehead .lead,.hero .lead{font-size:16px}
   h2{font-size:22px}h3{font-size:18px}
 }
+
+/* Phones: less empty space above section headings and above the footer links; menu tagline breaks evenly */
+@media(max-width:560px){.sec{padding:60px 0 80px}footer.site{padding-top:120px}.panel_tag{text-wrap:balance;margin-right:12px}}
