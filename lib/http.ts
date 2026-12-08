@@ -31,5 +31,4 @@ export const siteOf = (req: Request): Site => {
 export const ref = (site: Site, kind: "S" | "I" | "T", id: number) => `${site === "main" ? "ISK" : "AGK"}-${kind}-${String(id).padStart(6, "0")}`;
 
 /** Choices on the main site's teacher form. */
-export const QUALIFICATIONS = ["Higher secondary (Class 12)", "Diploma", "Bachelor's degree", "Bachelor's degree with B.Ed.", "Master's degree", "Master's degree with B.Ed. or M.Ed.", "PhD", "Other"];
 export const EXPERIENCE = ["No experience yet", "Less than 1 year", "1 to 3 years", "3 to 5 years", "5 to 10 years", "More than 10 years"];
