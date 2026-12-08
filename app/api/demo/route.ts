@@ -1,47 +1,16 @@
 import type { RowDataPacket } from "mysql2/promise";
 import { db, dbConfigured } from "@/lib/db";
 import { PROGRAMMES } from "@/lib/site";
-import { sendSignUpEmails, type Site } from "@/lib/mail";
+import { sendSignUpEmails } from "@/lib/mail";
+import { cors, json, limited, ipOf, str, email, siteOf, ref } from "@/lib/http";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
-/** The main site (a static site) posts its demo sign-ups here too. */
-const ORIGINS = ["https://iskulindia.org", "https://www.iskulindia.org", "https://agri.iskulindia.org"];
-const cors = (req: Request): Record<string, string> => {
-  const o = req.headers.get("origin") ?? "";
-  return ORIGINS.includes(o) || /^https:\/\/iskullindia-[a-z0-9-]+\.vercel\.app$/.test(o)
-    ? { "access-control-allow-origin": o, "access-control-allow-methods": "GET, POST, OPTIONS", "access-control-allow-headers": "content-type", vary: "origin" }
-    : {};
-};
-const json = (req: Request, body: unknown, status = 200) =>
-  new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json", "cache-control": "no-store", ...cors(req) } });
-
-/* Best-effort per-IP limit on sign-ups (in memory). */
-const hits = new Map<string, number[]>();
-const limited = (ip: string) => {
-  const now = Date.now(), list = (hits.get(ip) ?? []).filter((t) => now - t < 3_600_000);
-  list.push(now); hits.set(ip, list);
-  return list.length > 20;
-};
-
 const TYPES = ["School", "College", "University"];
 const AGES = ["Under 18", "18 or older"];
-/** Choices on the main site's teacher form. */
-const QUALIFICATIONS = ["Higher secondary (Class 12)", "Diploma", "Bachelor's degree", "Bachelor's degree with B.Ed.", "Master's degree", "Master's degree with B.Ed. or M.Ed.", "PhD", "Other"];
-const EXPERIENCE = ["No experience yet", "Less than 1 year", "1 to 3 years", "3 to 5 years", "5 to 10 years", "More than 10 years"];
 /** The three AGRIKUL programmes, plus the other ISKUL INDIA programmes the main site's form offers. */
 const ALLOWED_PROGRAMMES = [...PROGRAMMES, "Academic Programmes", "Skill Development", "Courses", "Scholarship Programme"];
-const str = (v: unknown, max: number) => (typeof v === "string" ? v.trim().slice(0, max) : "");
-/** Optional email: kept only long enough to send the confirmation, never stored. */
-const email = (v: unknown) => { const e = str(v, 160); return /^[^\s@<>,;"]+@[^\s@<>,;"]+\.[a-z]{2,}$/i.test(e) ? e : ""; };
-/** Sign-ups from the main site's pages get emails from info@, the rest from agrikul@. */
-const siteOf = (req: Request): Site => {
-  const o = req.headers.get("origin") ?? "";
-  return /^https:\/\/(www\.)?iskulindia\.org$/.test(o) || /^https:\/\/iskullindia-[a-z0-9-]+\.vercel\.app$/.test(o) ? "main" : "agri";
-};
-const ref = (site: Site, kind: "S" | "I" | "T", id: number) => `${site === "main" ? "ISK" : "AGK"}-${kind}-${String(id).padStart(6, "0")}`;
-
 export function OPTIONS(req: Request) { return new Response(null, { status: 204, headers: cors(req) }); }
 
 export async function GET(req: Request) {
@@ -60,7 +29,7 @@ export async function GET(req: Request) {
 
 export async function POST(req: Request) {
   if (!dbConfigured()) return json(req, { error: "db_not_configured" }, 503);
-  const ip = (req.headers.get("x-real-ip") || req.headers.get("x-forwarded-for")?.split(",")[0] || "unknown").trim();
+  const ip = ipOf(req);
   if (limited(ip)) return json(req, { error: "rate_limited" }, 429);
   let body: { kind?: string; rec?: Record<string, unknown> };
   try { body = await req.json(); } catch { return json(req, { error: "bad_request" }, 400); }
@@ -89,14 +58,7 @@ export async function POST(req: Request) {
       void sendSignUpEmails(site, { kind: "student", ref: reference, email: email(r.email), name, institution, cls, programme, age });
       return json(req, { ok: true, ref: reference });
     }
-    if (body.kind === "teacher") {
-      const name = str(r.name, 120), subjects = str(r.subjects, 160), qualification = str(r.qualification, 60), experience = str(r.experience, 30), institution = str(r.institution, 160), district = str(r.district, 80);
-      if (!name || !subjects || !district || !QUALIFICATIONS.includes(qualification) || !EXPERIENCE.includes(experience)) return json(req, { error: "invalid" }, 400);
-      const [res] = await p.query("INSERT INTO demo_teachers (name,subjects,qualification,experience,institution,district) VALUES (?,?,?,?,?,?)", [name, subjects, qualification, experience, institution, district]);
-      const site = siteOf(req), reference = ref(site, "T", (res as unknown as { insertId: number }).insertId);
-      void sendSignUpEmails(site, { kind: "teacher", ref: reference, email: email(r.email), name, subjects, qualification, experience, institution, district });
-      return json(req, { ok: true, ref: reference });
-    }
+    // Teachers sign up through /api/teacher/ (identity documents go to the encrypted vault).
     return json(req, { error: "bad_request" }, 400);
   } catch (e) { console.error("demo POST", e); return json(req, { error: "db_error" }, 500); }
 }
