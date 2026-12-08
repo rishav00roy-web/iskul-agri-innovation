@@ -16,7 +16,9 @@ export const dynamic = "force-dynamic";
 const MAX = 5 * 1024 * 1024;
 const FILES = { photo: ["jpeg", "png"], aadhaarfront: ["jpeg", "png", "pdf"], aadhaarback: ["jpeg", "png", "pdf"], pancard: ["jpeg", "png", "pdf"], certificate: ["jpeg", "png", "pdf"] } as const;
 const MIME = { jpeg: "image/jpeg", png: "image/png", pdf: "application/pdf" } as const;
-const AREAS = ["Academic subjects", "Computers, AI, coding and robotics", "AGRIKUL: agriculture and vocational skills"];
+/** Programme choices on the main site's teacher form. The older wording is still accepted while pages update. */
+const AREAS = ["Academic Programmes", "Skill Development: computers, AI, coding and robotics", "AGRIKUL: agriculture and farming",
+  "Academic subjects", "Computers, AI, coding and robotics", "AGRIKUL: agriculture and vocational skills"];
 
 /** File type from its first bytes, not from the name or the browser's claim. */
 const sniff = (b: Buffer): keyof typeof MIME | null =>
@@ -42,11 +44,13 @@ export async function POST(req: Request) {
 
   const name = g("name", 120), subjects = g("subjects"), qualification = g("qualification", 60), experience = g("experience", 30);
   const district = g("district", 80), state = g("state", 80);
+  const pincode = g("pincode", 10).replace(/\s/g, "");
   const areas = fd.getAll("areas").map(String).filter((a) => AREAS.includes(a));
   const mobile = phone(g("phone", 20)), whatsapp = phone(g("whatsapp", 20));
   const aadhaar = g("aadhaar", 20).replace(/\D/g, ""), pan = g("pan", 10).toUpperCase();
   if (!name || !subjects || !district || !state || !areas.length || !mobile || !whatsapp
     || !qualification || !EXPERIENCE.includes(experience)) return json(req, { error: "invalid" }, 400);
+  if (pincode && !/^[1-9][0-9]{5}$/.test(pincode)) return json(req, { error: "invalid_pincode" }, 400);
   if (!validAadhaar(aadhaar)) return json(req, { error: "invalid_aadhaar" }, 400);
   if (!validPan(pan)) return json(req, { error: "invalid_pan" }, 400);
 
@@ -66,13 +70,13 @@ export async function POST(req: Request) {
   try {
     await c.beginTransaction();
     const [t] = await c.query<ResultSetHeader>("INSERT INTO demo_teachers (name,subjects,qualification,experience,institution,district) VALUES (?,?,?,?,'',?)", [name, subjects, qualification, experience, district]);
-    await c.query("INSERT INTO teacher_vault (teacher_id,aadhaar_enc,pan_enc,phone_enc,whatsapp_enc,state,areas) VALUES (?,?,?,?,?,?,?)",
-      [t.insertId, seal(aadhaar), seal(pan), seal(mobile), seal(whatsapp), state, areas.join("; ").slice(0, 255)]);
+    await c.query("INSERT INTO teacher_vault (teacher_id,aadhaar_enc,pan_enc,phone_enc,whatsapp_enc,state,areas,pincode) VALUES (?,?,?,?,?,?,?,?)",
+      [t.insertId, seal(aadhaar), seal(pan), seal(mobile), seal(whatsapp), state, areas.join("; ").slice(0, 255), pincode]);
     for (const d of docs) await c.query("INSERT INTO teacher_docs (teacher_id,kind,mime,data_enc) VALUES (?,?,?,?)", [t.insertId, d.kind, d.mime, seal(d.data)]);
     await c.commit();
     const site = siteOf(req), reference = ref(site, "T", t.insertId);
     // The emails carry no identity numbers or files.
-    void sendSignUpEmails(site, { kind: "teacher", ref: reference, email: email(fd.get("email")), name, subjects, qualification, experience, district });
+    void sendSignUpEmails(site, { kind: "teacher", ref: reference, email: email(fd.get("email")), name, subjects, qualification, experience, district, state, pincode, areas: areas.join("; ") });
     return json(req, { ok: true, ref: reference });
   } catch (e) {
     await c.rollback().catch(() => {});
