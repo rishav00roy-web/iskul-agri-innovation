@@ -56,7 +56,7 @@ export async function sendSignUpEmails(site: Site, r: SignUp) {
   if (r.email) jobs.push(send(site, r.email, `You have registered as ${what} with ${s.name}`,
 `Hello,
 
-Thank you for registering as ${what} with ${s.name}. This is a demo sign-up.
+Thank you for registering as ${what} with ${s.name}.
 
 Reference number: ${r.ref}
 ${lines}

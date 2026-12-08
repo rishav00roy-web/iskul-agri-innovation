@@ -28,7 +28,6 @@ export default function Page() {
     </Section>
     <Section title="Why it matters">
       <Cards small items={[["Earn while you learn","Students earn from what they grow and pay for their own education."],["Healthier food","Families eat fresh food grown without chemical fertilisers or pesticides."],["Better for nature","Organic methods help protect soil and biodiversity. Growing food at home without chemical fertilisers can also lower its carbon footprint."]]} />
-      <p><Btn href="/dashboards/student/" tone="dark">See the student dashboard</Btn> <Btn href="/dashboards/parent/" tone="dark">See the parent dashboard</Btn></p>
     </Section>
   </>);
 }

@@ -5,7 +5,6 @@ import type { NavItem } from "@/lib/site";
 
 /**
  * The ways to join: plain links first, then grouped items (such as "Join as") behind a dropdown button.
- * Items marked `soon` are shown greyed out and are not links.
  */
 export default function JoinList({ items, cls, current }: { items: NavItem[]; cls: string; current?: (href: string) => "page" | undefined }) {
   const [open, setOpen] = useState(false);
@@ -13,9 +12,7 @@ export default function JoinList({ items, cls, current }: { items: NavItem[]; cl
   const plain = items.filter((i) => !i.group);
   const group = items.filter((i) => i.group);
   const label = group[0]?.group;
-  const item = (i: NavItem) => i.soon
-    ? <span role="link" aria-disabled="true" className="dis">{i.label} <small>Coming soon</small></span>
-    : <Link href={i.href} aria-current={current?.(i.href)}>{i.label}</Link>;
+  const item = (i: NavItem) => <Link href={i.href} aria-current={current?.(i.href)}>{i.label}</Link>;
   return (
     <ul className={cls}>
       {plain.map((i) => <li key={i.href + i.label}>{item(i)}</li>)}

@@ -2,21 +2,20 @@ import { PageHead, Section } from "@/components/ui";
 import RegForm from "@/components/RegForm";
 import { INSTITUTION_TYPES } from "@/lib/assamInstitutions";
 import { pageMeta, PROGRAMMES } from "@/lib/site";
-import { DEMO_INSTITUTIONS, institutionsByType } from "@/lib/demo";
 import { Notice } from "@/components/ui";
 export const metadata = pageMeta("Student Registration", "Register as a student for AGRIKUL training through your school, college or university.", "/register/student/");
 export default function Page() {
   return (<>
     <PageHead title="Student Registration" sub="Register for agricultural training through your school, college or university." />
     <Section title="Student details">
-      <Notice title="Demo">This is a demo sign-up. Please use test details. Only the last 4 digits of an Aadhaar number are stored, and uploaded files are not saved.</Notice>
+      <Notice title="Your details">Only the last 4 digits of the Aadhaar number are stored. Uploaded files are not saved yet. We will ask for them when we contact you.</Notice>
       <RegForm demo="student" title="Student registration"
         fields={[
           { kind: "text", name: "name", label: "Student full name", required: true },
           { kind: "date", name: "dob", label: "Date of birth", required: true },
           { kind: "select", name: "age", label: "The student is", required: true, options: ["Under 18","18 or older"] },
           { kind: "select", name: "insttype", label: "Institution type", required: true, options: INSTITUTION_TYPES },
-          { kind: "combo", name: "institution", label: "Institution name", required: true, noOther: true, other: "", hint: "Only institutions that have signed up with AGRIKUL are listed.", options: [], by: { field: "insttype", lists: institutionsByType(DEMO_INSTITUTIONS), prompt: "institution type" } },
+          { kind: "combo", name: "institution", label: "Institution name", required: true, noOther: true, other: "", hint: "Only institutions that have signed up with AGRIKUL are listed.", options: [], by: { field: "insttype", lists: {}, prompt: "institution type" } },
           { kind: "aadhaar", name: "aadhaar", label: "Aadhaar number", required: true, hint: "Used only to verify identity." },
           { kind: "text", name: "class", label: "Class, course or year", required: true },
           { kind: "text", name: "sid", label: "Student ID number (if available)" },

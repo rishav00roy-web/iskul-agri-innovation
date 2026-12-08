@@ -66,7 +66,7 @@ export default function Home() {
             <Link className="jcard a" href="/register/education-institute/"><h3>Institutions</h3><p>Schools, colleges and universities.</p><span className="plus">Register your institution</span></Link>
             <Link className="jcard b" href="/investment/"><h3>Investors</h3><p>Voluntary, contract-based partnerships.</p><span className="plus">Investment</span></Link>
             <Link className="jcard c" href="/partners/"><h3>Trainers</h3><p>Teach what you know to students and farmers.</p><span className="plus">Learn more</span></Link>
-            <div className="jcard d soon_card" aria-disabled="true"><h3>Farmers</h3><p>Train, work with institutions and sell to LIOS.</p><span className="soon_tag">Join as a farmer: coming soon</span></div>
+            <Link className="jcard d" href="/partners/#farmers"><h3>Farmers</h3><p>Train, work with institutions and sell to LIOS.</p><span className="plus">Learn more</span></Link>
           </div>
         </div>
       </section>
@@ -79,9 +79,9 @@ export default function Home() {
           <InvestNote />
           <ProcureNote />
           <div className="cta_band" style={{ marginTop: 40 }}>
-            <h2>See how it could work</h2>
-            <p>Sample dashboards show how institutions, students, parents, investors and farm projects could follow progress. All figures are illustrative.</p>
-            <Btn href="/dashboards/">See dashboards</Btn><Btn href="/about/" tone="ghost">Who runs it</Btn>
+            <h2>Want to know more?</h2>
+            <p>Read who runs AGRIKUL, or send us your questions.</p>
+            <Btn href="/contact/">Contact us</Btn><Btn href="/about/" tone="ghost">Who runs it</Btn>
           </div>
         </div>
       </section>
