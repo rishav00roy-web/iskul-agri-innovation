@@ -38,12 +38,12 @@ async function send(site: Site, to: string, subject: string, text: string) {
 export type SignUp =
   | { kind: "student"; ref: string; email: string; name: string; institution: string; cls: string; programme: string; age: string }
   | { kind: "institution"; ref: string; email: string; name: string; type: string; district: string; students: number }
-  | { kind: "teacher"; ref: string; email: string; name: string; subjects: string; qualification: string; experience: string; district: string };
+  | { kind: "teacher"; ref: string; email: string; name: string; subjects: string; qualification: string; experience: string; district: string; state: string; pincode: string; areas: string };
 
 const details = (r: SignUp) => r.kind === "student"
   ? [`Name: ${r.name}`, `Institution: ${r.institution}`, `Class, course or year: ${r.cls}`, `Programme: ${r.programme}`, `Age group: ${r.age}`]
   : r.kind === "teacher"
-  ? [`Name: ${r.name}`, `Subjects: ${r.subjects}`, `Qualification: ${r.qualification}`, `Teaching experience: ${r.experience}`, `District: ${r.district}`]
+  ? [`Name: ${r.name}`, `Subjects: ${r.subjects}`, `Programmes: ${r.areas}`, `Qualification: ${r.qualification}`, `Teaching experience: ${r.experience}`, `District: ${r.district}`, `State: ${r.state}`, ...(r.pincode ? [`PIN code: ${r.pincode}`] : [])]
   : [`Institution: ${r.name}`, `Type: ${r.type}`, `District: ${r.district}`, `Number of students: ${r.students}`];
 
 /** Confirmation to the person (only if they gave an email) and an alert to support@. Never includes Aadhaar. Errors are logged, not thrown. */

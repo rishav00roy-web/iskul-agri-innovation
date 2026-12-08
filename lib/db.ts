@@ -37,7 +37,9 @@ async function init(p: mysql.Pool) {
   await p.query(`CREATE TABLE IF NOT EXISTS teacher_vault (
     teacher_id INT PRIMARY KEY, aadhaar_enc VARBINARY(128) NOT NULL, pan_enc VARBINARY(128) NOT NULL,
     phone_enc VARBINARY(128) NOT NULL, whatsapp_enc VARBINARY(128) NOT NULL, state VARCHAR(80) NOT NULL DEFAULT '',
-    areas VARCHAR(255) NOT NULL DEFAULT '', created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP) CHARACTER SET utf8mb4`);
+    areas VARCHAR(255) NOT NULL DEFAULT '', pincode CHAR(6) NOT NULL DEFAULT '', created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP) CHARACTER SET utf8mb4`);
+  // Tables made before the PIN code field existed get the column once (1060 = it is already there).
+  await p.query("ALTER TABLE teacher_vault ADD COLUMN pincode CHAR(6) NOT NULL DEFAULT '' AFTER areas").catch((e: { errno?: number }) => { if (e?.errno !== 1060) throw e; });
   await p.query(`CREATE TABLE IF NOT EXISTS teacher_docs (
     id INT AUTO_INCREMENT PRIMARY KEY, teacher_id INT NOT NULL, kind VARCHAR(20) NOT NULL, mime VARCHAR(40) NOT NULL,
     data_enc LONGBLOB NOT NULL, created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP, INDEX (teacher_id)) CHARACTER SET utf8mb4`);
