@@ -16,7 +16,6 @@ export default function Page() {
           { kind: "aadhaar", name: "aadhaar", label: "Aadhaar number", required: true, hint: "Used only to verify identity." },
           { kind: "text", name: "class", label: "Class, course or year", required: true },
           { kind: "text", name: "sid", label: "Student ID number (if available)" },
-          { kind: "text", name: "guardian", label: "Parent or guardian name", required: true },
           { kind: "tel", name: "gphone", label: "Parent or guardian phone number", required: true },
           { kind: "email", name: "email", label: "Email address (optional)" },
           { kind: "textarea", name: "address", label: "Address", required: true },
