@@ -1,7 +1,7 @@
 import { PageHead, Section } from "@/components/ui";
 import RegForm from "@/components/RegForm";
 import { INSTITUTION_TYPES } from "@/lib/assamInstitutions";
-import { pageMeta, PROGRAMMES } from "@/lib/site";
+import { pageMeta } from "@/lib/site";
 export const metadata = pageMeta("Student Registration", "Register as a student for AGRIKUL training through your school, college or university.", "/register/student/");
 export default function Page() {
   return (<>
@@ -24,7 +24,6 @@ export default function Page() {
           { kind: "text", name: "district", label: "District", required: true },
           { kind: "text", name: "state", label: "State", required: true },
           { kind: "textarea", name: "exp", label: "Previous agricultural experience (if any)" },
-          { kind: "select", name: "prog", label: "Training programme", required: true, options: PROGRAMMES },
           { kind: "file", name: "photo", label: "Student photograph (optional)", accept: "image/jpeg,image/png", maxMB: 5, hint: "A photo of the student. JPG or PNG. Large photos are made smaller automatically." },
           { kind: "file", name: "schoolid", label: "School or institution ID (optional)", accept: "application/pdf,image/jpeg,image/png", maxMB: 5, hint: "PDF, JPG or PNG. Large photos are made smaller automatically." },
           { kind: "file", name: "aadhaarcopy", label: "Aadhaar card, masked copy (optional)", accept: "application/pdf,image/jpeg,image/png", maxMB: 5, hint: "Upload a masked copy, with the first 8 digits hidden. JPG, PNG or PDF. Photos are made smaller automatically; a PDF must be 5 MB or smaller." },

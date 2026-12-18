@@ -44,7 +44,7 @@ export type SignUp = Extra & (
   | { kind: "teacher"; ref: string; email: string; name: string; subjects: string; qualification: string; experience: string; district: string; state: string; pincode: string; areas: string });
 
 const details = (r: SignUp) => r.kind === "student"
-  ? [`Name: ${r.name}`, `Institution: ${r.institution}`, `Class, course or year: ${r.cls}`, `Programme: ${r.programme}`, `Age group: ${r.age}`]
+  ? [`Name: ${r.name}`, `Institution: ${r.institution}`, `Class, course or year: ${r.cls}`, ...(r.programme ? [`Programme: ${r.programme}`] : []), `Age group: ${r.age}`]
   : r.kind === "teacher"
   ? [`Name: ${r.name}`, `Subjects: ${r.subjects}`, `Programmes: ${r.areas}`, `Qualification: ${r.qualification}`, `Teaching experience: ${r.experience}`, `District: ${r.district}`, `State: ${r.state}`, ...(r.pincode ? [`PIN code: ${r.pincode}`] : [])]
   : [`Institution: ${r.name}`, `Type: ${r.type}`, `District: ${r.district}`, `Number of students: ${r.students}`];

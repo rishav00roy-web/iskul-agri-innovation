@@ -102,7 +102,8 @@ export async function POST(req: Request) {
       const name = str(r.name, 120), institution = str(r.institution, 160), cls = str(r.cls, 80), programme = str(r.programme, 60), age = str(r.age, 20);
       // Only the last 4 digits of an Aadhaar number are ever stored.
       const digits = String(r.aadhaar ?? "").replace(/\D/g, ""), last4 = digits.length >= 4 ? digits.slice(-4) : null;
-      if (!name || !cls || !ALLOWED_PROGRAMMES.includes(programme) || !AGES.includes(age)) return json(req, { error: "invalid" }, 400);
+      // The AGRIKUL student form no longer asks for a programme (it is left empty); the main site still sends one.
+      if (!name || !cls || (programme && !ALLOWED_PROGRAMMES.includes(programme)) || !AGES.includes(age)) return json(req, { error: "invalid" }, 400);
       const [found] = await c.query<RowDataPacket[]>("SELECT type FROM demo_institutions WHERE name = ? AND is_demo = 0", [institution]);
       if (!found.length) return json(req, { error: "unknown_institution" }, 400);
       await c.beginTransaction();
