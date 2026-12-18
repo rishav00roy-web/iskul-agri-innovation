@@ -17,6 +17,7 @@ export default function Page() {
         <li>The information you give must be true and complete.</li>
         <li>For a student under 18, a parent or guardian must fill in the form and give consent. Students aged 18 or older give their own consent.</li>
         <li>Registering does not guarantee a place in a programme.</li>
+        <li>AGRIKUL works with schools, colleges and universities. Terms depend on each institution and are set out in a signed agreement.</li>
         <li>Final ownership, intellectual property, LIOS buy-back and profit-sharing follow signed agreements.</li>
       </ul>
     </Section>
