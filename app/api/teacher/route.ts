@@ -2,7 +2,7 @@ import type { ResultSetHeader } from "mysql2/promise";
 import { db, dbConfigured } from "@/lib/db";
 import { sendSignUpEmails } from "@/lib/mail";
 import { seal, vaultConfigured } from "@/lib/vault";
-import { cors, json, limited, ipOf, str, email, siteOf, ref, EXPERIENCE } from "@/lib/http";
+import { cors, json, limited, ipOf, str, email, siteOf, ref, EXPERIENCE, MIME, sniff } from "@/lib/http";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -15,16 +15,9 @@ export const dynamic = "force-dynamic";
  */
 const MAX = 5 * 1024 * 1024;
 const FILES = { photo: ["jpeg", "png"], aadhaarfront: ["jpeg", "png", "pdf"], aadhaarback: ["jpeg", "png", "pdf"], pancard: ["jpeg", "png", "pdf"], certificate: ["jpeg", "png", "pdf"] } as const;
-const MIME = { jpeg: "image/jpeg", png: "image/png", pdf: "application/pdf" } as const;
 /** Programme choices on the main site's teacher form. The older wording is still accepted while pages update. */
 const AREAS = ["Academic Programmes", "Skill Development: computers, AI, coding and robotics", "AGRIKUL: agriculture and farming",
   "Academic subjects", "Computers, AI, coding and robotics", "AGRIKUL: agriculture and vocational skills"];
-
-/** File type from its first bytes, not from the name or the browser's claim. */
-const sniff = (b: Buffer): keyof typeof MIME | null =>
-  b[0] === 0xff && b[1] === 0xd8 && b[2] === 0xff ? "jpeg"
-  : b.subarray(0, 4).equals(Buffer.from([0x89, 0x50, 0x4e, 0x47])) ? "png"
-  : b.subarray(0, 4).toString("latin1") === "%PDF" ? "pdf" : null;
 
 /** Aadhaar check digit (Verhoeff). */
 const D = [[0,1,2,3,4,5,6,7,8,9],[1,2,3,4,0,6,7,8,9,5],[2,3,4,0,1,7,8,9,5,6],[3,4,0,1,2,8,9,5,6,7],[4,0,1,2,3,9,5,6,7,8],[5,9,8,7,6,0,4,3,2,1],[6,5,9,8,7,1,0,4,3,2],[7,6,5,9,8,2,1,0,4,3],[8,7,6,5,9,3,2,1,0,4],[9,8,7,6,5,4,3,2,1,0]];

@@ -24,10 +24,11 @@ const SITES = {
 const oneLine = (s: string) => s.replace(/[\r\n]+/g, " ").trim();
 
 /** Send from the site's alias. If the server will not send as the alias, send from the mailbox with the alias as Reply-To. */
-async function send(site: Site, to: string, subject: string, text: string) {
+export type Attachment = { filename: string; content: Buffer; contentType: string };
+async function send(site: Site, to: string, subject: string, text: string, opts: { replyTo?: string; attachments?: Attachment[] } = {}) {
   const s = SITES[site];
   // Auto-Submitted stops the mailbox autoreply (and other autoresponders) from answering these emails.
-  const msg = { to, subject: oneLine(subject), text, replyTo: s.from, headers: { "Auto-Submitted": "auto-generated" } };
+  const msg = { to, subject: oneLine(subject), text, replyTo: opts.replyTo || s.from, attachments: opts.attachments, headers: { "Auto-Submitted": "auto-generated" } };
   try { await transport().sendMail({ ...msg, from: { name: s.name, address: s.from } }); }
   catch (e) {
     if (!/sender|553|550|5\.7\.1/i.test(String(e))) throw e;
@@ -35,10 +36,12 @@ async function send(site: Site, to: string, subject: string, text: string) {
   }
 }
 
-export type SignUp =
+/** `extra`: every other answer on the form, and `files`: the uploads. Both go only to the support@ alert, never to the person. */
+type Extra = { extra?: [string, string][]; files?: Attachment[] };
+export type SignUp = Extra & (
   | { kind: "student"; ref: string; email: string; name: string; institution: string; cls: string; programme: string; age: string }
   | { kind: "institution"; ref: string; email: string; name: string; type: string; district: string; students: number }
-  | { kind: "teacher"; ref: string; email: string; name: string; subjects: string; qualification: string; experience: string; district: string; state: string; pincode: string; areas: string };
+  | { kind: "teacher"; ref: string; email: string; name: string; subjects: string; qualification: string; experience: string; district: string; state: string; pincode: string; areas: string });
 
 const details = (r: SignUp) => r.kind === "student"
   ? [`Name: ${r.name}`, `Institution: ${r.institution}`, `Class, course or year: ${r.cls}`, `Programme: ${r.programme}`, `Age group: ${r.age}`]
@@ -70,6 +73,26 @@ ${s.url}`));
 
 Reference number: ${r.ref}
 ${lines}
-Email: ${r.email || "not given"}`));
+Email: ${r.email || "not given"}${r.extra?.length ? `
+
+All answers on the form:
+${r.extra.map(([k, v]) => `${oneLine(k)}: ${v.includes("\n") ? "\n  " + v.trim().replace(/\r?\n/g, "\n  ") : v}`).join("\n")}` : ""}${r.files?.length ? `
+
+Uploaded files are attached: ${r.files.map((f) => f.filename).join(", ")}.` : ""}`, { attachments: r.files }));
   for (const res of await Promise.allSettled(jobs)) if (res.status === "rejected") console.error("signup mail", res.reason);
+}
+
+/** Contact page message: sent to support@, with Reply-To set to the visitor so a reply goes straight to them. */
+export async function sendContactMessage(site: Site, m: { name: string; email: string; who: string; message: string }) {
+  await send(site, USER, `Contact message on ${SITES[site].name}: ${m.name}`,
+`A message was sent from the Contact page on ${SITES[site].url}.
+
+Name: ${oneLine(m.name)}
+Email: ${m.email}
+I am: ${oneLine(m.who)}
+
+Message:
+${m.message}
+
+Reply to this email to answer ${oneLine(m.name)} directly.`, { replyTo: m.email });
 }

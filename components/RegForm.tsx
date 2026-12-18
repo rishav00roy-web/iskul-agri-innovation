@@ -29,7 +29,7 @@ function comboOptions(f: Extract<Field, { kind: "combo" }>, dep: string, lists?:
 type Demo = "student" | "institution";
 const visible = (f: Field, get: (n: string) => string) => !("showIf" in f && f.showIf) || f.showIf[1].includes(get(f.showIf[0]));
 
-/** Registration form: validates in the browser. Submission is not connected yet, so it never claims that details were received. */
+/** Registration form: validates in the browser. The contact variant emails support@ through /api/contact/. */
 /** `closed` forms are listed on the site but cannot be filled in yet: a short notice shows instead. */
 /** `demo` forms save the sign-up in this browser only (see lib/demo.ts) and show it on the demo pages. */
 export default function RegForm(props: { title: string; fields: Field[]; variant?: "contact"; closed?: boolean; demo?: Demo }) {
@@ -95,9 +95,31 @@ function RegFormInner({ title, fields, variant, demo }: { title: string; fields:
       const rec = demo === "institution"
         ? { name: get("name") === OTHER ? get("name_other").trim() : get("name"), type: get("cat") as DemoInstitution["type"], district: get("district"), students: Number(get("students")) || 0, email: get("email") }
         : { name: get("name"), institution: get("institution"), type: get("insttype"), cls: get("class"), programme: get("prog") || (fd.getAll("interests").map(String)[0] ?? "").replace(/^AGRIKUL: /, ""), age: get("age"), aadhaar: maskAadhaar(get("aadhaar")), email: get("email") };
+      // Every other answer, by its label, so the team gets the whole form. The Aadhaar number never leaves the browser in full.
+      const details: [string, string][] = [];
+      const files: [string, File][] = [];
+      for (const f of fields) {
+        if (!visible(f, get) || f.kind === "consent" || f.kind === "aadhaar") continue;
+        if (f.kind === "file") { const file = fd.get(f.name); if (file instanceof File && file.size) files.push([f.name, file]); continue; }
+        const v = f.kind === "checks" ? fd.getAll(f.name).map(String).join(", ") : f.kind === "combo" && get(f.name) === OTHER ? get(f.name + "_other").trim() : get(f.name).trim();
+        if (v) details.push([f.label.replace(/\s*\((optional|if any|if available|required if under 18)\)$/i, ""), v]);
+      }
       setSaving(true); setSaveErr("");
-      store.add(demo, rec).then((ref) => { setSent({ ref, email: get("email") }); setDone(true); window.scrollTo({ top: 0, behavior: "smooth" }); })
-        .catch((err: Error) => setSaveErr(err.message === "exists" ? "An institution with this name has already signed up." : "The sign-up could not be saved. Please try again in a moment."))
+      store.add(demo, rec, { details, files }).then((ref) => { setSent({ ref, email: get("email") }); setDone(true); window.scrollTo({ top: 0, behavior: "smooth" }); })
+        .catch((err: Error) => setSaveErr(err.message === "exists" ? "An institution with this name has already signed up."
+          : err.message === "file_too_large" ? "A file is larger than 5 MB. Please choose a smaller file."
+          : err.message === "bad_file_type" ? "A file is not a JPG, PNG or PDF. Please choose another file."
+          : err.message === "missing_file" ? "Please add the required files."
+          : err.message === "unknown_institution" ? "This institution is not signed up yet. Please choose one from the list."
+          : "The sign-up could not be saved. Please try again in a moment."))
+        .finally(() => setSaving(false));
+      return;
+    }
+    if (variant === "contact") {
+      setSaving(true); setSaveErr("");
+      fetch("/api/contact/", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ name: get("name"), email: get("email"), who: get("who"), message: get("msg") }) })
+        .then((r) => { if (!r.ok) throw new Error(String(r.status)); setDone(true); window.scrollTo({ top: 0, behavior: "smooth" }); })
+        .catch(() => setSaveErr("The message could not be sent. Please try again in a moment, or message us on WhatsApp."))
         .finally(() => setSaving(false));
       return;
     }
@@ -110,20 +132,20 @@ function RegFormInner({ title, fields, variant, demo }: { title: string; fields:
     {done && demo && (
       <div className="thanks" role="status">
         <h2>Registration received</h2>
-        <p>Thank you. Your registration has been saved. Only the last 4 digits of an Aadhaar number are kept.</p>
+        <p>Thank you. Your registration has been saved.{demo === "student" && " Only the last 4 digits of the Aadhaar number are kept."}</p>
         {sent?.ref && <p>Your reference number is <b>{sent.ref}</b>.{sent.email && " A confirmation email is on its way to the address you gave."}</p>}
       </div>
     )}
     {done && !demo && (
       <div className="thanks" role="status">
-        <h2>{variant === "contact" ? "Messages open soon" : "Registrations open soon"}</h2>
+        <h2>{variant === "contact" ? "Message sent" : "Registrations open soon"}</h2>
         {variant === "contact" ? (
-          <p>This form is not switched on yet, so your message has not been sent. Please check back soon: contact details will be published on this page.</p>
+          <p>Thank you. Your message has been sent. We will reply to the email address you gave.</p>
         ) : (
           <p>Online registration is not open yet, so your details have not been received or saved. Registrations will open soon. In the meantime, you can reach the team through the <Link href="/contact/">Contact page</Link>.</p>
         )}
         {/* The form stays on the page (hidden), so going back keeps everything the visitor typed. */}
-        <button type="button" className="btn dark" onClick={() => setDone(false)}>Back to the form</button>
+        {variant !== "contact" && <button type="button" className="btn dark" onClick={() => setDone(false)}>Back to the form</button>}
       </div>
     )}
     <form className="form wide" onSubmit={submit} noValidate aria-label={title} hidden={done}>
@@ -186,7 +208,7 @@ function RegFormInner({ title, fields, variant, demo }: { title: string; fields:
       })}
       <div className="full">
         {saveErr && <p className="err" role="alert">{saveErr}</p>}
-        <button className="btn green" type="submit" disabled={saving}>{saving ? "Saving…" : "Submit"}</button>
+        <button className="btn green" type="submit" disabled={saving}>{saving ? (variant === "contact" ? "Sending…" : "Saving…") : variant === "contact" ? "Send message" : "Submit"}</button>
         <p className="small">Fields marked * are required. By submitting, you agree to our <Link href="/terms/">Terms and Conditions</Link>. Read how we handle your information in our <Link href="/privacy/">Privacy Policy</Link>.</p>
       </div>
     </form>
