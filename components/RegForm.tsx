@@ -7,6 +7,30 @@ import { institutionsByType, maskAadhaar, store, type DemoInstitution } from "@/
 /** Today as YYYY-MM-DD in the visitor's own time zone. */
 const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
 
+/**
+ * Phone photos are often larger than the 5 MB limit. A JPG or PNG over 1 MB is redrawn at most
+ * 2000 px on its longest side as a JPG, so it uploads quickly and stays under the limit.
+ * If anything fails, the original file is kept and the size check below explains the problem.
+ */
+async function shrinkImage(file: File): Promise<File> {
+  if (!/^image\/(jpeg|png)$/.test(file.type) || file.size <= 1048576) return file;
+  try {
+    const img = await createImageBitmap(file);
+    const scale = Math.min(1, 2000 / Math.max(img.width, img.height));
+    const c = document.createElement("canvas");
+    c.width = Math.round(img.width * scale); c.height = Math.round(img.height * scale);
+    const ctx = c.getContext("2d");
+    if (!ctx) return file;
+    ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, c.width, c.height);
+    ctx.drawImage(img, 0, 0, c.width, c.height);
+    for (const q of [0.85, 0.7, 0.5]) {
+      const blob = await new Promise<Blob | null>((r) => c.toBlob(r, "image/jpeg", q));
+      if (blob && blob.size <= 4 * 1048576) return new File([blob], file.name.replace(/\.[^.]*$/, "") + ".jpg", { type: "image/jpeg" });
+    }
+  } catch { /* keep the original */ }
+  return file;
+}
+
 /** Choosing this entry in a combo field reveals a box to type the name. */
 export const OTHER = "Other (type the name)";
 
@@ -192,7 +216,12 @@ function RegFormInner({ title, fields, variant, demo }: { title: string; fields:
           case "checks":
             return <fieldset key={f.name}><legend>{f.label}</legend><div className="opts">{f.options.map((o, k) => <label key={o}><input type="checkbox" name={f.name} id={k === 0 ? `f_${f.name}` : undefined} value={o} />{o}</label>)}</div></fieldset>;
           case "file":
-            return <label key={f.name} className="full">{f.label}{f.required && " *"}<input type="file" name={f.name} id={`f_${f.name}`} accept={f.accept} {...aria} aria-describedby={[`h_${f.name}`, err ? eid(f.name) : ""].filter(Boolean).join(" ")} />
+            return <label key={f.name} className="full">{f.label}{f.required && " *"}<input type="file" name={f.name} id={`f_${f.name}`} accept={f.accept} onChange={async (e) => {
+                const input = e.currentTarget, file = input.files?.[0];
+                if (!file) return;
+                const small = await shrinkImage(file);
+                if (small !== file) { const dt = new DataTransfer(); dt.items.add(small); input.files = dt.files; }
+              }} {...aria} aria-describedby={[`h_${f.name}`, err ? eid(f.name) : ""].filter(Boolean).join(" ")} />
               <span className="small" id={`h_${f.name}`}>{f.hint}</span>{em}</label>;
           case "consent":
             return <div key={f.name} className="full"><label className="check"><input type="checkbox" name={f.name} id={`f_${f.name}`} {...aria} /><span>{f.label}</span></label>{em}</div>;
