@@ -24,9 +24,9 @@ export default function Page() {
           { kind: "textarea", name: "facilities", label: "Existing agricultural facilities" },
           { kind: "checks", name: "programmes", label: "Programmes of interest", options: PROGRAMMES },
           { kind: "textarea", name: "support", label: "Infrastructure and training support needed" },
-          { kind: "file", name: "photo", label: "Institution photo", required: true, accept: "image/jpeg,image/png", maxMB: 5, hint: "JPG or PNG, up to 5 MB." },
-          { kind: "file", name: "regcert", label: "Registration certificate (optional)", accept: "application/pdf,image/jpeg,image/png", maxMB: 5, hint: "PDF, JPG or PNG, up to 5 MB." },
-          { kind: "file", name: "localcert", label: "Local authority certificate", required: true, accept: "application/pdf,image/jpeg,image/png", maxMB: 5, hint: "PDF, JPG or PNG, up to 5 MB." },
+          { kind: "file", name: "photo", label: "Institution photo", required: true, accept: "image/jpeg,image/png", maxMB: 5, hint: "JPG or PNG. Large photos are made smaller automatically." },
+          { kind: "file", name: "regcert", label: "Registration certificate (optional)", accept: "application/pdf,image/jpeg,image/png", maxMB: 5, hint: "PDF, JPG or PNG. Large photos are made smaller automatically." },
+          { kind: "file", name: "localcert", label: "Local authority certificate", required: true, accept: "application/pdf,image/jpeg,image/png", maxMB: 5, hint: "PDF, JPG or PNG. Large photos are made smaller automatically." },
           { kind: "consent", name: "consent", label: "I declare that the information is true, that I am authorised to apply for the institution, and that I consent to AGRIKUL contacting us. I understand that final terms are set by a signed agreement." },
         ]} />
     </Section>
