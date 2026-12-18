@@ -18,8 +18,16 @@ export const store = {
   async institutions(): Promise<DemoInstitution[]> { return (await load()).institutions; },
   async students(): Promise<DemoStudent[]> { return (await load()).students; },
   /** Returns the reference number. Throws with the server's error code (for example "exists") when the sign-up is not saved. `email` is used only to send the confirmation. */
-  async add(kind: Kind, rec: DemoInstitution | DemoStudent): Promise<string> {
-    const r = await fetch(API, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ kind, rec }) });
+  /** `full`: every other answer and the uploads (AGRIKUL's own forms). Sent as a multipart form; without it, plain JSON. */
+  async add(kind: Kind, rec: DemoInstitution | DemoStudent, full?: { details: [string, string][]; files: [string, File][] }): Promise<string> {
+    let init: RequestInit = { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ kind, rec }) };
+    if (full) {
+      const fd = new FormData();
+      fd.set("kind", kind); fd.set("rec", JSON.stringify(rec)); fd.set("details", JSON.stringify(full.details));
+      for (const [k, f] of full.files) fd.set(k, f);
+      init = { method: "POST", body: fd };
+    }
+    const r = await fetch(API, init);
     if (!r.ok) throw new Error((await r.json().catch(() => ({})))?.error ?? String(r.status));
     cache = null;
     window.dispatchEvent(new Event("demo-signup"));

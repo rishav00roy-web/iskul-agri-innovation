@@ -38,6 +38,14 @@ async function init(p: mysql.Pool) {
     teacher_id INT PRIMARY KEY, aadhaar_enc VARBINARY(128) NOT NULL, pan_enc VARBINARY(128) NOT NULL,
     phone_enc VARBINARY(128) NOT NULL, whatsapp_enc VARBINARY(128) NOT NULL, state VARCHAR(80) NOT NULL DEFAULT '',
     areas VARCHAR(255) NOT NULL DEFAULT '', pincode CHAR(6) NOT NULL DEFAULT '', created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP) CHARACTER SET utf8mb4`);
+  // Every other answer and every upload on the institution and student forms, encrypted like the teacher vault.
+  // kind is "institution" or "student"; signup_id is the row id in demo_institutions or demo_students.
+  await p.query(`CREATE TABLE IF NOT EXISTS signup_details (
+    id INT AUTO_INCREMENT PRIMARY KEY, kind VARCHAR(20) NOT NULL, signup_id INT NOT NULL, details_enc MEDIUMBLOB NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP, INDEX (kind, signup_id)) CHARACTER SET utf8mb4`);
+  await p.query(`CREATE TABLE IF NOT EXISTS signup_docs (
+    id INT AUTO_INCREMENT PRIMARY KEY, kind VARCHAR(20) NOT NULL, signup_id INT NOT NULL, field VARCHAR(20) NOT NULL, mime VARCHAR(40) NOT NULL,
+    data_enc LONGBLOB NOT NULL, created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP, INDEX (kind, signup_id)) CHARACTER SET utf8mb4`);
   // Tables made before the PIN code field existed get the column once (1060 = it is already there).
   await p.query("ALTER TABLE teacher_vault ADD COLUMN pincode CHAR(6) NOT NULL DEFAULT '' AFTER areas").catch((e: { errno?: number }) => { if (e?.errno !== 1060) throw e; });
   await p.query(`CREATE TABLE IF NOT EXISTS teacher_docs (
