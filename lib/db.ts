@@ -46,6 +46,14 @@ async function init(p: mysql.Pool) {
   await p.query(`CREATE TABLE IF NOT EXISTS signup_docs (
     id INT AUTO_INCREMENT PRIMARY KEY, kind VARCHAR(20) NOT NULL, signup_id INT NOT NULL, field VARCHAR(20) NOT NULL, mime VARCHAR(40) NOT NULL,
     data_enc LONGBLOB NOT NULL, created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP, INDEX (kind, signup_id)) CHARACTER SET utf8mb4`);
+  // Data fixes, safe to run on every start. Test sign-ups (names starting "TEST ") are hidden like the old demo rows, not deleted.
+  await p.query("UPDATE demo_institutions SET is_demo = 1 WHERE is_demo = 0 AND name LIKE 'TEST %'");
+  await p.query("UPDATE demo_students SET is_demo = 1 WHERE is_demo = 0 AND (name LIKE 'TEST %' OR institution LIKE 'TEST %')");
+  // 18 Dec 2026: correct the name of the first school that signed up (and its students' records).
+  for (const [from, to] of [["Kalyani balya Bhawani", "Kalyani Balya Bhawan Senior Secondary School"]]) {
+    await p.query("UPDATE demo_institutions SET name = ? WHERE name = ?", [to, from]).catch((e: { errno?: number }) => { if (e?.errno !== 1062) throw e; });
+    await p.query("UPDATE demo_students SET institution = ? WHERE institution = ?", [to, from]);
+  }
   // Tables made before the PIN code field existed get the column once (1060 = it is already there).
   await p.query("ALTER TABLE teacher_vault ADD COLUMN pincode CHAR(6) NOT NULL DEFAULT '' AFTER areas").catch((e: { errno?: number }) => { if (e?.errno !== 1060) throw e; });
   await p.query(`CREATE TABLE IF NOT EXISTS teacher_docs (
