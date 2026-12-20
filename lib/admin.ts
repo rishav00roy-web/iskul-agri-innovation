@@ -57,7 +57,7 @@ export type Admin = { email: string; ver: number; mustChange: boolean };
 export async function currentAdmin(): Promise<Admin | null> {
   const s = readSession((await cookies()).get(COOKIE)?.value);
   if (!s) return null;
-  const [rows] = await (await db()).query<RowDataPacket[]>("SELECT email, ver, must_change FROM admins WHERE email = ? AND active = 1", [s.e]);
+  const [rows] = await (await db()).query<RowDataPacket[]>("SELECT email, ver, must_change FROM admins WHERE email = ? AND active = 1 AND (expires_at IS NULL OR expires_at > UTC_TIMESTAMP())", [s.e]);
   const a = rows[0];
   return a && a.ver === s.v ? { email: a.email, ver: a.ver, mustChange: !!a.must_change } : null;
 }
