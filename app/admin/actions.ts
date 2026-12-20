@@ -38,7 +38,7 @@ export async function changePassword(fd: FormData) {
   const cur = s(fd.get("current"), 200), next = s(fd.get("next"), 200), again = s(fd.get("again"), 200);
   const [rows] = await (await db()).query<RowDataPacket[]>("SELECT pw_hash FROM admins WHERE email = ?", [a.email]);
   if (!rows[0] || !checkPassword(cur, rows[0].pw_hash)) redirect("/admin/password/?e=current");
-  if (next.length < 10) redirect("/admin/password/?e=short");
+  if (next.length < 6) redirect("/admin/password/?e=short");
   if (next !== again) redirect("/admin/password/?e=match");
   if (next === cur) redirect("/admin/password/?e=same");
   await (await db()).query("UPDATE admins SET pw_hash = ?, ver = ver + 1, must_change = 0 WHERE email = ?", [hashPassword(next), a.email]);
