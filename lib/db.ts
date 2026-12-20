@@ -49,6 +49,8 @@ async function init(p: mysql.Pool) {
   // Data fixes, safe to run on every start. Test sign-ups (names starting "TEST ") are hidden like the old demo rows, not deleted.
   await p.query("UPDATE demo_institutions SET is_demo = 1 WHERE is_demo = 0 AND name LIKE 'TEST %'");
   await p.query("UPDATE demo_students SET is_demo = 1 WHERE is_demo = 0 AND (name LIKE 'TEST %' OR institution LIKE 'TEST %')");
+  // 20 Dec 2026: a test sign-up sent by mistake while testing the main site's forms. Hidden like the other test rows.
+  await p.query("UPDATE demo_institutions SET is_demo = 1 WHERE is_demo = 0 AND name = 'Main Site Test High School' AND district = 'Nagaon'");
   // 18 Dec 2026: correct the name of the first school that signed up (and its students' records).
   for (const [from, to] of [["Kalyani balya Bhawani", "Kalyani Balya Bhawan Senior Secondary School"]]) {
     await p.query("UPDATE demo_institutions SET name = ? WHERE name = ?", [to, from]).catch((e: { errno?: number }) => { if (e?.errno !== 1062) throw e; });
@@ -59,4 +61,26 @@ async function init(p: mysql.Pool) {
   await p.query(`CREATE TABLE IF NOT EXISTS teacher_docs (
     id INT AUTO_INCREMENT PRIMARY KEY, teacher_id INT NOT NULL, kind VARCHAR(20) NOT NULL, mime VARCHAR(40) NOT NULL,
     data_enc LONGBLOB NOT NULL, created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP, INDEX (teacher_id)) CHARACTER SET utf8mb4`);
+  // Which website a sign-up came from: "main" (iskulindia.org) or "agri" (agri.iskulindia.org). Added 20 Dec 2026 (1060 = already there).
+  for (const t of ["demo_institutions", "demo_students", "demo_teachers"])
+    await p.query(`ALTER TABLE ${t} ADD COLUMN site VARCHAR(10) NOT NULL DEFAULT ''`).catch((e: { errno?: number }) => { if (e?.errno !== 1060) throw e; });
+  // Older rows: only AGRIKUL's forms saved the full answers, and only the main site has a teacher form. The rest stay unknown ('').
+  await p.query("UPDATE demo_institutions x SET site = 'agri' WHERE site = '' AND EXISTS (SELECT 1 FROM signup_details d WHERE d.kind = 'institution' AND d.signup_id = x.id)");
+  await p.query("UPDATE demo_students x SET site = 'agri' WHERE site = '' AND EXISTS (SELECT 1 FROM signup_details d WHERE d.kind = 'student' AND d.signup_id = x.id)");
+  await p.query("UPDATE demo_teachers SET site = 'main' WHERE site = ''");
+  // Admin panel (/admin/). See lib/admin.ts. pw_hash is scrypt, never the password; ver changes with each new password.
+  await p.query(`CREATE TABLE IF NOT EXISTS admins (
+    email VARCHAR(160) PRIMARY KEY, pw_hash VARCHAR(255) NOT NULL, ver INT NOT NULL DEFAULT 1, must_change TINYINT(1) NOT NULL DEFAULT 1,
+    active TINYINT(1) NOT NULL DEFAULT 1, created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP, last_login TIMESTAMP NULL) CHARACTER SET utf8mb4`);
+  // First admin, added once. The starting password was given to its owner privately and must be changed at first login.
+  await p.query("INSERT IGNORE INTO admins (email, pw_hash, must_change) VALUES (?, ?, 1)", ["rishav00roy@gmail.com",
+    "scrypt$16384$8$1$rM5VhI9H46P615dPYXIHdA==$quIfi1ux+wwXNp4aKjMfym/0u3EASWdfduI9LUvaYZsNejo3qjcUxS9oKI3ULfNEaneH2iJnYVD0zrU1Bmn0XA=="]);
+  // Review status and a private note for each sign-up. kind is "institution", "student" or "teacher". No row = "New".
+  await p.query(`CREATE TABLE IF NOT EXISTS signup_status (
+    kind VARCHAR(20) NOT NULL, signup_id INT NOT NULL, status VARCHAR(20) NOT NULL DEFAULT 'New', note VARCHAR(500) NOT NULL DEFAULT '',
+    updated_by VARCHAR(160) NOT NULL DEFAULT '', updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    PRIMARY KEY (kind, signup_id)) CHARACTER SET utf8mb4`);
+  await p.query(`CREATE TABLE IF NOT EXISTS admin_log (
+    id INT AUTO_INCREMENT PRIMARY KEY, admin_email VARCHAR(160) NOT NULL, action VARCHAR(40) NOT NULL, target VARCHAR(120) NOT NULL DEFAULT '',
+    ip VARCHAR(64) NOT NULL DEFAULT '', at TIMESTAMP DEFAULT CURRENT_TIMESTAMP, INDEX (at)) CHARACTER SET utf8mb4`);
 }

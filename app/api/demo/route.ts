@@ -12,13 +12,15 @@ const TYPES = ["School", "College", "University"];
 const AGES = ["Under 18", "18 or older"];
 /** The three AGRIKUL programmes, plus the other ISKUL INDIA programmes the main site's form offers. */
 const ALLOWED_PROGRAMMES = [...PROGRAMMES, "Academic Programmes", "Skill Development", "Courses", "Scholarship Programme"];
+/** Institutions the team marked "Rejected" in the admin panel are left out of the public list. */
+const NOT_REJECTED = "NOT EXISTS (SELECT 1 FROM signup_status s WHERE s.kind = 'institution' AND s.signup_id = demo_institutions.id AND s.status = 'Rejected')";
 export function OPTIONS(req: Request) { return new Response(null, { status: 204, headers: cors(req) }); }
 
 export async function GET(req: Request) {
   if (!dbConfigured()) return json(req, { error: "db_not_configured" }, 503);
   try {
     const p = await db();
-    const [inst] = await p.query<RowDataPacket[]>("SELECT name,type,district,students,is_demo,created_at FROM demo_institutions WHERE is_demo = 0 ORDER BY id");
+    const [inst] = await p.query<RowDataPacket[]>(`SELECT name,type,district,students,is_demo,created_at FROM demo_institutions WHERE is_demo = 0 AND ${NOT_REJECTED} ORDER BY id`);
     return json(req, {
       institutions: inst.map((r) => ({ name: r.name, type: r.type, district: r.district, students: r.students, demo: r.is_demo ? true : undefined, at: r.created_at })),
       // Student and teacher records are not sent out: no page lists them.
@@ -90,7 +92,7 @@ export async function POST(req: Request) {
       const name = str(r.name, 160), type = str(r.type, 20), district = str(r.district, 80), students = Math.max(0, Math.min(1_000_000, Number(r.students) || 0));
       if (!name || !TYPES.includes(type) || !district) return json(req, { error: "invalid" }, 400);
       await c.beginTransaction();
-      const [res] = await c.query<ResultSetHeader>("INSERT IGNORE INTO demo_institutions (name,type,district,students) VALUES (?,?,?,?)", [name, type, district, students]);
+      const [res] = await c.query<ResultSetHeader>("INSERT IGNORE INTO demo_institutions (name,type,district,students,site) VALUES (?,?,?,?,?)", [name, type, district, students, siteOf(req)]);
       if (!res.affectedRows) { await c.rollback(); return json(req, { error: "exists" }, 409); }
       await keep("institution", res.insertId);
       await c.commit();
@@ -104,10 +106,10 @@ export async function POST(req: Request) {
       const digits = String(r.aadhaar ?? "").replace(/\D/g, ""), last4 = digits.length >= 4 ? digits.slice(-4) : null;
       // The AGRIKUL student form no longer asks for a programme or age group (both left empty); the main site still sends them.
       if (!name || !cls || (programme && !ALLOWED_PROGRAMMES.includes(programme)) || (age && !AGES.includes(age))) return json(req, { error: "invalid" }, 400);
-      const [found] = await c.query<RowDataPacket[]>("SELECT type FROM demo_institutions WHERE name = ? AND is_demo = 0", [institution]);
+      const [found] = await c.query<RowDataPacket[]>(`SELECT type FROM demo_institutions WHERE name = ? AND is_demo = 0 AND ${NOT_REJECTED}`, [institution]);
       if (!found.length) return json(req, { error: "unknown_institution" }, 400);
       await c.beginTransaction();
-      const [res] = await c.query<ResultSetHeader>("INSERT INTO demo_students (name,institution,type,cls,programme,age,aadhaar_last4) VALUES (?,?,?,?,?,?,?)", [name, institution, found[0].type, cls, programme, age, last4]);
+      const [res] = await c.query<ResultSetHeader>("INSERT INTO demo_students (name,institution,type,cls,programme,age,aadhaar_last4,site) VALUES (?,?,?,?,?,?,?,?)", [name, institution, found[0].type, cls, programme, age, last4, siteOf(req)]);
       await keep("student", res.insertId);
       await c.commit();
       const site = siteOf(req), reference = ref(site, "S", res.insertId);
