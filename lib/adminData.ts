@@ -6,11 +6,12 @@ import type { Kind } from "@/lib/admin";
 
 /** Read side of the sign-up tables, for the admin panel only. Old demo rows and test sign-ups (is_demo = 1) are never shown. */
 
+export type Site = { site: string };
 export type Status = { status: string; note: string; updated_by: string; updated_at: Date | null };
 export type Doc = { id: number; field: string; mime: string };
-export type Institution = { id: number; name: string; type: string; district: string; students: number; signedUp: number; at: Date; details: [string, string][] } & Status;
-export type Student = { id: number; name: string; institution: string; type: string; cls: string; programme: string; aadhaar_last4: string | null; at: Date; details: [string, string][] } & Status;
-export type Teacher = { id: number; name: string; subjects: string; qualification: string; experience: string; district: string; state: string; areas: string; pincode: string; at: Date } & Status;
+export type Institution = { id: number; name: string; type: string; district: string; students: number; signedUp: number; at: Date; details: [string, string][] } & Status & Site;
+export type Student = { id: number; name: string; institution: string; type: string; cls: string; programme: string; aadhaar_last4: string | null; at: Date; details: [string, string][] } & Status & Site;
+export type Teacher = { id: number; name: string; subjects: string; qualification: string; experience: string; district: string; state: string; areas: string; pincode: string; at: Date } & Status & Site;
 
 const decode = (blob: Buffer | null): [string, string][] => {
   if (!blob) return [];
@@ -27,7 +28,7 @@ const DETAILS = (kind: Kind) => `(SELECT d.details_enc FROM signup_details d WHE
 
 export async function institutions(where = "", args: unknown[] = []): Promise<Institution[]> {
   const [rows] = await (await db()).query<RowDataPacket[]>(
-    `SELECT x.id, x.name, x.type, x.district, x.students, x.created_at AS at, ${DETAILS("institution")},
+    `SELECT x.id, x.site, x.name, x.type, x.district, x.students, x.created_at AS at, ${DETAILS("institution")},
        (SELECT COUNT(*) FROM demo_students s WHERE s.institution = x.name AND s.is_demo = 0) AS signedUp,
        ${STATUS_COLS("institution", "demo_institutions x")} WHERE x.is_demo = 0 ${where} ORDER BY x.id DESC`, args);
   return rows.map((r) => ({ ...(r as Institution), signedUp: Number(r.signedUp), details: decode(r.details_enc) }));
@@ -35,14 +36,14 @@ export async function institutions(where = "", args: unknown[] = []): Promise<In
 
 export async function students(where = "", args: unknown[] = []): Promise<Student[]> {
   const [rows] = await (await db()).query<RowDataPacket[]>(
-    `SELECT x.id, x.name, x.institution, x.type, x.cls, x.programme, x.aadhaar_last4, x.created_at AS at, ${DETAILS("student")},
+    `SELECT x.id, x.site, x.name, x.institution, x.type, x.cls, x.programme, x.aadhaar_last4, x.created_at AS at, ${DETAILS("student")},
        ${STATUS_COLS("student", "demo_students x")} WHERE x.is_demo = 0 ${where} ORDER BY x.id DESC`, args);
   return rows.map((r) => ({ ...(r as Student), details: decode(r.details_enc) }));
 }
 
 export async function teachers(where = "", args: unknown[] = []): Promise<Teacher[]> {
   const [rows] = await (await db()).query<RowDataPacket[]>(
-    `SELECT x.id, x.name, x.subjects, x.qualification, x.experience, x.district, x.created_at AS at,
+    `SELECT x.id, x.site, x.name, x.subjects, x.qualification, x.experience, x.district, x.created_at AS at,
        COALESCE(v.state,'') AS state, COALESCE(v.areas,'') AS areas, COALESCE(v.pincode,'') AS pincode,
        ${STATUS_COLS("teacher", "demo_teachers x")} LEFT JOIN teacher_vault v ON v.teacher_id = x.id WHERE x.is_demo = 0 ${where} ORDER BY x.id DESC`, args);
   return rows as Teacher[];
@@ -93,5 +94,7 @@ export async function recentLog(limit = 20) {
 /** Dates as people in India read them. */
 export const when = (d: Date | string | null) => d ? new Intl.DateTimeFormat("en-IN", { timeZone: "Asia/Kolkata", day: "numeric", month: "short", year: "numeric", hour: "numeric", minute: "2-digit" }).format(new Date(d)) : "";
 export const refOf = (kind: Kind, id: number) => `${kind === "institution" ? "I" : kind === "student" ? "S" : "T"}-${String(id).padStart(6, "0")}`;
+/** Website names as the team knows them. */
+export const siteName = (s: string) => (s === "main" ? "ISKUL INDIA" : s === "agri" ? "AGRIKUL" : "Not recorded");
 /** Labels of answers that never appear in lists or downloads. */
 export const PRIVATE_LABEL = /aadhaar|^consent|^i declare/i;

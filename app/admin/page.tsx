@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { requireAdmin } from "@/lib/admin";
-import { counts, institutions, recentLog, refOf, students, teachers, when } from "@/lib/adminData";
+import { counts, institutions, recentLog, refOf, siteName, students, teachers, when } from "@/lib/adminData";
 import { Badge } from "./ui";
 
 export default async function Overview({ searchParams }: { searchParams: Promise<{ ok?: string }> }) {
@@ -8,9 +8,9 @@ export default async function Overview({ searchParams }: { searchParams: Promise
   const { ok } = await searchParams;
   const [c, inst, stu, tea, log] = await Promise.all([counts(), institutions(), students(), teachers(), recentLog()]);
   const latest = [
-    ...inst.map((r) => ({ at: r.at, kind: "School", name: r.name, sub: r.district, href: `/admin/schools/${r.id}/`, status: r.status })),
-    ...stu.map((r) => ({ at: r.at, kind: "Student", name: r.name, sub: r.institution, href: `/admin/students/${r.id}/`, status: r.status })),
-    ...tea.map((r) => ({ at: r.at, kind: "Teacher", name: r.name, sub: r.district, href: `/admin/teachers/${r.id}/`, status: r.status })),
+    ...inst.map((r) => ({ at: r.at, kind: "School", name: r.name, sub: r.district, site: r.site, href: `/admin/schools/${r.id}/`, status: r.status })),
+    ...stu.map((r) => ({ at: r.at, kind: "Student", name: r.name, sub: r.institution, site: r.site, href: `/admin/students/${r.id}/`, status: r.status })),
+    ...tea.map((r) => ({ at: r.at, kind: "Teacher", name: r.name, sub: r.district, site: r.site, href: `/admin/teachers/${r.id}/`, status: r.status })),
   ].sort((a, b) => +new Date(b.at) - +new Date(a.at)).slice(0, 10);
   const tiles = [["Schools", c.institution, "/admin/schools/"], ["Students", c.student, "/admin/students/"], ["Teachers", c.teacher, "/admin/teachers/"]] as const;
   return (
@@ -28,7 +28,7 @@ export default async function Overview({ searchParams }: { searchParams: Promise
 
       <h2>Latest sign-ups</h2>
       {latest.length ? <table className="adm-t"><thead><tr><th>When</th><th>Type</th><th>Name</th><th>Status</th></tr></thead>
-        <tbody>{latest.map((r) => <tr key={r.href}><td>{when(r.at)}</td><td>{r.kind}</td><td><Link href={r.href}>{r.name}</Link><br /><small className="adm-mut">{r.sub}</small></td><td><Badge s={r.status} /></td></tr>)}</tbody></table>
+        <tbody>{latest.map((r) => <tr key={r.href}><td>{when(r.at)}</td><td>{r.kind}<br /><small className="adm-mut">{siteName(r.site)}</small></td><td><Link href={r.href}>{r.name}</Link><br /><small className="adm-mut">{r.sub}</small></td><td><Badge s={r.status} /></td></tr>)}</tbody></table>
         : <p className="adm-mut">No sign-ups yet.</p>}
 
       <h2>Recent activity</h2>

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { requireAdmin } from "@/lib/admin";
-import { docs, institutions, refOf, students, when } from "@/lib/adminData";
+import { docs, institutions, refOf, students, siteName, when } from "@/lib/adminData";
 import { Answers, Back, Badge, Docs, Saved, StatusForm } from "../../ui";
 
 export default async function Student({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ saved?: string }> }) {
@@ -15,7 +15,7 @@ export default async function Student({ params, searchParams }: { params: Promis
     <>
       <Back href={`/admin/students/?school=${encodeURIComponent(r.institution)}`} label={`Students of ${r.institution}`} />
       <h1>{r.name} <Badge s={r.status} /></h1>
-      <p className="adm-mut">{refOf("student", r.id)} · {school ? <Link href={`/admin/schools/${school.id}/`}>{r.institution}</Link> : r.institution} · {r.cls} · signed up {when(r.at)}
+      <p className="adm-mut">{refOf("student", r.id)} · {school ? <Link href={`/admin/schools/${school.id}/`}>{r.institution}</Link> : r.institution} · {r.cls} · {siteName(r.site)} · signed up {when(r.at)}
         {r.aadhaar_last4 && <> · Aadhaar XXXX XXXX {r.aadhaar_last4}</>}</p>
       <Saved on={!!(await searchParams).saved} />
       <div className="adm-cols">

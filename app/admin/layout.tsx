@@ -14,7 +14,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
   return (
     <div className="adm">
       <header className="adm-top">
-        <strong>AGRIKUL admin</strong>
+        <strong>ISKUL INDIA admin</strong>
         {a && !a.mustChange && <nav aria-label="Admin">{NAV.map(([h, l]) => <Link key={h} href={h}>{l}</Link>)}</nav>}
         {a && <form action={logout} className="adm-out"><span className="adm-me">{a.email}</span> <Link href="/admin/password/">Password</Link> <button type="submit">Log out</button></form>}
       </header>

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { audit, requireAdmin } from "@/lib/admin";
-import { docs, refOf, teacherIdentity, teachers, when } from "@/lib/adminData";
+import { docs, refOf, teacherIdentity, teachers, siteName, when } from "@/lib/adminData";
 import { Answers, Back, Badge, Docs, Saved, StatusForm } from "../../ui";
 
 const mask = (v: string) => v.length > 4 ? `${"X".repeat(v.length - 4)}${v.slice(-4)}` : v;
@@ -23,7 +23,7 @@ export default async function Teacher({ params, searchParams }: { params: Promis
     <>
       <Back href="/admin/teachers/" label="All teachers" />
       <h1>{r.name} <Badge s={r.status} /></h1>
-      <p className="adm-mut">{refOf("teacher", r.id)} · signed up {when(r.at)}</p>
+      <p className="adm-mut">{refOf("teacher", r.id)} · {siteName(r.site)} · signed up {when(r.at)}</p>
       <Saved on={!!sp.saved} />
       <div className="adm-cols">
         <section><h2>Details</h2><Answers rows={rows.filter(([, x]) => x)} />

@@ -92,7 +92,7 @@ export async function POST(req: Request) {
       const name = str(r.name, 160), type = str(r.type, 20), district = str(r.district, 80), students = Math.max(0, Math.min(1_000_000, Number(r.students) || 0));
       if (!name || !TYPES.includes(type) || !district) return json(req, { error: "invalid" }, 400);
       await c.beginTransaction();
-      const [res] = await c.query<ResultSetHeader>("INSERT IGNORE INTO demo_institutions (name,type,district,students) VALUES (?,?,?,?)", [name, type, district, students]);
+      const [res] = await c.query<ResultSetHeader>("INSERT IGNORE INTO demo_institutions (name,type,district,students,site) VALUES (?,?,?,?,?)", [name, type, district, students, siteOf(req)]);
       if (!res.affectedRows) { await c.rollback(); return json(req, { error: "exists" }, 409); }
       await keep("institution", res.insertId);
       await c.commit();
@@ -109,7 +109,7 @@ export async function POST(req: Request) {
       const [found] = await c.query<RowDataPacket[]>(`SELECT type FROM demo_institutions WHERE name = ? AND is_demo = 0 AND ${NOT_REJECTED}`, [institution]);
       if (!found.length) return json(req, { error: "unknown_institution" }, 400);
       await c.beginTransaction();
-      const [res] = await c.query<ResultSetHeader>("INSERT INTO demo_students (name,institution,type,cls,programme,age,aadhaar_last4) VALUES (?,?,?,?,?,?,?)", [name, institution, found[0].type, cls, programme, age, last4]);
+      const [res] = await c.query<ResultSetHeader>("INSERT INTO demo_students (name,institution,type,cls,programme,age,aadhaar_last4,site) VALUES (?,?,?,?,?,?,?,?)", [name, institution, found[0].type, cls, programme, age, last4, siteOf(req)]);
       await keep("student", res.insertId);
       await c.commit();
       const site = siteOf(req), reference = ref(site, "S", res.insertId);

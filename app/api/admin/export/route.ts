@@ -1,5 +1,5 @@
 import { audit, currentAdmin } from "@/lib/admin";
-import { PRIVATE_LABEL, institutions, refOf, students, teachers, when } from "@/lib/adminData";
+import { PRIVATE_LABEL, institutions, refOf, siteName, students, teachers, when } from "@/lib/adminData";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -23,16 +23,16 @@ export async function GET(req: Request) {
   let rows: unknown[][], name: string;
   if (list === "schools") {
     rows = withDetails(await institutions(), [["Reference", (r) => refOf("institution", r.id)], ["Name", (r) => r.name], ["Type", (r) => r.type], ["District", (r) => r.district],
-      ["Students stated", (r) => r.students], ["Students signed up", (r) => r.signedUp], ["Signed up on", (r) => when(r.at)], ["Status", (r) => r.status], ["Note", (r) => r.note]]);
+      ["Students stated", (r) => r.students], ["Students signed up", (r) => r.signedUp], ["Website", (r) => siteName(r.site)], ["Signed up on", (r) => when(r.at)], ["Status", (r) => r.status], ["Note", (r) => r.note]]);
     name = "schools";
   } else if (list === "students") {
     rows = withDetails(await students(school ? "AND x.institution = ?" : "", school ? [school] : []), [["Reference", (r) => refOf("student", r.id)], ["Name", (r) => r.name],
-      ["School", (r) => r.institution], ["Class", (r) => r.cls], ["Signed up on", (r) => when(r.at)], ["Status", (r) => r.status], ["Note", (r) => r.note]]);
+      ["School", (r) => r.institution], ["Class", (r) => r.cls], ["Website", (r) => siteName(r.site)], ["Signed up on", (r) => when(r.at)], ["Status", (r) => r.status], ["Note", (r) => r.note]]);
     name = school ? `students-${school.replace(/[^a-z0-9]+/gi, "-").toLowerCase()}` : "students";
   } else if (list === "teachers") {
     const t = await teachers();
-    rows = [["Reference", "Name", "Subjects", "Qualification", "Experience", "District", "State", "PIN code", "Programmes", "Signed up on", "Status", "Note"],
-      ...t.map((r) => [refOf("teacher", r.id), r.name, r.subjects, r.qualification, r.experience, r.district, r.state, r.pincode, r.areas, when(r.at), r.status, r.note])];
+    rows = [["Reference", "Name", "Subjects", "Qualification", "Experience", "District", "State", "PIN code", "Programmes", "Website", "Signed up on", "Status", "Note"],
+      ...t.map((r) => [refOf("teacher", r.id), r.name, r.subjects, r.qualification, r.experience, r.district, r.state, r.pincode, r.areas, siteName(r.site), when(r.at), r.status, r.note])];
     name = "teachers";
   } else return new Response("Not found", { status: 404 });
   await audit(a.email, "Downloaded list", name);

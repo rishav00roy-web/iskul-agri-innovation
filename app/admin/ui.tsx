@@ -42,11 +42,12 @@ export function StatusForm({ kind, id, st, back }: { kind: Kind; id: number; st:
 }
 
 /** Search box and optional filters for a list page. */
-export function Filters({ q, status, extra, csv }: { q: string; status: string; extra?: React.ReactNode; csv: string }) {
+export function Filters({ q, status, site, extra, csv }: { q: string; status: string; site: string; extra?: React.ReactNode; csv: string }) {
   return (
     <form className="adm-filters" method="get">
       <input type="search" name="q" defaultValue={q} placeholder="Search" aria-label="Search" />
       {extra}
+      <select name="site" defaultValue={site} aria-label="Website"><option value="">Both websites</option><option value="main">ISKUL INDIA</option><option value="agri">AGRIKUL</option></select>
       <select name="status" defaultValue={status} aria-label="Status"><option value="">Any status</option>{STATUSES.map((s) => <option key={s}>{s}</option>)}</select>
       <button type="submit">Show</button>
       <a className="adm-btn2" href={csv}>Download CSV</a>
@@ -58,8 +59,8 @@ export const Back = ({ href, label }: { href: string; label: string }) => <p><Li
 export const Saved = ({ on }: { on: boolean }) => on ? <p className="adm-ok" role="status">Saved.</p> : null;
 
 /** Narrows a list by a search word (any of the given fields) and a status. */
-export function narrow<T extends { status: string }>(list: T[], q: string, status: string, fields: (r: T) => string[]) {
+export function narrow<T extends { status: string; site: string }>(list: T[], q: string, status: string, site: string, fields: (r: T) => string[]) {
   const w = q.toLowerCase();
-  return list.filter((r) => (!status || r.status === status) && (!w || fields(r).some((f) => f.toLowerCase().includes(w))));
+  return list.filter((r) => (!status || r.status === status) && (!site || r.site === site) && (!w || fields(r).some((f) => f.toLowerCase().includes(w))));
 }
 export const param = (v: string | string[] | undefined, max = 100) => (Array.isArray(v) ? v[0] : v ?? "").slice(0, max);

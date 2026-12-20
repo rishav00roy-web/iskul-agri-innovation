@@ -62,7 +62,7 @@ export async function POST(req: Request) {
   const c = await p.getConnection();
   try {
     await c.beginTransaction();
-    const [t] = await c.query<ResultSetHeader>("INSERT INTO demo_teachers (name,subjects,qualification,experience,institution,district) VALUES (?,?,?,?,'',?)", [name, subjects, qualification, experience, district]);
+    const [t] = await c.query<ResultSetHeader>("INSERT INTO demo_teachers (name,subjects,qualification,experience,institution,district,site) VALUES (?,?,?,?,'',?,?)", [name, subjects, qualification, experience, district, siteOf(req)]);
     await c.query("INSERT INTO teacher_vault (teacher_id,aadhaar_enc,pan_enc,phone_enc,whatsapp_enc,state,areas,pincode) VALUES (?,?,?,?,?,?,?,?)",
       [t.insertId, seal(aadhaar), seal(pan), seal(mobile), seal(whatsapp), state, areas.join("; ").slice(0, 255), pincode]);
     for (const d of docs) await c.query("INSERT INTO teacher_docs (teacher_id,kind,mime,data_enc) VALUES (?,?,?,?)", [t.insertId, d.kind, d.mime, seal(d.data)]);
