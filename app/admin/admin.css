@@ -45,3 +45,4 @@
 .adm-docs li{background:#fff;border:1px solid #dfe5e2;border-radius:12px;padding:.6rem;display:grid;gap:.3rem;font-size:.9rem}
 .adm-docs img{width:100%;height:120px;object-fit:cover;border-radius:8px;background:#eef1ef}
 .adm-file{display:grid;place-items:center;height:120px;border-radius:8px;background:#eef1ef;color:var(--mut);font-weight:600}
+.adm-add{margin-top:0}

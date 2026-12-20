@@ -14,7 +14,7 @@ export function Answers({ rows }: { rows: [string, string][] }) {
 
 const NAMES: Record<string, string> = {
   photo: "Photo", regcert: "Registration certificate", localcert: "Local authority certificate", schoolid: "School ID",
-  aadhaarcopy: "Aadhaar copy", aadhaarfront: "Aadhaar (front)", aadhaarback: "Aadhaar (back)", pancard: "PAN card", certificate: "Certificate",
+  aadhaarcopy: "Aadhaar copy", aadhaarfront: "Aadhaar (front)", aadhaarback: "Aadhaar (back)", pancard: "PAN card", certificate: "Certificate", other: "Other document",
 };
 /** Uploads: photos are shown, every file can be opened or downloaded. Each view is logged. */
 export function Docs({ kind, docs }: { kind: Kind; docs: Doc[] }) {
@@ -64,3 +64,25 @@ export function narrow<T extends { status: string; site: string }>(list: T[], q:
   return list.filter((r) => (!status || r.status === status) && (!site || r.site === site) && (!w || fields(r).some((f) => f.toLowerCase().includes(w))));
 }
 export const param = (v: string | string[] | undefined, max = 100) => (Array.isArray(v) ? v[0] : v ?? "").slice(0, max);
+
+const DOC_MSG: Record<string, [string, string]> = {
+  added: ["adm-ok", "Document added."],
+  missing: ["adm-err", "Choose a file to upload."],
+  large: ["adm-err", "The file is larger than 10 MB. Please use a smaller photo or scan."],
+  type: ["adm-err", "Only JPG, PNG or PDF files can be added."],
+};
+/** Adds a document to this sign-up, for example an Aadhaar card that was not uploaded with the form. */
+export function AddDoc({ kind, id, msg }: { kind: Kind; id: number; msg?: string }) {
+  const m = msg ? DOC_MSG[msg] : undefined;
+  return (
+    <form action="/api/admin/upload/" method="post" encType="multipart/form-data" className="adm-status adm-add">
+      {m && <p className={m[0]} role={m[0] === "adm-err" ? "alert" : "status"}>{m[1]}</p>}
+      <input type="hidden" name="kind" value={kind} /><input type="hidden" name="id" value={id} />
+      <label>Document<select name="field" defaultValue="aadhaarfront">
+        {["aadhaarfront", "aadhaarback", "photo", "schoolid", "regcert", "localcert", "certificate", "other"].map((f) => <option key={f} value={f}>{NAMES[f]}</option>)}
+      </select></label>
+      <label>File (JPG, PNG or PDF, up to 10 MB)<input type="file" name="file" accept="image/jpeg,image/png,application/pdf" required /></label>
+      <button type="submit">Add document</button>
+    </form>
+  );
+}
