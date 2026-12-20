@@ -13,7 +13,7 @@ export async function login(fd: FormData) {
   const email = s(fd.get("email"), 160).toLowerCase(), pw = s(fd.get("password"), 200);
   const ip = await clientIp();
   if (lockedOut(ip, email)) redirect("/admin/login/?e=locked");
-  const [rows] = await (await db()).query<RowDataPacket[]>("SELECT email, pw_hash, ver FROM admins WHERE email = ? AND active = 1", [email]);
+  const [rows] = await (await db()).query<RowDataPacket[]>("SELECT email, pw_hash, ver FROM admins WHERE email = ? AND active = 1 AND (expires_at IS NULL OR expires_at > UTC_TIMESTAMP())", [email]);
   const a = rows[0];
   if (!a || !pw || !checkPassword(pw, a.pw_hash)) {
     noteFailure(ip, email);
