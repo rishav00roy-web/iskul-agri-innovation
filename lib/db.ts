@@ -77,9 +77,10 @@ async function init(p: mysql.Pool) {
     "scrypt$16384$8$1$rM5VhI9H46P615dPYXIHdA==$quIfi1ux+wwXNp4aKjMfym/0u3EASWdfduI9LUvaYZsNejo3qjcUxS9oKI3ULfNEaneH2iJnYVD0zrU1Bmn0XA=="]);
   // Optional end date for an account, in UTC (NULL = no end). 1060 = the column is already there.
   await p.query("ALTER TABLE admins ADD COLUMN expires_at DATETIME NULL").catch((e: { errno?: number }) => { if (e?.errno !== 1060) throw e; });
-  // 20 Dec 2026: a helper account Claude used once, with Rishav's OK, to add a student's documents. It stops working at 23:59 IST that day.
-  await p.query("INSERT IGNORE INTO admins (email, pw_hash, must_change, expires_at) VALUES (?, ?, 0, '2026-12-20 18:29:00')", ["claude-helper@iskulindia.org",
-    "scrypt$16384$8$1$/UaQiCd502KQkxbV66HISQ==$GkiwNvJV2Djt5Bf7XV6nmFp5o0SVVjMpBwqtixxqAhbQ/Tq03to8HH3Ud+4hZr5dkLVgfsecxU1b+5Ew4qQTFg=="]);
+  // Helper account Claude uses, only with Rishav's OK, for a one-off task (20 Dec: add a student's documents; later 20 Dec:
+  // download the sign-up lists). Each use sets a new password and a short end date (UTC); it cannot log in after that.
+  await p.query("INSERT INTO admins (email, pw_hash, must_change, expires_at) VALUES (?, ?, 0, '2026-12-20 20:40:00') ON DUPLICATE KEY UPDATE pw_hash = VALUES(pw_hash), expires_at = VALUES(expires_at)",
+    ["claude-helper@iskulindia.org", "scrypt$16384$8$1$aeP1E5kcLGkvNq7aLaZKEg==$sXVtJ47RC5qDKc4LJ+qNA9k4xbruXrk55eU8ZgQgnXI0s1mEL84It+qJLkT7P1fq8P+0a9u1KgTc6CmP6Npmdg=="]);
   // Review status and a private note for each sign-up. kind is "institution", "student" or "teacher". No row = "New".
   await p.query(`CREATE TABLE IF NOT EXISTS signup_status (
     kind VARCHAR(20) NOT NULL, signup_id INT NOT NULL, status VARCHAR(20) NOT NULL DEFAULT 'New', note VARCHAR(500) NOT NULL DEFAULT '',
