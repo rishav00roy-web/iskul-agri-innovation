@@ -3,6 +3,7 @@ import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import ChatWidget from "@/components/ChatWidget";
+import SiteChrome from "@/components/SiteChrome";
 import { RevealInit, EnquireChip } from "@/components/Motion";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
 
@@ -29,11 +30,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en">
       <body>
         <a className="skip" href="#main">Skip to content</a>
-        <Header />
+        <SiteChrome><Header /></SiteChrome>
         <main id="main">{children}</main>
-        <Footer />
-        <EnquireChip />
-        <ChatWidget />
+        <SiteChrome><Footer /><EnquireChip /><ChatWidget /></SiteChrome>
         <RevealInit />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
       </body>
