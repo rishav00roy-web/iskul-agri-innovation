@@ -6,7 +6,7 @@ export default function Page() {
   return (<>
     <PageHead title="Institutions and LIOS Buy-back" sub="How institutions run the programme, and how LIOS buys back the produce and sells it on the market." />
     <Section title="Institution management features">
-      <Split media={<Photo slot="institution" />}>
+      <Split media={<Photo slot="field-session" />}>
         <InstitutionNote />
         <p>Institutions run the programme day to day, from enrolment and training to records of what is grown and collected.</p>
       </Split>

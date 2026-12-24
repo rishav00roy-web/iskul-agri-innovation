@@ -83,3 +83,4 @@ The tables are created and the 4 demo institutions and 4 demo students are seede
 
 ## Gallery photos
 `lib/gallery.ts` lists the real photos on `/gallery/` with their alt text; files are `public/images/gallery/<file>-600.webp` and `-1200.webp` (longest side). Publish photos of students only with permission from the school and parents, and blur ID cards first.
+The `field-*` slots in `lib/site.ts` are the same real photos used on other pages. Give a replaced photo a new name, so browsers do not keep showing the old one.

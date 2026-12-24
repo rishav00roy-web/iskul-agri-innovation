@@ -13,7 +13,7 @@ export default function Page() {
       </Split>
     </Section>
     <Section title="Farmer partnership" alt id="farmers">
-      <Split reverse media={<Photo slot="partnership" />}>
+      <Split reverse media={<Photo slot="field-guides" />}>
         <Ticks items={["Farmer registration and farm details","Agricultural experience and crop information","Fishery and livestock details","Product availability","Training opportunities and institution interaction programmes","Selling produce to LIOS and partnership records"]} />
         <p className="small">LIOS buys farmers' products that meet its quality and safety standards, under signed agreements.</p>
         <Btn href="/contact/">Contact us</Btn>
