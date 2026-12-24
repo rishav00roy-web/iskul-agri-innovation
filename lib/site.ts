@@ -33,6 +33,7 @@ export const NAV: NavGroup[] = [
   { label: "Join", items: ENROL },
   { label: "About", items: [
     { href: "/about/", label: "About AGRIKUL" },
+    { href: "/gallery/", label: "Gallery" },
     { href: "/contact/", label: "Contact" } ] },
 ];
 
