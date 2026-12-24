@@ -6,7 +6,7 @@ export default function Page() {
   return (<>
     <PageHead title="Organic and Natural Farming" sub="Grow healthy food without chemical fertilisers or pesticides." />
     <Section title="What students learn">
-      <Split media={<Photo slot="agri-farm" />}>
+      <Split media={<Photo slot="field-beds" />}>
         <Chips items={["Organic cultivation","Natural farming practices","Soil health and soil testing","Composting and vermicomposting","Preparing organic inputs","Natural pest control","Seeds, nursery and seedlings","Vegetable and fruit growing","Water-saving irrigation","Harvesting and storage"]} />
         <Btn href="/register/student/" tone="green">Register as a student</Btn>
       </Split>

@@ -7,7 +7,7 @@ export default function Page() {
   return (<>
     <PageHead title="Student Kitchen Garden Programme" sub="Learn at your institution. Grow at home. Earn for your education." />
     <Section title="The idea">
-      <Split media={<Photo slot="home-garden" />}>
+      <Split media={<Photo slot="field-harvest" />}>
         <p className="lead">Students train in one of three programmes: organic and natural farming, livestock farming or fishery farming. After passing their assessment, they can start a kitchen garden at home. LIOS buys back the produce, so students earn while they learn and can help pay for their own education.</p>
         <Btn href="/register/student/" tone="green">Register as a student</Btn>
       </Split>

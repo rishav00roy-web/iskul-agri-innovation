@@ -6,7 +6,7 @@ export default function Page() {
   return (<>
     <PageHead title="Agricultural Training" sub="Three programmes. Hands-on training. A certificate when you finish." />
     <Section title="How training works">
-      <Split media={<Photo slot="agri-farm" />}>
+      <Split media={<Photo slot="field-demo" />}>
         <p>Students train at their school, college or university. Each programme mixes lessons with supervised practical work, and ends with a practical assessment and a training certificate.</p>
         <Btn href="/register/student/" tone="green">Register as a student</Btn>
       </Split>
