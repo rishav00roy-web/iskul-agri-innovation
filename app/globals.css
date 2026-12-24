@@ -469,3 +469,10 @@ footer.site .enrol_g{padding:10px 0 2px;margin-top:6px;border-top-color:#ffffff2
 
 /* Phones: less empty space above section headings and above the footer links; menu tagline breaks evenly */
 @media(max-width:560px){.sec{padding:60px 0 80px}footer.site{padding-top:120px}.panel_tag{text-wrap:balance;margin-right:12px}}
+
+/* Gallery photo wall: 1, 2 or 3 columns, photos keep their own shape */
+.shots{columns:1;column-gap:18px;margin-top:26px}
+@media(min-width:640px){.shots{columns:2}}@media(min-width:1000px){.shots{columns:3}}
+.shots:has(>:nth-child(4):last-child){columns:2}
+@media(max-width:639px){.shots:has(>:nth-child(4):last-child){columns:1}}
+.shots .photo{margin:0 0 18px;break-inside:avoid}.shots .photo img{aspect-ratio:auto}

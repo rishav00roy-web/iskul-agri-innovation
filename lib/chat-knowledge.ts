@@ -47,6 +47,9 @@ TRAINERS AND FARMERS (/partners/)
 SAFEGUARDS
 - Animal welfare, food safety and local regulations are followed.
 
+GALLERY (/gallery/)
+- Photos of students filling seedling bags, tending vegetable beds and learning outdoors.
+
 CONTACT
 - Use the contact page (${CONTACT_PATH}). The contact form is not switched on yet, so point people to the phone, WhatsApp and email details on that page.
 `.trim();

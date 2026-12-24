@@ -80,3 +80,6 @@ Set these Node.js environment variables on the server (never commit them): `DB_H
 
 Sign-up emails: set `SMTP_PASSWORD` to the password of the support@iskulindia.org mailbox. Each sign-up then sends a confirmation to the email the person gave (if any) and an alert to support@. Main-site sign-ups are sent as info@, AGRIKUL sign-ups as agrikul@ (both aliases of support@). Aadhaar is never included, and the email address is not stored. Optional: `SMTP_USER`, `SMTP_HOST`, `SMTP_PORT`. Without `SMTP_PASSWORD`, sign-ups still save but no email is sent.
 The tables are created and the 4 demo institutions and 4 demo students are seeded on first use (`lib/db.ts`). Only the last 4 digits of an Aadhaar number are stored. The main site's forms post to the same API.
+
+## Gallery photos
+`lib/gallery.ts` lists the real photos on `/gallery/` with their alt text; files are `public/images/gallery/<file>-600.webp` and `-1200.webp` (longest side). Publish photos of students only with permission from the school and parents, and blur ID cards first.
