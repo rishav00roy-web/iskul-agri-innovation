@@ -379,22 +379,20 @@ body{color:var(--ink)}
 .hero2_t{position:relative;display:flex;flex-direction:column;justify-content:center;padding:110px 6vw 140px 5.5vw}
 .hero2 h1{margin:0;font-family:inherit;font-weight:350;font-size:clamp(36px,5.3vw,92px);line-height:.95;letter-spacing:-.025em;text-transform:uppercase;max-width:8em}
 .hero2_by{margin:0 0 24px;font-size:15px;line-height:1.4}
-.hero2_links{display:flex;flex-wrap:wrap;gap:0 34px;list-style:none;margin:clamp(20px,3vw,44px) 0 0;padding:0}
-.hero2_links a{display:inline-flex;align-items:center;min-height:44px;color:inherit;font-size:14px;text-transform:uppercase;text-decoration:none;text-underline-offset:6px}
-.hero2_links a:hover{text-decoration:underline}
-/* on this hero the logo sits on the photo and the buttons on the plain side, with no bar behind them; phones keep the normal bar */
+.hero2_tag{display:flex;flex-wrap:wrap;gap:4px clamp(12px,2.4vw,40px);margin:clamp(20px,3vw,44px) 0 0;font-size:16px;line-height:1.5;text-transform:uppercase}
+/* on this hero the logo and buttons sit on the plain side, clear of the photo, with no bar behind them; phones keep the normal bar */
 @media(min-width:700px){
 body:has(.hero2) header.site.top{top:26px;width:100%;background:none;border-color:transparent;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
-body:has(.hero2) header.site.top .bar{max-width:none;padding:0 7.5vw 0 4vw}
+body:has(.hero2) header.site.top .bar{max-width:none;padding:0 6vw 0 50vw}
 }
-@media(min-width:1200px){.hero2_by{position:absolute;top:48px;left:5.5vw;margin:0}body:has(.hero2) header.site.top .logo img{height:72px}body:has(.hero2) header.site.top .bar{padding-left:7vw}}
+@media(min-width:1200px){body:has(.hero2) header.site.top .logo img{height:72px;margin-left:-12px}}
 @media(max-width:699px){
   .hero2{min-height:0;grid-template-columns:1fr}
   .hero2_img{margin:88px 0 0;width:92%;height:clamp(300px,52svh,560px)}
   .hero2_t{padding:30px 20px 88px}
   .hero2 h1{font-size:clamp(36px,11.6vw,64px)}
   .hero2_by{margin-bottom:14px;font-size:14px}
-  .hero2_links{margin-top:18px;gap:0 24px}
+  .hero2_tag{margin-top:18px;font-size:13.5px}
 }
 .fbrand_low{margin-top:40px;padding-top:28px;border-top:1px solid #ffffff2b;position:relative}
 .enrol_g{display:block;padding:12px 14px 4px;margin-top:4px;border-top:1px solid #0c3a2b1f;font:700 12px var(--sans);letter-spacing:.06em;text-transform:uppercase;color:#4a4a42}

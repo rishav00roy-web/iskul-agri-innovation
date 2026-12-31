@@ -29,9 +29,7 @@ export default function Home() {
         <div className="hero2_t">
           <p className="hero2_by">AGRIKUL · An ISKUL INDIA Initiative</p>
           <h1>From learning to livelihood</h1>
-          <ul className="hero2_links">
-            {BENTO.slice(0, 3).map((b) => <li key={b.href}><Link href={b.href}>{b.title}</Link></li>)}
-          </ul>
+          <p className="hero2_tag"><span>Learn</span> <span>Cultivate</span> <span>Innovate</span> <span>Prosper</span></p>
         </div>
       </section>
 
