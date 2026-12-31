@@ -19,16 +19,17 @@ export default function Home() {
   return (
     <>
       <section className="hero hero2">
-        <div className="wrap hero2_in">
-          <div className="hero_t hero2_t">
-            <p className="pill_eyebrow">AGRIKUL · An ISKUL INDIA Initiative</p>
-            <h1>From learning to livelihood.</h1>
-            <p className="lead">Learn. Cultivate. Innovate. Prosper.</p>
-          </div>
-          <figure className="hero2_img">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/images/field-team-1600.webp" srcSet="/images/field-team-800.webp 800w, /images/field-team-1600.webp 1600w" sizes="(min-width: 900px) 46vw, 92vw" alt={IMAGES["field-team"].alt} style={{ objectPosition: IMAGES["field-team"].pos }} width={1600} height={900} fetchPriority="high" />
-          </figure>
+        <figure className="hero2_img">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/images/field-team-1600.webp" srcSet="/images/field-team-800.webp 800w, /images/field-team-1600.webp 1600w" sizes="(min-width: 700px) 45vw, 100vw" alt={IMAGES["field-team"].alt} width={1600} height={2133} fetchPriority="high" />
+        </figure>
+        <div className="hero_t hero2_t">
+          <p className="pill_eyebrow">AGRIKUL · An ISKUL INDIA Initiative</p>
+          <h1>From learning to livelihood.</h1>
+          <p className="lead">Learn. Cultivate. Innovate. Prosper.</p>
+          <ul className="hero2_links">
+            {BENTO.slice(0, 3).map((b) => <li key={b.href}><Link href={b.href}>{b.title}</Link></li>)}
+          </ul>
         </div>
       </section>
 
