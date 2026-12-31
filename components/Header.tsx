@@ -32,17 +32,17 @@ export default function Header() {
 
   useEffect(() => {
     let last = window.scrollY;
-    // On wide screens the home hero shows the header without its bar near the top.
+    // On wide screens the home hero shows the header without its bar at the very top (first 40px).
     // Lower down the hero the header stays hidden, so the pill bar never shows over the hero (also when scrolling back up).
     const overHero = (y: number) => {
       const hero = window.matchMedia("(min-width:700px)").matches ? document.querySelector<HTMLElement>(".hero2") : null;
-      return !!hero && y > 320 && y < hero.offsetTop + hero.offsetHeight - 80;
+      return !!hero && y > 40 && y < hero.offsetTop + hero.offsetHeight - 80;
     };
-    setTop(last <= 320);
+    setTop(last <= 40);
     setHidden(overHero(last));
     const onScroll = () => {
       const y = window.scrollY;
-      setTop(y <= 320);
+      setTop(y <= 40);
       if (overHero(y)) { setHidden(true); last = y; return; }
       if (Math.abs(y - last) > 8) { setHidden(y > last && y > 160); last = y; }
     };
