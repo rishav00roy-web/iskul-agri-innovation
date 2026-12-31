@@ -13,6 +13,7 @@ export default function Header() {
   const path = usePathname();
   const [open, setOpen] = useState(false);
   const [hidden, setHidden] = useState(false);
+  const [top, setTop] = useState(true); // near the top of the page: the home hero shows the header without its bar
   const [enrol, setEnrol] = useState(false);
   const enrolRef = useRef<HTMLDivElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
@@ -31,8 +32,10 @@ export default function Header() {
 
   useEffect(() => {
     let last = window.scrollY;
+    setTop(last < 40);
     const onScroll = () => {
       const y = window.scrollY;
+      setTop((t) => (t ? y <= 320 : y < 40));
       if (Math.abs(y - last) > 8) { setHidden(y > last && y > 160); last = y; }
     };
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -88,7 +91,7 @@ export default function Header() {
 
   return (
     <>
-      <header className={`site${hidden && !open ? " hide" : ""}`}>
+      <header className={`site${hidden && !open ? " hide" : ""}${top ? " top" : ""}`}>
         <div className="wrap bar">
           <Link className="logo" href="/" aria-label="AGRIKUL home">
             {/* eslint-disable-next-line @next/next/no-img-element */}

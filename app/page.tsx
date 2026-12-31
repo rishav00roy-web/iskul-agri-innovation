@@ -1,7 +1,10 @@
 import Link from "next/link";
+import localFont from "next/font/local";
 import { Btn, InvestNote, ProcureNote, WelfareNote } from "@/components/ui";
 import Phases from "@/components/Phases";
 import { IMAGES, pageMeta, type Slot } from "@/lib/site";
+
+const dmSans = localFont({ src: "./fonts/dm-sans-latin-wght-normal.woff2", weight: "100 1000", display: "swap" });
 
 export const metadata = pageMeta("Learn. Cultivate. Innovate. Prosper.", "AGRIKUL · An ISKUL INDIA Initiative. Students train in organic and natural farming, livestock farming or fishery farming, grow produce at home, and earn while they learn.", "/");
 metadata.title = { absolute: "AGRIKUL | Learn. Cultivate. Innovate. Prosper." };
@@ -18,15 +21,14 @@ const BENTO: { href: string; title: string; text: string; slot: Slot; c: string 
 export default function Home() {
   return (
     <>
-      <section className="hero hero2">
+      <section className={`hero2 ${dmSans.className}`}>
         <figure className="hero2_img">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/images/field-team-1600.webp" srcSet="/images/field-team-800.webp 800w, /images/field-team-1600.webp 1600w" sizes="(min-width: 700px) 45vw, 100vw" alt={IMAGES["field-team"].alt} width={1600} height={2133} fetchPriority="high" />
+          <img src="/images/gallery/bags-walking-1200.webp" alt="A student carrying a seedling bag past classmates who are lining up more" width={1200} height={900} fetchPriority="high" />
         </figure>
-        <div className="hero_t hero2_t">
-          <p className="pill_eyebrow">AGRIKUL · An ISKUL INDIA Initiative</p>
-          <h1>From learning to livelihood.</h1>
-          <p className="lead">Learn. Cultivate. Innovate. Prosper.</p>
+        <div className="hero2_t">
+          <p className="hero2_by">AGRIKUL · An ISKUL INDIA Initiative</p>
+          <h1>From learning to livelihood</h1>
           <ul className="hero2_links">
             {BENTO.slice(0, 3).map((b) => <li key={b.href}><Link href={b.href}>{b.title}</Link></li>)}
           </ul>
