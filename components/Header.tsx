@@ -6,15 +6,14 @@ import { NAV, ENROL } from "@/lib/site";
 import JoinList from "./JoinList";
 
 /**
- * Header: hides when scrolling down and returns on scroll up.
+ * Header: the normal header at the top of the page; once you scroll, only the Enrol and Menu buttons stay at the top.
  * Menu: full-width panel that drops from the top with every page grouped in columns.
  */
 export default function Header() {
   const path = usePathname();
   const [open, setOpen] = useState(false);
-  const [hidden, setHidden] = useState(false);
   const [top, setTop] = useState(true); // near the top of the page: the home hero shows the header without its bar
-  const [float, setFloat] = useState(false); // home page past the top: only the Enrol and Menu buttons, no bar
+  const [float, setFloat] = useState(false); // past the top: only the Enrol and Menu buttons, no bar
   const [enrol, setEnrol] = useState(false);
   const enrolRef = useRef<HTMLDivElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
@@ -33,17 +32,14 @@ export default function Header() {
 
   useEffect(() => {
     let last = window.scrollY;
-    // The home page (with its hero) never shows the pill header bar. Past the top 40px only the Enrol and Menu
-    // buttons stay, fixed at the top with no bar behind them. At the very top the hero's own header shows.
-    const pastHomeTop = (y: number) => y > 40 && !!document.querySelector(".hero2");
+    // No page shows the pill header bar while scrolling. Past the top 40px only the Enrol and Menu buttons stay,
+    // fixed at the top with no bar behind them, scrolling up or down. At the very top the normal header shows.
     setTop(last <= 40);
-    setFloat(pastHomeTop(last));
+    setFloat(last > 40);
     const onScroll = () => {
       const y = window.scrollY;
       setTop(y <= 40);
-      if (pastHomeTop(y)) { setFloat(true); setHidden(false); last = y; return; }
-      setFloat(false);
-      if (Math.abs(y - last) > 8) { setHidden(y > last && y > 160); last = y; }
+      setFloat(y > 40);
     };
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -98,7 +94,7 @@ export default function Header() {
 
   return (
     <>
-      <header className={`site${hidden && !open ? " hide" : ""}${top ? " top" : ""}${float ? " float" : ""}`}>
+      <header className={`site${top ? " top" : ""}${float ? " float" : ""}`}>
         <div className="wrap bar">
           <Link className="logo" href="/" aria-label="AGRIKUL home">
             {/* eslint-disable-next-line @next/next/no-img-element */}
