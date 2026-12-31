@@ -372,20 +372,22 @@ body{color:var(--ink)}
 @media(max-width:760px){footer.site .legal{padding-bottom:76px}}
 .cw_av{border-radius:50%;flex:none;background:var(--cream)}.cw_head{align-items:center}.cw_head .cw_av{box-shadow:0 0 0 2px #ffffff40}.cw_ht{flex:1}
 
-/* ---------- agri hero: light and open; photo flush left with slanted, rounded corners, text right (photo on top on phones) ---------- */
-.hero2{min-height:calc(min(100svh,62.5vw,1000px) + 48px);display:grid;grid-template-columns:44.5fr 55.5fr;background:var(--paper);color:var(--forest)}
+/* ---------- agri hero: site green; photo flush left with slanted, rounded corners, text right (photo on top on phones) ---------- */
+.hero2{min-height:calc(min(100svh,62.5vw,1000px) + 48px);display:grid;grid-template-columns:44.5fr 55.5fr;background:radial-gradient(70% 90% at 85% 10%,#2f8f4e55,transparent),repeating-linear-gradient(172deg,transparent 0 46px,#ffffff0b 46px 48px),var(--forest);color:#fff}
 .hero2_img{margin:0 0 calc(48px + 6vw);position:relative;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 809' preserveAspectRatio='none'%3E%3Cpath d='M0 0H368Q412 0 444 32L604 187Q640 222 640 272V538Q640 588 604 622L444 777Q412 809 368 809H0Z'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 809' preserveAspectRatio='none'%3E%3Cpath d='M0 0H368Q412 0 444 32L604 187Q640 222 640 272V538Q640 588 604 622L444 777Q412 809 368 809H0Z'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat}
 .hero2_img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:49% 50%}
 .hero2_t{position:relative;display:flex;flex-direction:column;justify-content:center;padding:110px 6vw 140px 5.5vw}
 .hero2 h1{margin:0;font-family:inherit;font-weight:350;font-size:clamp(36px,5.3vw,92px);line-height:.95;letter-spacing:-.025em;text-transform:uppercase;max-width:8em}
 .hero2_by{margin:0 0 24px;font-size:15px;line-height:1.4}
 .hero2_tag{display:flex;flex-wrap:wrap;gap:4px clamp(12px,2.4vw,40px);margin:clamp(20px,3vw,44px) 0 0;font-size:16px;line-height:1.5;text-transform:uppercase}
+.hero2_by,.hero2_tag{color:#e8f3e4}
 /* on this hero the logo and buttons sit on the plain side, clear of the photo, with no bar behind them; phones keep the normal bar */
 @media(min-width:700px){
 body:has(.hero2) header.site.top{top:26px;width:100%;background:none;border-color:transparent;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
 body:has(.hero2) header.site.top .bar{max-width:none;padding:0 6vw 0 50vw}
+body:has(.hero2) header.site.top .logo{background:#fff;border-radius:18px;padding:6px 8px}body:has(.hero2) header.site.top .menu{background:#ffffff1a;box-shadow:inset 0 0 0 2px #ffffff80}body:has(.hero2) header.site.top .menu:hover{background:#fff;color:var(--forest)}
 }
-@media(min-width:1200px){body:has(.hero2) header.site.top .logo img{height:72px;transform:translateX(-12px)}}
+@media(min-width:1200px){body:has(.hero2) header.site.top .logo img{height:68px}}
 @media(max-width:699px){
   .hero2{min-height:0;grid-template-columns:1fr}
   .hero2_img{margin:88px 0 0;width:92%;height:clamp(300px,52svh,560px)}
