@@ -14,6 +14,7 @@ export default function Header() {
   const [open, setOpen] = useState(false);
   const [hidden, setHidden] = useState(false);
   const [top, setTop] = useState(true); // near the top of the page: the home hero shows the header without its bar
+  const [float, setFloat] = useState(false); // home page past the top: only the Enrol and Menu buttons, no bar
   const [enrol, setEnrol] = useState(false);
   const enrolRef = useRef<HTMLDivElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
@@ -32,15 +33,16 @@ export default function Header() {
 
   useEffect(() => {
     let last = window.scrollY;
-    // The home page (with its hero) never shows the pill header bar: past the top 40px the header stays hidden,
-    // also when scrolling back up. At the very top, wide screens show the bar-less header over the hero.
+    // The home page (with its hero) never shows the pill header bar. Past the top 40px only the Enrol and Menu
+    // buttons stay, fixed at the top with no bar behind them. At the very top the hero's own header shows.
     const pastHomeTop = (y: number) => y > 40 && !!document.querySelector(".hero2");
     setTop(last <= 40);
-    setHidden(pastHomeTop(last));
+    setFloat(pastHomeTop(last));
     const onScroll = () => {
       const y = window.scrollY;
       setTop(y <= 40);
-      if (pastHomeTop(y)) { setHidden(true); last = y; return; }
+      if (pastHomeTop(y)) { setFloat(true); setHidden(false); last = y; return; }
+      setFloat(false);
       if (Math.abs(y - last) > 8) { setHidden(y > last && y > 160); last = y; }
     };
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -96,7 +98,7 @@ export default function Header() {
 
   return (
     <>
-      <header className={`site${hidden && !open ? " hide" : ""}${top ? " top" : ""}`}>
+      <header className={`site${hidden && !open ? " hide" : ""}${top ? " top" : ""}${float ? " float" : ""}`}>
         <div className="wrap bar">
           <Link className="logo" href="/" aria-label="AGRIKUL home">
             {/* eslint-disable-next-line @next/next/no-img-element */}
